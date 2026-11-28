@@ -1,0 +1,37 @@
+version: 1
+
+# 用途：独立刷新"当前可下载合约清单"快照；不下载 K 线。
+# 同时把快照里的中文名（东方财富 f14）回写到已存在 instruments.name 的占位名上，
+# 让前端在不跑 market_signal_pipeline 的情况下也能直接看到中文显示名。
+#
+# 数据源选择：
+# - market: CN → 东方财富 clist（沪深主板、科创板、创业板、北交所普通股）
+# - market: HK → 东方财富 clist 港股主板（m:128+t:3，约 2614 条，名字几乎全中文）
+# - 其他 market 走 Yahoo screener（接口限制见 strategy_studio/domains/market_data/adapters/market_universe.py）
+#
+# 文字版流程图（以 CN 为例；HK 仅板块筛选不同，其余完全一致）：
+# [DB 读取：无；本任务不依赖旧码表] -> [网络：逐页拉东方财富普通股板块（含总市值 f20）]
+#   -> [内存：收集所有页，转换 .SS/.SZ/.BJ、去重、排序；f20 正数标 active，缺失标 delisted]
+#   -> [任一页失败？是 -> 抛错；此时尚未写 DB，旧 snapshot 完整保留]
+#   -> [全部成功 -> 单个 DB 事务：删除旧 snapshot 行 + 批量插入新行 + commit]
+#   -> [DB：market_data_market_universe 写入 listing_status；下次 market 拉取仅取 active]
+#   -> [独立 DB 事务：把快照 name 非空的行回写到 instruments.name（仅占位名）；返回 propagated 计数]
+#
+# 名字回写的幂等约束（不会破坏下游 sync 任务）：
+# - 仅在 instruments 已存在时回写，不创建没有 K 线数据的孤立标的；
+# - 仅在原名是占位（空字符串 / 等于 symbol）时覆盖，与 sync 任务里
+#   get_or_create_instrument 的占位规则一致；
+# - 名字回写失败仅记录 warning，不影响码表任务整体成功。
+#
+# 不写入：K 线、指标、信号和水位均不在本任务处理。刷新也不会删除不在新清单中的
+# instruments / K 线 / 信号 / 回测历史；东方财富没有官方批量退市字段，delisted 表示
+# 当前列表中缺少有效总市值、Yahoo 无法下载日 K 线的代码。max_symbols 仅用于冒烟/受限运行，省略为全量。
+tasks:
+  - kind: market_universe_refresh
+    name: 刷新沪深北普通 A 股码表
+    market: CN
+    # max_symbols: 100
+  - kind: market_universe_refresh
+    name: 刷新港股主板正股码表
+    market: HK
+    # max_symbols: 100

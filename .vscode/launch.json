@@ -1,0 +1,315 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "定时流水线：启动入口契约测试",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["tests/基础与仓库契约/test_pipeline_launcher.py", "-q"]
+    },
+    {
+      "name": "蛋卷定投：网页快照与本地行情核对",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "VERIFY_LOCAL_DCA_SNAPSHOT": "1", "PYTHONUTF8": "1" },
+      "args": ["tests/服务层单测/test_danjuan_web_snapshot.py", "-q"]
+    },
+    {
+      "name": "定投三模式：算法、成交与接口回归",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["tests/服务层单测/test_dca_performance.py", "tests/服务层单测/test_dca_account_metrics.py", "tests/服务层单测/test_dca_time_exposure.py", "tests/服务层单测/test_dca_exit.py", "tests/服务层单测/test_dca_amount.py", "tests/服务层单测/test_alipay_dca_rules.py", "tests/服务层单测/test_smart_dca.py", "tests/服务层单测/test_dca_rolling.py", "tests/服务层单测/test_dca_rolling_execution.py", "tests/服务层单测/test_dca_scenarios.py", "tests/Web接口契约/test_api_smart_dca.py", "tests/Web接口契约/test_api_dca_scenarios.py", "tests/Web接口契约/test_api_dca_rolling.py", "-q"]
+    },
+    {
+      "name": "K线研究：后端性能与结果采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_kline_queries.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--end", "2026-10-21", "--samples", "3", "--output", "${workspaceFolder}/.run/kline-refactor/current-backend.json"]
+    },
+    {
+      "name": "K线研究：浏览器性能与布局采集",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/frontend/scripts/measure-kline.cjs",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "args": ["--base-url", "http://127.0.0.1:3000", "--record", "${workspaceFolder}/.run/kline-refactor/current-fixtures.json", "--samples", "1", "--output", "${workspaceFolder}/.run/kline-refactor/current-browser"]
+    },
+    {
+      "name": "研究页面：胜率与次数筛选性能采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_research_queries.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--prefix", "search-threshold", "--output", "${env:TEMP}/strategy-studio-search-perf/current.json"]
+    },
+    {
+      "name": "研究页面：接口性能与结果采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_research_queries.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--output", "${env:TEMP}/strategy-studio-research-perf/current.json"]
+    },
+    {
+      "name": "模板页：完整报告读取采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_template_report_context.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--mode", "full", "--output", "${workspaceFolder}/.run/site-refactor/template-context-before.json"]
+    },
+    {
+      "name": "模板页：关联上下文投影对照",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_template_report_context.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--mode", "context", "--compare", "${workspaceFolder}/.run/site-refactor/template-context-before.json", "--output", "${workspaceFolder}/.run/site-refactor/template-context-after.json"]
+    },
+    {
+      "name": "回测任务：读取性能与完整响应采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_backtest_job_reads.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--samples", "5", "--output", "${workspaceFolder}/.run/site-refactor/job-reads-current.json"]
+    },
+    {
+      "name": "回测页：生产样式体积采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_backtest_styles.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--base-url", "http://127.0.0.1:3000", "--output", "${workspaceFolder}/.run/site-refactor/backtest-styles-current.json"]
+    },
+    {
+      "name": "导航预取：资源与客户端导航采集",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/frontend/scripts/measure-navigation-prefetch.cjs",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "args": ["--base-url", "http://127.0.0.1:3000", "--samples", "3", "--output", "${workspaceFolder}/.run/site-refactor/navigation-prefetch-current.json"]
+    },
+    {
+      "name": "行情页：活动刷新与隐藏态采集",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/frontend/scripts/measure-market-data-refresh.cjs",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "args": ["--base-url", "http://127.0.0.1:3000", "--samples", "3", "--width", "1600", "--output", "${workspaceFolder}/.run/site-refactor/market-refresh-current"]
+    },
+    {
+      "name": "共享轮询：原生计时器与状态采集",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/frontend/scripts/measure-shared-refresh.cjs",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "args": ["--base-url", "http://127.0.0.1:3000", "--output", "${workspaceFolder}/.run/site-refactor/shared-poll-current"]
+    },
+    {
+      "name": "回测首屏：正文、首次操作与响应成本采集",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/frontend/scripts/measure-backtest-rendering.cjs",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "args": ["--base-url", "http://127.0.0.1:3000", "--samples", "3", "--width", "1600", "--output", "${workspaceFolder}/.run/site-refactor/backtest-rendering-current"]
+    },
+    {
+      "name": "行情首屏：等待态、指标与模式对照",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/frontend/scripts/measure-market-rendering.cjs",
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "args": ["--base-url", "http://127.0.0.1:3000", "--samples", "3", "--width", "1600", "--output", "${workspaceFolder}/.run/site-refactor/market-rendering-current"]
+    },
+    {
+      "name": "行情概览：覆盖聚合隔离采集",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/measure_market_coverage_totals.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--samples", "5", "--output", "${workspaceFolder}/.run/site-refactor/coverage-totals-current.json"]
+    },
+    {
+      "name": "开发：一键启动前后端",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/start_development.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" },
+      "args": ["--config", "config/strategy-studio.local.yaml"],
+      "subProcess": false
+    },
+    {
+      "name": "生产：启动构建产物",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/tools/start_production.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUTF8": "1"
+      },
+      "args": [
+        "--config",
+        "config/strategy-studio.local.yaml"
+      ],
+      "subProcess": false
+    },
+    {
+      "name": "CLI 任务：复权信号研究回测",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_cli.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/cli-single-instrument-signal-backtest.example.yaml"]
+    },
+    {
+      "name": "CLI 任务：校验",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_cli.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/cli-single-instrument-signal-backtest.example.yaml", "--action", "validate"]
+    },
+    {
+      "name": "CLI 任务：导入样例 CSV 合约池",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_cli.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/cli-symbol-pool-csv-import.example.yaml"]
+    },
+    {
+      "name": "CLI 任务：校验样例 CSV 合约池",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_cli.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/cli-symbol-pool-csv-import.example.yaml", "--action", "validate"]
+    },
+    {
+      "name": "CLI 任务：日常合约池信号派生（含全球指数合集）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_cli.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/cli-market-signal-pipeline.example.yaml"]
+    },
+    {
+      "name": "CLI 任务：校验日常合约池信号派生（含全球指数合集）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_cli.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/cli-market-signal-pipeline.example.yaml", "--action", "validate"]
+    },
+    {
+      "name": "Server 后端",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/strategy_studio_server.py",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "redirectOutput": true,
+      "internalConsoleOptions": "openOnSessionStart",
+      "args": ["--config", "config/strategy-studio.local.yaml"],
+      "subProcess": false
+    },
+    {
+      "name": "Server 后端调试",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/strategy_studio_server.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--config", "config/strategy-studio.local.yaml"],
+      "subProcess": false
+    },
+    {
+      "name": "信号归因：采集示例数据",
+      "type": "debugpy",
+      "request": "launch",
+      "noDebug": true,
+      "program": "${workspaceFolder}/.agents/skills/analyze-signal-segments/scripts/collect_signal_analysis_data.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "--symbol",
+        "1810.HK",
+        "--signal-key",
+        "ema_cross_20_100",
+        "--year",
+        "2024",
+        "--output",
+        "${env:TEMP}/strategy-studio-signal-analysis/1810.HK-ema_cross_20_100-2024.json"
+      ]
+    },
+    {
+      "name": "前端 Dev Server（按需）",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx next dev --hostname 127.0.0.1 --port 3000",
+      "cwd": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "打开 CLI 任务运行列表（按需）",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "powershell -NoProfile -Command \"Start-Process 'http://127.0.0.1:3000/reports/cli-runs'\"",
+      "cwd": "${workspaceFolder}",
+      "presentation": {
+        "reveal": "silent"
+      }
+    }
+  ]
+}

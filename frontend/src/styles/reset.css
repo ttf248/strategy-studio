@@ -1,0 +1,36 @@
+/* =========================================================
+   reset.css · 全局重置与基础排版
+   仅做最小化重置，body 用画布色 + Sans 字体栈。
+   ========================================================= */
+
+* { box-sizing: border-box; }
+*::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+html { height: 100%; }
+html, body { max-width: 100vw; overflow-x: hidden; }
+
+body {
+  min-height: 100%;
+  color: var(--ink-1);
+  background: var(--bg-canvas);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* 滚动条（WebKit） */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--ink-3-rgb), 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--ink-3-rgb), 0.45); background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }

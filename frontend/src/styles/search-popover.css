@@ -1,0 +1,382 @@
+/* =========================================================
+   search-popover.css · 统一搜索下拉浮层
+
+   把顶栏 GlobalSearchBox 与表单 InstrumentAutocomplete 的
+   候选面板收敛到同一套视觉与节奏（v4 暖米系）：
+     - 面板壳：圆角 16px、阴影 shadow-3、bg-surface
+     - 行高：48px
+     - 行 hover：bg-surface-2（v4「更亮一档」）
+     - 行 active：左侧 2px brand 指示条 + bg-surface-2
+     - 分组：12px 大写小标题 + 上下 1px line-soft 分隔线
+     - kbd footer：圆角 4px chip + bg-surface 底 + line 边
+     - 长文本：单行 ellipsis，完整文本靠 title 属性兜底
+     - 右侧 hover 动作图标：默认 opacity 0，hover/active 行才浮现
+
+   data-* 属性约定（便于 e2e 与键盘高亮）：
+     [data-popover-row]        单个可选行；值为扁平索引
+     [data-popover-active="true"] 当前键盘高亮行
+     [data-popover-group]      分组容器
+     [data-popover-group-label] 分组小标题
+     [data-popover-action]     行右侧 hover 浮现动作（图表/箭头等）
+   ========================================================= */
+
+.search-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  font-size: var(--text-body-sm);
+}
+
+.search-popover-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  font-size: var(--text-body-sm);
+  line-height: 18px;
+}
+
+.search-popover-meta strong {
+  color: var(--ink-1);
+  font-weight: 600;
+}
+
+.search-popover-meta-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-4);
+}
+
+/* —— 列表 / 滚动 ——————————————————————————————————————— */
+
+.search-popover-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px 0 6px;
+}
+
+/* —— 分组 ———————————————————————————————————————————— */
+
+.search-popover-group {
+  padding: 4px 0;
+}
+
+.search-popover-group + .search-popover-group {
+  border-top: 1px solid var(--line-soft);
+  margin-top: 4px;
+}
+
+.search-popover-group-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px 6px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* —— 行（共享节奏与对齐）——————————————————————————— */
+
+.search-popover-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 16px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  transition: background 120ms ease;
+}
+
+/* 行左侧 2px 强调条：active / hover 都点亮 */
+.search-popover-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: transparent;
+  transition: background 120ms ease;
+}
+
+.search-popover-row:hover {
+  background: var(--bg-surface-2);
+}
+
+.search-popover-row[data-popover-active="true"] {
+  background: var(--bg-surface-2);
+}
+
+.search-popover-row[data-popover-active="true"]::before,
+.search-popover-row:hover::before {
+  background: var(--brand);
+}
+
+.search-popover-row.is-tone-warning::before { background: var(--warning); }
+.search-popover-row.is-tone-warning:hover::before,
+.search-popover-row.is-tone-warning[data-popover-active="true"]::before {
+  background: var(--warning);
+}
+
+.search-popover-row.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.search-popover-row.is-disabled:hover {
+  background: transparent;
+}
+
+/* 行左侧 icon 容器 */
+.search-popover-row-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.search-popover-row.is-tone-warning .search-popover-row-icon {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.search-popover-row.is-tone-accent .search-popover-row-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* 主文本区域：标题 1 行省略号，副标题 1 行省略号 */
+.search-popover-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.search-popover-row-title {
+  color: var(--ink-1);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-popover-row-sub {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-popover-row-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.search-popover-row-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand-tint-2);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* 行右侧 badge / tag：默认始终可见 */
+.search-popover-row-aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 行右侧 hover 浮现动作：默认透明 + 微位移，hover/active 行才显形 */
+.search-popover-row-action {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 140ms ease, transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.search-popover-row:hover .search-popover-row-action,
+.search-popover-row[data-popover-active="true"] .search-popover-row-action {
+  opacity: 1;
+  transform: none;
+}
+
+.search-popover-row-action:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand-border);
+}
+
+/* 「固定可见」动作：例如顶栏搜索的 → 跳转箭头 */
+.search-popover-row-action.is-always {
+  opacity: 1;
+  transform: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-4);
+}
+
+.search-popover-row-action.is-always:hover {
+  background: transparent;
+  color: var(--brand);
+}
+
+.search-popover-row[data-popover-active="true"] .search-popover-row-action.is-always {
+  color: var(--brand);
+}
+
+/* —— 空态 / 错误态 ———————————————————————————————— */
+
+.search-popover-empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: var(--text-body-sm);
+  line-height: 20px;
+}
+
+.search-popover-empty.is-error {
+  text-align: left;
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* —— kbd footer ———————————————————————————————————— */
+
+.search-popover-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+.search-popover-footer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.search-popover-footer-chip kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 14px;
+}
+
+.search-popover-footer-chip.is-meta {
+  background: transparent;
+  border: 0;
+  color: var(--ink-3);
+  padding-inline: 0;
+}
+
+.search-popover-footer-chip.is-error {
+  background: var(--danger-soft);
+  border-color: rgba(var(--up-rgb), 0.18);
+  color: var(--danger);
+}
+
+.search-popover-footer-chip.is-loading {
+  background: var(--brand-tint-2);
+  border-color: var(--brand-border-soft);
+  color: var(--brand);
+}
+
+.search-popover-footer-chip .anticon {
+  font-size: 11px;
+}
+
+/* —— 高亮命中片段（顶栏搜索用） ———————————————————— */
+
+.search-popover-hit {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* —— 窄屏适配 ———————————————————————————————————— */
+
+@media (max-width: 1279px) {
+  .search-popover { max-height: 360px; }
+  .search-popover-row { padding-inline: 14px; }
+  .search-popover-group-label { padding-inline: 14px; }
+  .search-popover-meta { padding-inline: 14px; }
+}

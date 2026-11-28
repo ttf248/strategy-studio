@@ -1,0 +1,667 @@
+{
+  "baseline_commit": "5a7aba94",
+  "cases": {
+    "empty": {
+      "fixture": {
+        "reports": 0,
+        "padding_per_json_bytes": 0
+      },
+      "before": {
+        "total_ms": [
+          6.803,
+          1.101,
+          0.702,
+          0.515,
+          0.511
+        ],
+        "median_total_ms": 0.702,
+        "handler_ms": [
+          6.779,
+          1.083,
+          0.692,
+          0.508,
+          0.503
+        ],
+        "median_handler_ms": 0.692,
+        "json_encode_ms": [
+          0.024,
+          0.018,
+          0.01,
+          0.007,
+          0.008
+        ],
+        "median_json_encode_ms": 0.01,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "orm_objects_loaded": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "response_bytes": 2,
+        "rows": 0
+      },
+      "after": {
+        "total_ms": [
+          4.542,
+          1.023,
+          0.653,
+          0.601,
+          0.568
+        ],
+        "median_total_ms": 0.653,
+        "handler_ms": [
+          4.527,
+          1.012,
+          0.643,
+          0.593,
+          0.56
+        ],
+        "median_handler_ms": 0.643,
+        "json_encode_ms": [
+          0.015,
+          0.011,
+          0.01,
+          0.008,
+          0.008
+        ],
+        "median_json_encode_ms": 0.01,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "orm_objects_loaded": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "response_bytes": 2,
+        "rows": 0
+      },
+      "all_consumed_fields_and_order_equal": true
+    },
+    "typical": {
+      "fixture": {
+        "reports": 30,
+        "padding_per_json_bytes": 1024
+      },
+      "before": {
+        "total_ms": [
+          3.893,
+          2.666,
+          2.13,
+          1.862,
+          1.893
+        ],
+        "median_total_ms": 2.13,
+        "handler_ms": [
+          3.557,
+          2.244,
+          1.862,
+          1.586,
+          1.618
+        ],
+        "median_handler_ms": 1.862,
+        "json_encode_ms": [
+          0.337,
+          0.422,
+          0.268,
+          0.276,
+          0.276
+        ],
+        "median_json_encode_ms": 0.276,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "orm_objects_loaded": [
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "response_bytes": 44457,
+        "rows": 27
+      },
+      "after": {
+        "total_ms": [
+          3.287,
+          1.638,
+          1.463,
+          1.537,
+          1.289
+        ],
+        "median_total_ms": 1.537,
+        "handler_ms": [
+          3.162,
+          1.555,
+          1.391,
+          1.428,
+          1.207
+        ],
+        "median_handler_ms": 1.428,
+        "json_encode_ms": [
+          0.125,
+          0.083,
+          0.073,
+          0.109,
+          0.082
+        ],
+        "median_json_encode_ms": 0.083,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "orm_objects_loaded": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "response_bytes": 4446,
+        "rows": 27
+      },
+      "all_consumed_fields_and_order_equal": true
+    },
+    "large": {
+      "fixture": {
+        "reports": 250,
+        "padding_per_json_bytes": 16384
+      },
+      "before": {
+        "total_ms": [
+          112.905,
+          108.093,
+          106.863,
+          100.328,
+          100.271
+        ],
+        "median_total_ms": 106.863,
+        "handler_ms": [
+          88.855,
+          82.466,
+          84.356,
+          79.329,
+          78.697
+        ],
+        "median_handler_ms": 82.466,
+        "json_encode_ms": [
+          24.051,
+          25.628,
+          22.507,
+          20.999,
+          21.574
+        ],
+        "median_json_encode_ms": 22.507,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "orm_objects_loaded": [
+          212,
+          212,
+          212,
+          212,
+          212
+        ],
+        "response_bytes": 3401607,
+        "rows": 200
+      },
+      "after": {
+        "total_ms": [
+          10.119,
+          6.57,
+          7.585,
+          5.929,
+          6.621
+        ],
+        "median_total_ms": 6.621,
+        "handler_ms": [
+          9.761,
+          6.244,
+          7.269,
+          5.503,
+          6.307
+        ],
+        "median_handler_ms": 6.307,
+        "json_encode_ms": [
+          0.358,
+          0.326,
+          0.315,
+          0.426,
+          0.314
+        ],
+        "median_json_encode_ms": 0.326,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "orm_objects_loaded": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "response_bytes": 33089,
+        "rows": 200
+      },
+      "all_consumed_fields_and_order_equal": true
+    }
+  },
+  "source_sha256": {
+    "strategy_studio/persistence/repositories/templates.py": "908be69774cb0af49c6c575942a3682580c4ef7371b5d503d570ad082bff573b",
+    "strategy_studio/domains/templates/service.py": "147280d731aa75883bca33c124425b19000af9518c714f9df56a807cbb149789",
+    "strategy_studio/application/use_cases/templates.py": "95962feb853a487d7add5abf7a79b1e320002e0c3ea234fa78532f8f74f4e155",
+    "strategy_studio/api/routes/backtests.py": "a86f92e1d3a49fb84030ca556eceeaf9d26337795e8a2806ef0661e59d5dd4cb"
+  },
+  "frontend_build_proof": {
+    "files": 176,
+    "mismatch": [],
+    "changed": {
+      "components\\templates-view.tsx": "2d4c7fb0f5deebcf5c45230ad883b509a2f719cb9b38fcc7ad333997823c147f",
+      "lib\\api.ts": "a24858bc510dba9e75d08d26c21162b630bc04624743128a89e965b77908551b"
+    }
+  },
+  "real_database": {
+    "dialect": "postgresql",
+    "rows": 1,
+    "all_consumed_fields_and_order_equal": true,
+    "before_utf8_json_bytes": 7618,
+    "after_utf8_json_bytes": 208
+  },
+  "read_contract": {
+    "endpoint": "/api/templates/report-context",
+    "latest_visible_reports_limit": 200,
+    "ordering": "created_at desc，保持原字段；同时间未另加次序",
+    "selected_fields": [
+      "id",
+      "symbol",
+      "interval",
+      "strategy_kind",
+      "report_name",
+      "created_at",
+      "validation_net_return_pct"
+    ],
+    "metric": "原summary_metrics.validation.NetReturnPct；不改用performance字段，缺失仍由页面按0显示",
+    "existing_reports_api": "继续供报告页等消费者使用，模板页不回退该接口"
+  },
+  "layout": {
+    "widths": [
+      390,
+      1600
+    ],
+    "focused_intervals": [
+      "15m",
+      "1d"
+    ],
+    "states": [
+      "overview",
+      "delete-preview"
+    ],
+    "screenshots": {
+      "large": {
+        "0-1600-15m-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2020800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-15m-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2020800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-1d-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2020800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-1d-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2020800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-15m-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1218750,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-15m-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1218750,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-1d-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1218750,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-1d-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1218750,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        }
+      },
+      "empty": {
+        "0-1600-15m-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1745600,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-15m-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1745600,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-1d-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1745600,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-1d-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1745600,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-15m-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1091610,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-15m-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1091610,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-1d-delete.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1091610,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-1d-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1091610,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        }
+      }
+    },
+    "pairs": 16,
+    "masks": false,
+    "complete_text_links_actions_and_geometry_equal": true,
+    "maximum_channel_delta": 0,
+    "static_css": {
+      "before": {
+        "files": 10,
+        "bytes": 324445,
+        "sha256": [
+          "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+          "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+          "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+          "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+          "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+          "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+          "93d73c7414b1f5e7ba01daf7eda5093fce2067dcbc6ac8672e95abdf99503bda",
+          "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+          "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+          "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04"
+        ]
+      },
+      "after": {
+        "files": 10,
+        "bytes": 324445,
+        "sha256": [
+          "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+          "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+          "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+          "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+          "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+          "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+          "93d73c7414b1f5e7ba01daf7eda5093fce2067dcbc6ac8672e95abdf99503bda",
+          "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+          "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+          "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04"
+        ]
+      }
+    }
+  },
+  "verification": {
+    "new_backend_tests": 7,
+    "backend_tests_passed": 1397,
+    "backend_tests_skipped": 6,
+    "backend_subtests_passed": 66,
+    "frontend_unit_tests_passed": 107,
+    "targeted_production_browser_tests_passed": 6,
+    "new_frontend_business_tests": 3,
+    "typecheck": "passed",
+    "targeted_eslint": "passed",
+    "production_webpack_build": "passed",
+    "all_functional_browser_tests": {
+      "passed": 133,
+      "failed": 0
+    },
+    "performance_budget": {
+      "passed": 1,
+      "failed": 1,
+      "budget_ms": 500,
+      "recording": "默认trace/video retain-on-failure保持",
+      "routes": [
+        {
+          "path": "/",
+          "elapsedSamples": [
+            223,
+            205,
+            227
+          ],
+          "medianElapsedMs": 223,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/dashboard",
+          "elapsedSamples": [
+            481,
+            593,
+            149
+          ],
+          "medianElapsedMs": 481,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/signals",
+          "elapsedSamples": [
+            521,
+            541,
+            265
+          ],
+          "medianElapsedMs": 521,
+          "budgetMs": 500,
+          "apiBudget": 3
+        },
+        {
+          "path": "/market-data",
+          "elapsedSamples": [
+            606,
+            643,
+            587
+          ],
+          "medianElapsedMs": 606,
+          "budgetMs": 500,
+          "apiBudget": 2
+        },
+        {
+          "path": "/backtests",
+          "elapsedSamples": [
+            616,
+            640,
+            522
+          ],
+          "medianElapsedMs": 616,
+          "budgetMs": 500,
+          "apiBudget": 2
+        },
+        {
+          "path": "/experiments",
+          "elapsedSamples": [
+            512,
+            461,
+            150
+          ],
+          "medianElapsedMs": 461,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/reports",
+          "elapsedSamples": [
+            299,
+            378,
+            423
+          ],
+          "medianElapsedMs": 378,
+          "budgetMs": 500,
+          "apiBudget": 2
+        },
+        {
+          "path": "/reports/7",
+          "elapsedSamples": [
+            467,
+            411,
+            376
+          ],
+          "medianElapsedMs": 411,
+          "budgetMs": 500,
+          "apiBudget": 2
+        },
+        {
+          "path": "/reports/batches/1",
+          "elapsedSamples": [
+            404,
+            354,
+            349
+          ],
+          "medianElapsedMs": 354,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/templates",
+          "elapsedSamples": [
+            429,
+            360,
+            371
+          ],
+          "medianElapsedMs": 371,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/platform",
+          "elapsedSamples": [
+            192,
+            290,
+            233
+          ],
+          "medianElapsedMs": 233,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/market-data/kline",
+          "elapsedSamples": [
+            278,
+            165,
+            155
+          ],
+          "medianElapsedMs": 165,
+          "budgetMs": 500,
+          "apiBudget": 1
+        },
+        {
+          "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+          "elapsedSamples": [
+            212,
+            319,
+            226
+          ],
+          "medianElapsedMs": 226,
+          "budgetMs": 500,
+          "apiBudget": 8
+        }
+      ],
+      "failures": [
+        "/signals",
+        "/market-data",
+        "/backtests"
+      ],
+      "note": "保留失败，不宣称本批解决全站首屏问题。"
+    },
+    "real_http": {
+      "backend_port": 8002,
+      "frontend_proxy_port": 3017,
+      "status": 200,
+      "responses_equal": true
+    },
+    "qa_runtime": "仅改动独立3017运行时副本apiOrigin指向8002；现用配置未动"
+  },
+  "measurement_scope": "同机串行，SQLite内存库，固定数据，每场景5次；统计服务读取与UTF8 JSON编码，不包括HTTP/P95；字节为未压缩响应，padding是隔离大JSON样本，不能推广为真实流量提升。真实库仅1份可见报告，多报告窗口及排序使用隔离样本验证。",
+  "raw_artifacts_directory": ".run/site-refactor/"
+}

@@ -1,0 +1,841 @@
+{
+  "baseline_commit": "386716b0",
+  "scope": [
+    "backtest job list",
+    "compact and full workbench",
+    "dashboard shell snapshot"
+  ],
+  "implementation": {
+    "ordering": [
+      "submitted_at ascending",
+      "id ascending on identical timestamp"
+    ],
+    "global_queue_not_visible_list": true,
+    "no_targets": "no queue query",
+    "single_target": "one database count, no queue-prefix transfer",
+    "multiple_targets": "one ordered scalar query for queued timestamp/id pairs strictly before latest loaded target; bisect for each loaded target key",
+    "individual_detail": "existing active single-job count path",
+    "response_fields_unchanged": true,
+    "cache_and_polling_unchanged": true,
+    "no_compatibility_fallback": true,
+    "complexity_limit": "queue-prefix read/sort and O(Q) key storage remain; application lookup O(V log Q). Query counts do not imply constant database work."
+  },
+  "measurement": {
+    "engine": "isolated SQLite memory",
+    "duration": "fetch_jobs service read + full compact UTF-8 JSON encoding",
+    "samples_per_case": 5,
+    "fresh_session_per_sample": true,
+    "clock": "fixed SQLite naive datetime",
+    "initial_after_and_final_after_retained": true,
+    "fixture_extension": "same seven-case tool used on baseline business code before changing serialization",
+    "not_cli_performance_template": true,
+    "limitations": [
+      "not HTTP P95 or PostgreSQL timing",
+      "small-case jitter retained; no small-case speedup claim",
+      "synthetic padding and queue size are not production measurements",
+      "SQLAlchemy selectinload batches parent IDs; 1000 jobs require two report queries",
+      "underlying queue may change between requests; batch reflects one queue read rather than separate per-job reads"
+    ]
+  },
+  "cases": {
+    "empty": {
+      "fixture": {
+        "jobs": 0,
+        "padding_per_report_json": 0,
+        "limit": 100,
+        "all_queued": false
+      },
+      "before": {
+        "elapsed_ms": [
+          4.3876999989151955,
+          0.7947999984025955,
+          0.7345000049099326,
+          0.7597999647259712,
+          1.0603999835439026
+        ],
+        "median_ms": 0.7947999984025955,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "response_bytes": 2,
+        "rows": 0
+      },
+      "after": {
+        "elapsed_ms": [
+          5.3804999915882945,
+          3.1345999450422823,
+          1.4714999706484377,
+          0.8159000426530838,
+          0.811500009149313
+        ],
+        "median_ms": 1.4714999706484377,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "response_bytes": 2,
+        "rows": 0
+      },
+      "after-final": {
+        "elapsed_ms": [
+          4.303599998820573,
+          2.2287999745458364,
+          1.3722999719902873,
+          1.0287999757565558,
+          0.9269000147469342
+        ],
+        "median_ms": 1.3722999719902873,
+        "sql_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "response_bytes": 2,
+        "rows": 0
+      }
+    },
+    "typical": {
+      "fixture": {
+        "jobs": 30,
+        "padding_per_report_json": 1024,
+        "limit": 100,
+        "all_queued": false
+      },
+      "before": {
+        "elapsed_ms": [
+          9.862000006251037,
+          6.127099972218275,
+          4.6301999827846885,
+          5.466300004627556,
+          6.232500018086284
+        ],
+        "median_ms": 6.127099972218275,
+        "sql_counts": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "response_bytes": 18034,
+        "rows": 30
+      },
+      "after": {
+        "elapsed_ms": [
+          12.522999953944236,
+          8.398799982387573,
+          5.88189996778965,
+          3.5696999984793365,
+          6.889800017233938
+        ],
+        "median_ms": 6.889800017233938,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 18034,
+        "rows": 30
+      },
+      "after-final": {
+        "elapsed_ms": [
+          13.46340001327917,
+          3.996300045400858,
+          4.550300014670938,
+          4.119999997783452,
+          5.720999964978546
+        ],
+        "median_ms": 4.550300014670938,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 18034,
+        "rows": 30
+      }
+    },
+    "large": {
+      "fixture": {
+        "jobs": 250,
+        "padding_per_report_json": 16384,
+        "limit": 100,
+        "all_queued": false
+      },
+      "before": {
+        "elapsed_ms": [
+          20.455799996852875,
+          19.460000039543957,
+          18.96930002840236,
+          19.20179999433458,
+          18.947199976537377
+        ],
+        "median_ms": 19.20179999433458,
+        "sql_counts": [
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "response_bytes": 60695,
+        "rows": 100
+      },
+      "after": {
+        "elapsed_ms": [
+          14.28569998824969,
+          10.38900000276044,
+          8.801599964499474,
+          12.99049996305257,
+          16.394699981901795
+        ],
+        "median_ms": 12.99049996305257,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 60695,
+        "rows": 100
+      },
+      "after-final": {
+        "elapsed_ms": [
+          11.779599997680634,
+          9.658099967055023,
+          9.151300007943064,
+          14.55080002779141,
+          9.132100036367774
+        ],
+        "median_ms": 9.658099967055023,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 60695,
+        "rows": 100
+      }
+    },
+    "unlimited": {
+      "fixture": {
+        "jobs": 250,
+        "padding_per_report_json": 16384,
+        "limit": null,
+        "all_queued": false
+      },
+      "before": {
+        "elapsed_ms": [
+          43.356699985451996,
+          40.765699988696724,
+          39.97230000095442,
+          36.34970000712201,
+          46.44799995003268
+        ],
+        "median_ms": 40.765699988696724,
+        "sql_counts": [
+          43,
+          43,
+          43,
+          43,
+          43
+        ],
+        "response_bytes": 151428,
+        "rows": 250
+      },
+      "after": {
+        "elapsed_ms": [
+          24.347600003238767,
+          19.369400048162788,
+          23.778000031597912,
+          19.840899971313775,
+          28.14279997255653
+        ],
+        "median_ms": 23.778000031597912,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 151428,
+        "rows": 250
+      },
+      "after-final": {
+        "elapsed_ms": [
+          23.66269996855408,
+          17.901699990034103,
+          20.01630002632737,
+          20.394699997268617,
+          18.93029996426776
+        ],
+        "median_ms": 20.01630002632737,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 151428,
+        "rows": 250
+      }
+    },
+    "one": {
+      "fixture": {
+        "jobs": 30,
+        "padding_per_report_json": 1024,
+        "limit": 1,
+        "all_queued": false
+      },
+      "before": {
+        "elapsed_ms": [
+          3.9705999661237,
+          1.3918000040575862,
+          1.1125999735668302,
+          1.0788000072352588,
+          1.1744999792426825
+        ],
+        "median_ms": 1.1744999792426825,
+        "sql_counts": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "response_bytes": 503,
+        "rows": 1
+      },
+      "after": {
+        "elapsed_ms": [
+          2.5525999953970313,
+          1.3453999999910593,
+          3.3358000218868256,
+          2.4665999808348715,
+          2.027000009547919
+        ],
+        "median_ms": 2.4665999808348715,
+        "sql_counts": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "response_bytes": 503,
+        "rows": 1
+      },
+      "after-final": {
+        "elapsed_ms": [
+          2.941999991890043,
+          1.1900999816134572,
+          1.1854000040329993,
+          1.1159999994561076,
+          2.1288999705575407
+        ],
+        "median_ms": 1.1900999816134572,
+        "sql_counts": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "response_bytes": 503,
+        "rows": 1
+      }
+    },
+    "queued-tail": {
+      "fixture": {
+        "jobs": 1000,
+        "padding_per_report_json": 128,
+        "limit": 100,
+        "all_queued": true
+      },
+      "before": {
+        "elapsed_ms": [
+          95.18489998299628,
+          105.26679997565225,
+          110.93770002480596,
+          100.73020000709221,
+          284.137999988161
+        ],
+        "median_ms": 105.26679997565225,
+        "sql_counts": [
+          102,
+          102,
+          102,
+          102,
+          102
+        ],
+        "response_bytes": 68708,
+        "rows": 100
+      },
+      "after": {
+        "elapsed_ms": [
+          20.621899981051683,
+          13.080900011118501,
+          15.801000001374632,
+          16.252199944574386,
+          16.25629997579381
+        ],
+        "median_ms": 16.252199944574386,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 68708,
+        "rows": 100
+      },
+      "after-final": {
+        "elapsed_ms": [
+          18.465499975718558,
+          12.980100000277162,
+          14.205299958121032,
+          15.818900021258742,
+          15.886100009083748
+        ],
+        "median_ms": 15.818900021258742,
+        "sql_counts": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "response_bytes": 68708,
+        "rows": 100
+      }
+    },
+    "queued-all": {
+      "fixture": {
+        "jobs": 1000,
+        "padding_per_report_json": 128,
+        "limit": null,
+        "all_queued": true
+      },
+      "before": {
+        "elapsed_ms": [
+          670.0991000398062,
+          694.3971000146121,
+          964.5187000278383,
+          750.2631000243127,
+          862.5630000024103
+        ],
+        "median_ms": 750.2631000243127,
+        "sql_counts": [
+          1003,
+          1003,
+          1003,
+          1003,
+          1003
+        ],
+        "response_bytes": 685398,
+        "rows": 1000
+      },
+      "after": {
+        "elapsed_ms": [
+          189.2012999742292,
+          78.29220005078241,
+          82.33469998231158,
+          83.35059997625649,
+          83.63559999270365
+        ],
+        "median_ms": 83.35059997625649,
+        "sql_counts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "response_bytes": 685398,
+        "rows": 1000
+      },
+      "after-final": {
+        "elapsed_ms": [
+          195.92520000878721,
+          73.94959998782724,
+          82.15579995885491,
+          83.39470002101734,
+          92.4467999720946
+        ],
+        "median_ms": 83.39470002101734,
+        "sql_counts": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "response_bytes": 685398,
+        "rows": 1000
+      }
+    }
+  },
+  "data_validation": {
+    "all_seven_complete_responses_equal": true,
+    "queued_latest_100_positions": [
+      901,
+      1000
+    ],
+    "statuses_and_reports_and_order_unchanged": true,
+    "runtime_json_not_mutated": true,
+    "concurrent_state_cases": [
+      "target/earlier job claimed",
+      "target/earlier job deleted",
+      "target rescheduled after loading",
+      "earlier and later jobs enqueued",
+      "entire queue drained"
+    ],
+    "postgresql": {
+      "transaction": "same REPEATABLE READ, READ ONLY transaction; fixed service/header clocks",
+      "reference": "active individual serializer and count queries applied to same current snapshot orchestration",
+      "complete_responses_equal": [
+        "task list",
+        "compact workbench",
+        "full workbench",
+        "dashboard shell"
+      ],
+      "actual_jobs": 1,
+      "actual_queued_jobs": 0,
+      "limitation": "no large queued dataset in actual database; queue performance evidence comes from isolated fixture",
+      "business_writes": false
+    },
+    "http": {
+      "8002": {
+        "status": 200,
+        "response_bytes": 1670
+      },
+      "3017": {
+        "status": 200,
+        "response_bytes": 1670
+      }
+    },
+    "http_both_equal_to_current_snapshot": true
+  },
+  "tests": {
+    "initial_batch_regression_subset": {
+      "failed": 4,
+      "passed": 8,
+      "failure_reason": "one count query per queued job"
+    },
+    "new_orm_tests_passed": 21,
+    "backend_regression": {
+      "passed": 1434,
+      "skipped": 6,
+      "subtests_passed": 66,
+      "directories": [
+        "tests/服务层单测",
+        "tests/应用层单测",
+        "tests/Web接口契约",
+        "tests/基础与仓库契约"
+      ]
+    },
+    "frontend_unit_passed": 107,
+    "browser_passed": 9,
+    "browser_files": [
+      "backtest-lab.spec.ts",
+      "delete-actions.spec.ts",
+      "topbar-nav.spec.ts",
+      "page-api-contract.spec.ts"
+    ],
+    "frontend_typecheck_passed": true,
+    "collector_node_syntax_check_passed": true,
+    "production_source_files_identical_to_verified_build": 176,
+    "frontend_product_changes": 0,
+    "launch_json_valid": true
+  },
+  "layout": {
+    "viewports": [
+      390,
+      1600
+    ],
+    "pairs": 34,
+    "scenarios": {
+      "queued_tail": 16,
+      "mixed_statuses": 16,
+      "empty": 2
+    },
+    "state_comparison": "main text, all links, visible button states, region boxes, request sets",
+    "states_equal": true,
+    "channel_tolerance": 8,
+    "maximum_channel_delta": 0,
+    "masks": 0,
+    "pixels": {
+      "queued": {
+        "1600-backtests-delete-preview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 5016000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-expanded.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 5016000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 4193600,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-失败.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3160000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-已完成.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3160000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-运行中.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3694400,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-dashboard-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1928000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-home-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1928000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-delete-preview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2676322,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-expanded.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2676322,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2116584,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-失败.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1740876,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-已完成.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1740876,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-运行中.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1953108,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-dashboard-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 843180,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-home-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 843180,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        }
+      },
+      "mixed": {
+        "1600-backtests-delete-preview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 5820800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-expanded.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 5820800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 4996800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-失败.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3667200,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-已完成.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3526400,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-backtests-运行中.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3696000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-dashboard-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1928000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "1600-home-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1928000,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-delete-preview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3060634,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-expanded.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3060634,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2500896,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-失败.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1944982,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-已完成.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1902918,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-运行中.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1953586,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-dashboard-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 843180,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-home-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 843180,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        }
+      },
+      "empty": {
+        "1600-backtests-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 3422400,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "390-backtests-overview.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1802060,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        }
+      }
+    },
+    "existing_narrow_screen_overflow": "phase 13 issue retained; not fixed in this batch"
+  },
+  "route_performance_gate": "Default 500ms and trace/video unchanged. Not rerun in backend-only batch; phase 12 failures remain unresolved.",
+  "evidence_root": ".run/site-refactor/queue-positions-*",
+  "remaining": [
+    "backtest narrow-screen horizontal overflow",
+    "runtime and polling modules",
+    "remaining per-page audit and original route performance budget failures"
+  ]
+}

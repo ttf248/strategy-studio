@@ -1,0 +1,32 @@
+database:
+  # 仅列出明确用于联机回归的隔离库；默认所有 PostgreSQL 连接均被测试拦截。
+  allowed_names: []
+
+runtime_e2e:
+  enabled: false
+  config: ../config/strategy-studio.example.yaml
+  api_origin: http://127.0.0.1:8000
+  symbol: SPY
+  interval: 1d
+  strategy: dca
+  timeout_seconds: 900
+
+# CI 使用 ``python tools/run_unit_suite.py``，不收集 tests/perf。
+# 性能测量默认关闭；只有性能优化任务才复制本文件为 local 配置，
+# 设置隔离库和 ``perf.enabled: true`` 后执行 ``tools/run_perf.py``。
+perf:
+  enabled: false
+  baseline_dir: ../tests/perf/baselines
+  data_size:
+    symbol_pool: sse_50
+    days: 60
+    page_size: 10
+  signals_page_query_windows_days: [60, 365, 1825, 3650]
+  signals_page_iterations: 1
+  signals_page_max_p95_seconds_by_days:
+    "60": 4
+    "365": 12
+    "1825": 30
+    "3650": 40
+  hosts:
+    default: i7-12代/32GB/NVMe

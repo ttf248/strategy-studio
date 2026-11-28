@@ -1,0 +1,2305 @@
+{
+  "baseline_commit": "51be4445",
+  "scope": "backtest configuration preview and recent jobs table accessibility; ownership of recent-job CSS",
+  "source_proof": {
+    "files": 176,
+    "changed": [
+      "components/backtests-view.tsx",
+      "styles/layouts.css",
+      "styles/page-backtests.css",
+      "components/backtests/backtest-recent-jobs.tsx"
+    ],
+    "baseline_matches_commit": "51be4445",
+    "baseline_git_comparison": "176 files; CRLF normalized for Git archive comparison"
+  },
+  "changes": {
+    "product_files": [
+      "frontend/src/components/backtests-view.tsx",
+      "frontend/src/components/backtests/backtest-recent-jobs.tsx",
+      "frontend/src/styles/layouts.css",
+      "frontend/src/styles/page-backtests.css"
+    ],
+    "tables": "native local horizontal scroll; named regions and keyboard focus",
+    "narrow_layout": "wrap filters and actions; stack focus banner; wrap long errors",
+    "styles": "move recent-job module from shared stylesheet to backtest route stylesheet",
+    "removed_unreferenced_selectors": [
+      ".bt-job-card.is-batch-parent",
+      ".bt-job-card-batch-summary",
+      ".bt-job-card-batch-summary small",
+      ".bt-job-card-children",
+      ".bt-job-card-children-row",
+      ".bt-job-card-children-row strong"
+    ],
+    "backend_product_changes": false,
+    "api_and_business_computation_changes": false,
+    "dependencies_changed": false
+  },
+  "tests": {
+    "baseline_responsive": {
+      "failed": 8,
+      "passed": 4,
+      "valid_run": "backtest-responsive-baseline.log",
+      "discarded_initial_run": "initial soft polling API error; excluded from baseline"
+    },
+    "new_responsive_passed": 12,
+    "all_site_functional_passed": 145,
+    "frontend_unit_passed": 107,
+    "typecheck_passed": true,
+    "relevant_eslint_passed": true,
+    "production_build_passed": true,
+    "baseline_shared_hero_passed": 10,
+    "additional_workbench_collector_passed": true,
+    "collector_stability": "wait for popconfirm opacity=1 and entry transition completion before cancel; business assertions retained",
+    "vscode_configuration_valid": true
+  },
+  "rendering": {
+    "browser": "Playwright Chromium; viewport sizes, not physical mobile device tests",
+    "viewports": [
+      320,
+      390,
+      768,
+      1600
+    ],
+    "fixtures": [
+      "grid preview",
+      "DCA preview",
+      "long signal tasks and unbroken error text"
+    ],
+    "mixed_jobs": 30,
+    "statuses": [
+      "succeeded",
+      "failed",
+      "cancelled",
+      "running",
+      "cancel_requested",
+      "queued"
+    ],
+    "states": [
+      "overview",
+      "expanded first page",
+      "second page after canceling delete preview"
+    ],
+    "responsive_pairs": 36,
+    "state_comparison": {
+      "1600-dca-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "expanded": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "page-two": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          }
+        }
+      },
+      "1600-grid-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "expanded": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "page-two": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          }
+        }
+      },
+      "1600-long-signal-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "expanded": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "page-two": {
+            "before_body_width": 1600,
+            "after_body_width": 1600,
+            "viewport": 1600,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          }
+        }
+      },
+      "320-dca-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 761,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 761,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 761,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      },
+      "320-grid-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 478,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 478,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 478,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      },
+      "320-long-signal-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 1231,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 1231,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 1231,
+            "after_body_width": 320,
+            "viewport": 320,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      },
+      "390-dca-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 761,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 761,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 761,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      },
+      "390-grid-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 478,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 478,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 478,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      },
+      "390-long-signal-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 1231,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 1231,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 1231,
+            "after_body_width": 390,
+            "viewport": 390,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      },
+      "768-dca-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 768,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": true
+          },
+          "expanded": {
+            "before_body_width": 768,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": true
+          },
+          "page-two": {
+            "before_body_width": 768,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": true
+          }
+        }
+      },
+      "768-grid-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 768,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "expanded": {
+            "before_body_width": 768,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          },
+          "page-two": {
+            "before_body_width": 768,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": true,
+            "geometry_equal": true
+          }
+        }
+      },
+      "768-long-signal-states.json": {
+        "requests_equal": true,
+        "states": {
+          "overview": {
+            "before_body_width": 1233,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "expanded": {
+            "before_body_width": 1233,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          },
+          "page-two": {
+            "before_body_width": 1233,
+            "after_body_width": 768,
+            "viewport": 768,
+            "semantic_fields_equal": true,
+            "geometry_expected_unchanged": false,
+            "geometry_equal": false
+          }
+        }
+      }
+    },
+    "same_layout_png_pairs": {
+      "1600-dca-expanded.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "c745ae84793c44d0c5b59159781b3fb80f9e8c88e516abacf67743f7e3567320",
+        "after_sha256": "c745ae84793c44d0c5b59159781b3fb80f9e8c88e516abacf67743f7e3567320"
+      },
+      "1600-dca-overview.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "28f382e99b3a08eec8f072f44e280f554e505ea0c2bdcbe7ffc2008ebcf777dd",
+        "after_sha256": "28f382e99b3a08eec8f072f44e280f554e505ea0c2bdcbe7ffc2008ebcf777dd"
+      },
+      "1600-dca-page-two.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "7ae2dda058df6db57b7b91e44d741062715b3fe7d11b1d8ea5bc1a4ed8c8fbbf",
+        "after_sha256": "7ae2dda058df6db57b7b91e44d741062715b3fe7d11b1d8ea5bc1a4ed8c8fbbf"
+      },
+      "1600-grid-expanded.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "e1894880c7ddab183361de89bbce943869786bf42322bbc9f4b79b17ef19f202",
+        "after_sha256": "e1894880c7ddab183361de89bbce943869786bf42322bbc9f4b79b17ef19f202"
+      },
+      "1600-grid-overview.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "2daf13644d6c0e3e994ae23a9c8d13d72db1808fe96cf67e082ac7984b6353a8",
+        "after_sha256": "2daf13644d6c0e3e994ae23a9c8d13d72db1808fe96cf67e082ac7984b6353a8"
+      },
+      "1600-grid-page-two.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "7ab24f645d55640acd880af32a30f01beb390c6268ea9cd181206d5c2b686dca",
+        "after_sha256": "7ab24f645d55640acd880af32a30f01beb390c6268ea9cd181206d5c2b686dca"
+      },
+      "1600-long-signal-expanded.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "dee095ea0f751718a9d8c641d50020e8f889f2133a5387ceb8e90b8f9822cbc2",
+        "after_sha256": "dee095ea0f751718a9d8c641d50020e8f889f2133a5387ceb8e90b8f9822cbc2"
+      },
+      "1600-long-signal-overview.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "814a4848574475d343ec67449304bbb46da93058cdd281576f2cf5f6d0baa025",
+        "after_sha256": "814a4848574475d343ec67449304bbb46da93058cdd281576f2cf5f6d0baa025"
+      },
+      "1600-long-signal-page-two.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "de398f6d439bfbd93b74204f8500080a71976c6785b60cf7e51038df3331a569",
+        "after_sha256": "de398f6d439bfbd93b74204f8500080a71976c6785b60cf7e51038df3331a569"
+      },
+      "768-grid-expanded.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "acb0429f7a09108c7bd8008f26f16c9e45c7785b0dfeb78645a3ac8092f29901",
+        "after_sha256": "acb0429f7a09108c7bd8008f26f16c9e45c7785b0dfeb78645a3ac8092f29901"
+      },
+      "768-grid-overview.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5a9768738935b1b68848bdb2cb19b422fed64baa0146cb39529574d6bf763cfd",
+        "after_sha256": "5a9768738935b1b68848bdb2cb19b422fed64baa0146cb39529574d6bf763cfd"
+      },
+      "768-grid-page-two.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "818f8d881e40c69de71f73eff3012757d3fcba958643edcb3f54cdb26ebeacfe",
+        "after_sha256": "818f8d881e40c69de71f73eff3012757d3fcba958643edcb3f54cdb26ebeacfe"
+      }
+    },
+    "after_png_dimensions": {
+      "1600-dca-expanded.png": {
+        "width": 1600,
+        "height": 3773
+      },
+      "1600-dca-overview.png": {
+        "width": 1600,
+        "height": 3258
+      },
+      "1600-dca-page-two.png": {
+        "width": 1600,
+        "height": 3773
+      },
+      "1600-grid-expanded.png": {
+        "width": 1600,
+        "height": 3634
+      },
+      "1600-grid-overview.png": {
+        "width": 1600,
+        "height": 3119
+      },
+      "1600-grid-page-two.png": {
+        "width": 1600,
+        "height": 3634
+      },
+      "1600-long-signal-expanded.png": {
+        "width": 1600,
+        "height": 3953
+      },
+      "1600-long-signal-overview.png": {
+        "width": 1600,
+        "height": 3119
+      },
+      "1600-long-signal-page-two.png": {
+        "width": 1600,
+        "height": 3953
+      },
+      "320-dca-expanded.png": {
+        "width": 320,
+        "height": 6837
+      },
+      "320-dca-overview.png": {
+        "width": 320,
+        "height": 5666
+      },
+      "320-dca-page-two.png": {
+        "width": 320,
+        "height": 6837
+      },
+      "320-grid-expanded.png": {
+        "width": 320,
+        "height": 6654
+      },
+      "320-grid-overview.png": {
+        "width": 320,
+        "height": 5483
+      },
+      "320-grid-page-two.png": {
+        "width": 320,
+        "height": 6654
+      },
+      "320-long-signal-expanded.png": {
+        "width": 320,
+        "height": 6853
+      },
+      "320-long-signal-overview.png": {
+        "width": 320,
+        "height": 5700
+      },
+      "320-long-signal-page-two.png": {
+        "width": 320,
+        "height": 6853
+      },
+      "390-dca-expanded.png": {
+        "width": 390,
+        "height": 6467
+      },
+      "390-dca-overview.png": {
+        "width": 390,
+        "height": 5295
+      },
+      "390-dca-page-two.png": {
+        "width": 390,
+        "height": 6467
+      },
+      "390-grid-expanded.png": {
+        "width": 390,
+        "height": 6321
+      },
+      "390-grid-overview.png": {
+        "width": 390,
+        "height": 5149
+      },
+      "390-grid-page-two.png": {
+        "width": 390,
+        "height": 6321
+      },
+      "390-long-signal-expanded.png": {
+        "width": 390,
+        "height": 6466
+      },
+      "390-long-signal-overview.png": {
+        "width": 390,
+        "height": 5313
+      },
+      "390-long-signal-page-two.png": {
+        "width": 390,
+        "height": 6466
+      },
+      "768-dca-expanded.png": {
+        "width": 768,
+        "height": 5258
+      },
+      "768-dca-overview.png": {
+        "width": 768,
+        "height": 4424
+      },
+      "768-dca-page-two.png": {
+        "width": 768,
+        "height": 5258
+      },
+      "768-grid-expanded.png": {
+        "width": 768,
+        "height": 4956
+      },
+      "768-grid-overview.png": {
+        "width": 768,
+        "height": 4122
+      },
+      "768-grid-page-two.png": {
+        "width": 768,
+        "height": 4956
+      },
+      "768-long-signal-expanded.png": {
+        "width": 768,
+        "height": 5333
+      },
+      "768-long-signal-overview.png": {
+        "width": 768,
+        "height": 4180
+      },
+      "768-long-signal-page-two.png": {
+        "width": 768,
+        "height": 5333
+      }
+    },
+    "extra_workbench_filter_and_home_pairs": 16,
+    "extra_workbench_proof": {
+      "390-backtests-overview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": false,
+        "png_bytes_equal": false,
+        "before_sha256": "704361e1078c768e3b8ced1316dce8643948c66012bd43689609cfcd813d6fe1",
+        "after_sha256": "0e68e0ea0416820982f497571e0307d7a7715176a3903fc6f452e324608e8a77"
+      },
+      "390-backtests-运行中": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": false,
+        "png_bytes_equal": false,
+        "before_sha256": "d6f37669015bf986f29eab8b82b0bddac6a5cd75dd180136485d4ae422a117ac",
+        "after_sha256": "179d6ea095b955f6a7d001133ab7420bbe0ae42411f7d21254e5d28dcf42998c"
+      },
+      "390-backtests-已完成": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": false,
+        "png_bytes_equal": false,
+        "before_sha256": "ba92aeb1f9f5e0b1d32d07ccc02fa258a22ea22bf2b0aac447032e6cd62efaa0",
+        "after_sha256": "79870f4e09176800966dcdbf9ea6bd995829c3cc57bd360f0c0a31ca6fb89a85"
+      },
+      "390-backtests-失败": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": false,
+        "png_bytes_equal": false,
+        "before_sha256": "12686d841c3e27a1e428456a163d5ec0ba6f4d37ea29942155a3c27289c0d7a6",
+        "after_sha256": "feae983262923274bf8500882bd57fe71e0a3ac49c8a16ce4a2badec4d06cf1c"
+      },
+      "390-backtests-expanded": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": false,
+        "png_bytes_equal": false,
+        "before_sha256": "5500eac4dda8d3eb46bdf811fb8d5d04a994e70fe76f2aedf06d7bd11a5c0649",
+        "after_sha256": "3ee64f9d3322876406267dd09783731838655f0e23ef169ef0f6394f4ce6d499"
+      },
+      "390-backtests-delete-preview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": false,
+        "png_bytes_equal": false,
+        "before_sha256": "1fa9a343509afea610ecb559277eeaf3157517bf82a216b4d01fa1a083edd7c7",
+        "after_sha256": "09d2b783e881edb86754f5ea89c6744daf35f690c6a535ac578093bf337a5ad5"
+      },
+      "390-home-overview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "07510584cdfb88813f60f096836132e25945d233f6ecea13abe93836f7a1ca0f",
+        "after_sha256": "07510584cdfb88813f60f096836132e25945d233f6ecea13abe93836f7a1ca0f"
+      },
+      "390-dashboard-overview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "07510584cdfb88813f60f096836132e25945d233f6ecea13abe93836f7a1ca0f",
+        "after_sha256": "07510584cdfb88813f60f096836132e25945d233f6ecea13abe93836f7a1ca0f"
+      },
+      "1600-backtests-overview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "837dc45dcee644713addadcc885a68b9d17525dce5133b837854138a3cbf3add",
+        "after_sha256": "837dc45dcee644713addadcc885a68b9d17525dce5133b837854138a3cbf3add"
+      },
+      "1600-backtests-运行中": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "20378f92d0a907b55cea0d8c8c1a050fe787932a86eb82d099d421dff64df9ef",
+        "after_sha256": "20378f92d0a907b55cea0d8c8c1a050fe787932a86eb82d099d421dff64df9ef"
+      },
+      "1600-backtests-已完成": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "ee62426c0542fbfd2ed450d148230b99cf9af19923df68bd97392421817e8313",
+        "after_sha256": "ee62426c0542fbfd2ed450d148230b99cf9af19923df68bd97392421817e8313"
+      },
+      "1600-backtests-失败": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "c60cd02e43980542f08b4307cad5f07e7514586672d293ca48fb4d81be2aee28",
+        "after_sha256": "c60cd02e43980542f08b4307cad5f07e7514586672d293ca48fb4d81be2aee28"
+      },
+      "1600-backtests-expanded": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "e330a9d993907953c689c0efa36bd5497ed6f8a3fdf63dc332420b4cf3836ba3",
+        "after_sha256": "e330a9d993907953c689c0efa36bd5497ed6f8a3fdf63dc332420b4cf3836ba3"
+      },
+      "1600-backtests-delete-preview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "70fde30c7358f2aefa81f233e1fc561025e037827bb1a7557d45bf867669cc19",
+        "after_sha256": "70fde30c7358f2aefa81f233e1fc561025e037827bb1a7557d45bf867669cc19"
+      },
+      "1600-home-overview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "6655123a973dbda45fabea908bc0e7e4b6becc0cc6c721ceee7d3643268bab6e",
+        "after_sha256": "6655123a973dbda45fabea908bc0e7e4b6becc0cc6c721ceee7d3643268bab6e"
+      },
+      "1600-dashboard-overview": {
+        "semantic_fields_equal": true,
+        "expected_unchanged": true,
+        "png_bytes_equal": true,
+        "before_sha256": "6655123a973dbda45fabea908bc0e7e4b6becc0cc6c721ceee7d3643268bab6e",
+        "after_sha256": "6655123a973dbda45fabea908bc0e7e4b6becc0cc6c721ceee7d3643268bab6e"
+      }
+    },
+    "hero_pairs": 30,
+    "hero_proof": {
+      "0-1600-_-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "b00b52efb2e0fbd03689c2f21c1dde235697a0a21f887da34a4393238ebd4543",
+        "after_sha256": "b00b52efb2e0fbd03689c2f21c1dde235697a0a21f887da34a4393238ebd4543"
+      },
+      "0-1600-_-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "b00b52efb2e0fbd03689c2f21c1dde235697a0a21f887da34a4393238ebd4543",
+        "after_sha256": "b00b52efb2e0fbd03689c2f21c1dde235697a0a21f887da34a4393238ebd4543"
+      },
+      "0-1600-_-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "b00b52efb2e0fbd03689c2f21c1dde235697a0a21f887da34a4393238ebd4543",
+        "after_sha256": "b00b52efb2e0fbd03689c2f21c1dde235697a0a21f887da34a4393238ebd4543"
+      },
+      "0-1600-_backtests-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5ba183cee77b3999b86b6e117335069cd6f02a9378bb31ff7c548022243be10e",
+        "after_sha256": "5ba183cee77b3999b86b6e117335069cd6f02a9378bb31ff7c548022243be10e"
+      },
+      "0-1600-_backtests-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5ba183cee77b3999b86b6e117335069cd6f02a9378bb31ff7c548022243be10e",
+        "after_sha256": "5ba183cee77b3999b86b6e117335069cd6f02a9378bb31ff7c548022243be10e"
+      },
+      "0-1600-_backtests-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5ba183cee77b3999b86b6e117335069cd6f02a9378bb31ff7c548022243be10e",
+        "after_sha256": "5ba183cee77b3999b86b6e117335069cd6f02a9378bb31ff7c548022243be10e"
+      },
+      "0-1600-_platform-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "339256918a9ecea2e4ff8a890d43d883d0825e2f32ca23a8e9bd0e5cc5bd33fa",
+        "after_sha256": "339256918a9ecea2e4ff8a890d43d883d0825e2f32ca23a8e9bd0e5cc5bd33fa"
+      },
+      "0-1600-_platform-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "339256918a9ecea2e4ff8a890d43d883d0825e2f32ca23a8e9bd0e5cc5bd33fa",
+        "after_sha256": "339256918a9ecea2e4ff8a890d43d883d0825e2f32ca23a8e9bd0e5cc5bd33fa"
+      },
+      "0-1600-_platform-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "339256918a9ecea2e4ff8a890d43d883d0825e2f32ca23a8e9bd0e5cc5bd33fa",
+        "after_sha256": "339256918a9ecea2e4ff8a890d43d883d0825e2f32ca23a8e9bd0e5cc5bd33fa"
+      },
+      "0-1600-_reports_7-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "bfb85b42494a7af7b540e6560412374b451bef9ec565777671f3e8a777e3720a",
+        "after_sha256": "bfb85b42494a7af7b540e6560412374b451bef9ec565777671f3e8a777e3720a"
+      },
+      "0-1600-_reports_7-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "bfb85b42494a7af7b540e6560412374b451bef9ec565777671f3e8a777e3720a",
+        "after_sha256": "bfb85b42494a7af7b540e6560412374b451bef9ec565777671f3e8a777e3720a"
+      },
+      "0-1600-_reports_7-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "bfb85b42494a7af7b540e6560412374b451bef9ec565777671f3e8a777e3720a",
+        "after_sha256": "bfb85b42494a7af7b540e6560412374b451bef9ec565777671f3e8a777e3720a"
+      },
+      "0-1600-_templates-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "f103e684986cf3ae38a23c963370080b0a67057defa18d6c5f599f46d057f0b7",
+        "after_sha256": "f103e684986cf3ae38a23c963370080b0a67057defa18d6c5f599f46d057f0b7"
+      },
+      "0-1600-_templates-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "f103e684986cf3ae38a23c963370080b0a67057defa18d6c5f599f46d057f0b7",
+        "after_sha256": "f103e684986cf3ae38a23c963370080b0a67057defa18d6c5f599f46d057f0b7"
+      },
+      "0-1600-_templates-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "f103e684986cf3ae38a23c963370080b0a67057defa18d6c5f599f46d057f0b7",
+        "after_sha256": "f103e684986cf3ae38a23c963370080b0a67057defa18d6c5f599f46d057f0b7"
+      },
+      "0-390-_-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "bd6c9cc5214dc2840d5dc6b8830813ccf26b80b125f9c8e50ae68567ed71a747",
+        "after_sha256": "bd6c9cc5214dc2840d5dc6b8830813ccf26b80b125f9c8e50ae68567ed71a747"
+      },
+      "0-390-_-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "bd6c9cc5214dc2840d5dc6b8830813ccf26b80b125f9c8e50ae68567ed71a747",
+        "after_sha256": "bd6c9cc5214dc2840d5dc6b8830813ccf26b80b125f9c8e50ae68567ed71a747"
+      },
+      "0-390-_-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "bd6c9cc5214dc2840d5dc6b8830813ccf26b80b125f9c8e50ae68567ed71a747",
+        "after_sha256": "bd6c9cc5214dc2840d5dc6b8830813ccf26b80b125f9c8e50ae68567ed71a747"
+      },
+      "0-390-_backtests-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "cf138e5616ac3b57625734f099a691a4b5e4a912bfb7f713af3430c1d812ee51",
+        "after_sha256": "cf138e5616ac3b57625734f099a691a4b5e4a912bfb7f713af3430c1d812ee51"
+      },
+      "0-390-_backtests-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "cf138e5616ac3b57625734f099a691a4b5e4a912bfb7f713af3430c1d812ee51",
+        "after_sha256": "cf138e5616ac3b57625734f099a691a4b5e4a912bfb7f713af3430c1d812ee51"
+      },
+      "0-390-_backtests-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "cf138e5616ac3b57625734f099a691a4b5e4a912bfb7f713af3430c1d812ee51",
+        "after_sha256": "cf138e5616ac3b57625734f099a691a4b5e4a912bfb7f713af3430c1d812ee51"
+      },
+      "0-390-_platform-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "18ea14f93c86cac77b19244adeeb45dd4b30977d7e66c75dec78adf92cf85264",
+        "after_sha256": "18ea14f93c86cac77b19244adeeb45dd4b30977d7e66c75dec78adf92cf85264"
+      },
+      "0-390-_platform-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "18ea14f93c86cac77b19244adeeb45dd4b30977d7e66c75dec78adf92cf85264",
+        "after_sha256": "18ea14f93c86cac77b19244adeeb45dd4b30977d7e66c75dec78adf92cf85264"
+      },
+      "0-390-_platform-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "18ea14f93c86cac77b19244adeeb45dd4b30977d7e66c75dec78adf92cf85264",
+        "after_sha256": "18ea14f93c86cac77b19244adeeb45dd4b30977d7e66c75dec78adf92cf85264"
+      },
+      "0-390-_reports_7-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5a5ffcc061152eec6bdc1ee63cab6b8b5f740afb8700077ef92607e498d2813e",
+        "after_sha256": "5a5ffcc061152eec6bdc1ee63cab6b8b5f740afb8700077ef92607e498d2813e"
+      },
+      "0-390-_reports_7-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5a5ffcc061152eec6bdc1ee63cab6b8b5f740afb8700077ef92607e498d2813e",
+        "after_sha256": "5a5ffcc061152eec6bdc1ee63cab6b8b5f740afb8700077ef92607e498d2813e"
+      },
+      "0-390-_reports_7-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "5a5ffcc061152eec6bdc1ee63cab6b8b5f740afb8700077ef92607e498d2813e",
+        "after_sha256": "5a5ffcc061152eec6bdc1ee63cab6b8b5f740afb8700077ef92607e498d2813e"
+      },
+      "0-390-_templates-backtests.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "fbea00c80a948eb69d96c19f9c9593061aa2f9a6e7cad4628e0e4d0017cd3d59",
+        "after_sha256": "fbea00c80a948eb69d96c19f9c9593061aa2f9a6e7cad4628e0e4d0017cd3d59"
+      },
+      "0-390-_templates-dashboard.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "fbea00c80a948eb69d96c19f9c9593061aa2f9a6e7cad4628e0e4d0017cd3d59",
+        "after_sha256": "fbea00c80a948eb69d96c19f9c9593061aa2f9a6e7cad4628e0e4d0017cd3d59"
+      },
+      "0-390-_templates-direct.png": {
+        "png_bytes_equal": true,
+        "before_sha256": "fbea00c80a948eb69d96c19f9c9593061aa2f9a6e7cad4628e0e4d0017cd3d59",
+        "after_sha256": "fbea00c80a948eb69d96c19f9c9593061aa2f9a6e7cad4628e0e4d0017cd3d59"
+      }
+    },
+    "total_pairs": 82,
+    "expected_unchanged_pairs": 52,
+    "identical_png_byte_pairs_among_expected_unchanged": 52,
+    "expected_narrow_layout_change_pairs": 30,
+    "maximum_channel_delta_for_identical_pngs": 0,
+    "comparison_method": "identical encoded PNG bytes imply identical pixels; no image masks or tolerance relaxation",
+    "existing_channel_tolerance": 8,
+    "masks": 0,
+    "semantic_comparison": "all rendered main text, links, visible button and disabled states, request path sets; geometry exact in unchanged cases",
+    "visual_review_files": [
+      "backtest-responsive-preview-390.png",
+      "backtest-responsive-tasks-390.png"
+    ]
+  },
+  "style_measurements": {
+    "html_reference_before": {
+      "base_url": "http://127.0.0.1:3017",
+      "metric": "SSR external stylesheet bytes; gzip is an estimate, not measured wire size",
+      "routes": {
+        "/": {
+          "styles": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "bytes": 27327,
+              "gzip_estimated_bytes": 6050,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "contains_recent_jobs": false
+            },
+            {
+              "path": "/_next/static/css/4ad63cae51c8ce30.css",
+              "bytes": 57525,
+              "gzip_estimated_bytes": 9275,
+              "sha256": "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+              "contains_recent_jobs": true
+            },
+            {
+              "path": "/_next/static/css/b2b22209f5532052.css",
+              "bytes": 29462,
+              "gzip_estimated_bytes": 4980,
+              "sha256": "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "contains_recent_jobs": false
+            }
+          ],
+          "bytes": 114314,
+          "gzip_estimated_bytes": 20305,
+          "contains_recent_jobs": true
+        },
+        "/backtests": {
+          "styles": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "bytes": 27327,
+              "gzip_estimated_bytes": 6050,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "contains_recent_jobs": false
+            },
+            {
+              "path": "/_next/static/css/4ad63cae51c8ce30.css",
+              "bytes": 57525,
+              "gzip_estimated_bytes": 9275,
+              "sha256": "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+              "contains_recent_jobs": true
+            },
+            {
+              "path": "/_next/static/css/774f28c0fd29f624.css",
+              "bytes": 17910,
+              "gzip_estimated_bytes": 3366,
+              "sha256": "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04",
+              "contains_recent_jobs": false
+            }
+          ],
+          "bytes": 102762,
+          "gzip_estimated_bytes": 18691,
+          "contains_recent_jobs": true
+        }
+      }
+    },
+    "html_reference_after": {
+      "base_url": "http://127.0.0.1:3018",
+      "metric": "SSR external stylesheet bytes; gzip is an estimate, not measured wire size",
+      "routes": {
+        "/": {
+          "styles": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "bytes": 27327,
+              "gzip_estimated_bytes": 6050,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "contains_recent_jobs": false
+            },
+            {
+              "path": "/_next/static/css/ed85b7db33dc6ac5.css",
+              "bytes": 51217,
+              "gzip_estimated_bytes": 8442,
+              "sha256": "074a79f18b195cda78c18445282ef805c5b9aba9232d4adc1a552638b2e36599",
+              "contains_recent_jobs": false
+            },
+            {
+              "path": "/_next/static/css/b2b22209f5532052.css",
+              "bytes": 29462,
+              "gzip_estimated_bytes": 4980,
+              "sha256": "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "contains_recent_jobs": false
+            }
+          ],
+          "bytes": 108006,
+          "gzip_estimated_bytes": 19472,
+          "contains_recent_jobs": false
+        },
+        "/backtests": {
+          "styles": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "bytes": 27327,
+              "gzip_estimated_bytes": 6050,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "contains_recent_jobs": false
+            },
+            {
+              "path": "/_next/static/css/ed85b7db33dc6ac5.css",
+              "bytes": 51217,
+              "gzip_estimated_bytes": 8442,
+              "sha256": "074a79f18b195cda78c18445282ef805c5b9aba9232d4adc1a552638b2e36599",
+              "contains_recent_jobs": false
+            },
+            {
+              "path": "/_next/static/css/987557d81588fbec.css",
+              "bytes": 23730,
+              "gzip_estimated_bytes": 4151,
+              "sha256": "8be99252ea04c3c758f7b8a617f022dd623c84a50b816fd5dcf1adfca9b50135",
+              "contains_recent_jobs": true
+            }
+          ],
+          "bytes": 102274,
+          "gzip_estimated_bytes": 18643,
+          "contains_recent_jobs": true
+        }
+      }
+    },
+    "browser_five_second_probe": {
+      "before": {
+        "/": {
+          "capturedAfterMs": 5000,
+          "styles": {
+            "/_next/static/css/47abf8b2cf5581f8.css": {
+              "bytes": 27327,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "recentJobs": false
+            },
+            "/_next/static/css/4ad63cae51c8ce30.css": {
+              "bytes": 57525,
+              "sha256": "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+              "recentJobs": true
+            },
+            "/_next/static/css/b2b22209f5532052.css": {
+              "bytes": 29462,
+              "sha256": "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "recentJobs": false
+            },
+            "/_next/static/css/774f28c0fd29f624.css": {
+              "bytes": 17910,
+              "sha256": "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04",
+              "recentJobs": false
+            },
+            "/_next/static/css/4916049303d0e93f.css": {
+              "bytes": 28759,
+              "sha256": "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+              "recentJobs": false
+            },
+            "/_next/static/css/f4a41707751dd7da.css": {
+              "bytes": 17923,
+              "sha256": "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+              "recentJobs": false
+            },
+            "/_next/static/css/e080b11e8be058c6.css": {
+              "bytes": 97106,
+              "sha256": "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+              "recentJobs": false
+            },
+            "/_next/static/css/bd52d385c21d7c21.css": {
+              "bytes": 24459,
+              "sha256": "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+              "recentJobs": false
+            },
+            "/_next/static/css/2bcdf51af6e59659.css": {
+              "bytes": 22811,
+              "sha256": "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+              "recentJobs": false
+            }
+          },
+          "appliedSheets": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/4ad63cae51c8ce30.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/b2b22209f5532052.css",
+              "disabled": false
+            }
+          ],
+          "fetchedBytes": 323282,
+          "appliedBytes": 114314,
+          "fetchedRecentJobs": true,
+          "appliedRecentJobs": true
+        },
+        "/backtests": {
+          "capturedAfterMs": 5000,
+          "styles": {
+            "/_next/static/css/47abf8b2cf5581f8.css": {
+              "bytes": 27327,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "recentJobs": false
+            },
+            "/_next/static/css/774f28c0fd29f624.css": {
+              "bytes": 17910,
+              "sha256": "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04",
+              "recentJobs": false
+            },
+            "/_next/static/css/4ad63cae51c8ce30.css": {
+              "bytes": 57525,
+              "sha256": "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+              "recentJobs": true
+            },
+            "/_next/static/css/e080b11e8be058c6.css": {
+              "bytes": 97106,
+              "sha256": "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+              "recentJobs": false
+            },
+            "/_next/static/css/2bcdf51af6e59659.css": {
+              "bytes": 22811,
+              "sha256": "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+              "recentJobs": false
+            },
+            "/_next/static/css/4916049303d0e93f.css": {
+              "bytes": 28759,
+              "sha256": "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+              "recentJobs": false
+            },
+            "/_next/static/css/f4a41707751dd7da.css": {
+              "bytes": 17923,
+              "sha256": "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+              "recentJobs": false
+            },
+            "/_next/static/css/bd52d385c21d7c21.css": {
+              "bytes": 24459,
+              "sha256": "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+              "recentJobs": false
+            },
+            "/_next/static/css/b2b22209f5532052.css": {
+              "bytes": 29462,
+              "sha256": "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "recentJobs": false
+            }
+          },
+          "appliedSheets": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/4ad63cae51c8ce30.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/774f28c0fd29f624.css",
+              "disabled": false
+            }
+          ],
+          "fetchedBytes": 323282,
+          "appliedBytes": 102762,
+          "fetchedRecentJobs": true,
+          "appliedRecentJobs": true
+        }
+      },
+      "after": {
+        "/": {
+          "capturedAfterMs": 5000,
+          "styles": {
+            "/_next/static/css/47abf8b2cf5581f8.css": {
+              "bytes": 27327,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "recentJobs": false
+            },
+            "/_next/static/css/ed85b7db33dc6ac5.css": {
+              "bytes": 51217,
+              "sha256": "074a79f18b195cda78c18445282ef805c5b9aba9232d4adc1a552638b2e36599",
+              "recentJobs": false
+            },
+            "/_next/static/css/b2b22209f5532052.css": {
+              "bytes": 29462,
+              "sha256": "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "recentJobs": false
+            },
+            "/_next/static/css/987557d81588fbec.css": {
+              "bytes": 23730,
+              "sha256": "8be99252ea04c3c758f7b8a617f022dd623c84a50b816fd5dcf1adfca9b50135",
+              "recentJobs": true
+            },
+            "/_next/static/css/4916049303d0e93f.css": {
+              "bytes": 28759,
+              "sha256": "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+              "recentJobs": false
+            },
+            "/_next/static/css/f4a41707751dd7da.css": {
+              "bytes": 17923,
+              "sha256": "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+              "recentJobs": false
+            },
+            "/_next/static/css/e080b11e8be058c6.css": {
+              "bytes": 97106,
+              "sha256": "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+              "recentJobs": false
+            },
+            "/_next/static/css/bd52d385c21d7c21.css": {
+              "bytes": 24459,
+              "sha256": "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+              "recentJobs": false
+            },
+            "/_next/static/css/2bcdf51af6e59659.css": {
+              "bytes": 22811,
+              "sha256": "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+              "recentJobs": false
+            }
+          },
+          "appliedSheets": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/ed85b7db33dc6ac5.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/b2b22209f5532052.css",
+              "disabled": false
+            }
+          ],
+          "fetchedBytes": 322794,
+          "appliedBytes": 108006,
+          "fetchedRecentJobs": true,
+          "appliedRecentJobs": false
+        },
+        "/backtests": {
+          "capturedAfterMs": 5000,
+          "styles": {
+            "/_next/static/css/47abf8b2cf5581f8.css": {
+              "bytes": 27327,
+              "sha256": "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "recentJobs": false
+            },
+            "/_next/static/css/ed85b7db33dc6ac5.css": {
+              "bytes": 51217,
+              "sha256": "074a79f18b195cda78c18445282ef805c5b9aba9232d4adc1a552638b2e36599",
+              "recentJobs": false
+            },
+            "/_next/static/css/987557d81588fbec.css": {
+              "bytes": 23730,
+              "sha256": "8be99252ea04c3c758f7b8a617f022dd623c84a50b816fd5dcf1adfca9b50135",
+              "recentJobs": true
+            },
+            "/_next/static/css/e080b11e8be058c6.css": {
+              "bytes": 97106,
+              "sha256": "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+              "recentJobs": false
+            },
+            "/_next/static/css/2bcdf51af6e59659.css": {
+              "bytes": 22811,
+              "sha256": "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+              "recentJobs": false
+            },
+            "/_next/static/css/4916049303d0e93f.css": {
+              "bytes": 28759,
+              "sha256": "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+              "recentJobs": false
+            },
+            "/_next/static/css/f4a41707751dd7da.css": {
+              "bytes": 17923,
+              "sha256": "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+              "recentJobs": false
+            },
+            "/_next/static/css/bd52d385c21d7c21.css": {
+              "bytes": 24459,
+              "sha256": "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+              "recentJobs": false
+            },
+            "/_next/static/css/b2b22209f5532052.css": {
+              "bytes": 29462,
+              "sha256": "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "recentJobs": false
+            }
+          },
+          "appliedSheets": [
+            {
+              "path": "/_next/static/css/47abf8b2cf5581f8.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/ed85b7db33dc6ac5.css",
+              "disabled": false
+            },
+            {
+              "path": "/_next/static/css/987557d81588fbec.css",
+              "disabled": false
+            }
+          ],
+          "fetchedBytes": 322794,
+          "appliedBytes": 102274,
+          "fetchedRecentJobs": true,
+          "appliedRecentJobs": true
+        }
+      }
+    },
+    "metric_limits": [
+      "response body bytes are uncompressed; not wire transfer bytes",
+      "enabled external CSS sheets are document.styleSheets href entries with disabled=false, not CSS Coverage used bytes",
+      "five-second fetched total is a union of CSS URLs, not repeated transfers or an unbounded-session total",
+      "gzip values are per-file estimates",
+      "no CPU, P95 or page latency speedup claim"
+    ],
+    "home_enabled_css_reduction_bytes": 6308,
+    "five_second_unique_css_reduction_bytes": 488,
+    "emitted_css_js_assets": {
+      "before": {
+        "css": {
+          "files": 10,
+          "bytes": 324445,
+          "gzip_estimated_bytes": 56196
+        },
+        "js": {
+          "files": 78,
+          "bytes": 4702193,
+          "gzip_estimated_bytes": 1479839
+        }
+      },
+      "after": {
+        "css": {
+          "files": 10,
+          "bytes": 323957,
+          "gzip_estimated_bytes": 56148
+        },
+        "js": {
+          "files": 78,
+          "bytes": 4702311,
+          "gzip_estimated_bytes": 1479912
+        }
+      }
+    },
+    "emitted_js_increase_bytes": 118,
+    "emitted_css_js_combined_gzip_estimate_delta_bytes": 25,
+    "observed_prefetch": {
+      "interaction": "open fresh homepage; no navigation or pointer interaction; wait 5 seconds",
+      "rsc_request_count": 33,
+      "explicit_prefetch_flag_count": 33,
+      "paths": [
+        "/",
+        "/backtests",
+        "/market-data",
+        "/market-data/kline",
+        "/platform",
+        "/reports",
+        "/reports/7",
+        "/signals",
+        "/templates"
+      ],
+      "requests": [
+        {
+          "path": "/backtests",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/platform",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/templates",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/market-data",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/signals",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/backtests",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/backtests",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_index"
+        },
+        {
+          "path": "/backtests",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/backtests"
+        },
+        {
+          "path": "/backtests",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/backtests/__PAGE__"
+        },
+        {
+          "path": "/platform",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/platform",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/platform"
+        },
+        {
+          "path": "/platform",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/platform/__PAGE__"
+        },
+        {
+          "path": "/reports/7",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/reports",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/signals",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/signals",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/signals"
+        },
+        {
+          "path": "/signals",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/signals/__PAGE__"
+        },
+        {
+          "path": "/reports/7",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": ""
+        },
+        {
+          "path": "/reports",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/reports",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/reports/__PAGE__"
+        },
+        {
+          "path": "/templates",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/templates",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/templates"
+        },
+        {
+          "path": "/templates",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/templates/__PAGE__"
+        },
+        {
+          "path": "/market-data",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/market-data",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/market-data"
+        },
+        {
+          "path": "/market-data",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/market-data/__PAGE__"
+        },
+        {
+          "path": "/",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/__PAGE__"
+        },
+        {
+          "path": "/market-data/kline",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        },
+        {
+          "path": "/market-data/kline",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_head"
+        },
+        {
+          "path": "/market-data/kline",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/market-data/kline"
+        },
+        {
+          "path": "/market-data/kline",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/market-data/kline/__PAGE__"
+        },
+        {
+          "path": "/market-data/kline",
+          "type": "fetch",
+          "rsc": "1",
+          "prefetch": "1",
+          "segment": "/_tree"
+        }
+      ]
+    }
+  },
+  "default_route_budget": {
+    "config_changed": false,
+    "threshold_ms": 500,
+    "trace_and_video": "default retain-on-failure; unchanged",
+    "samples_per_route_per_run": 3,
+    "execution_order": [
+      "new_initial",
+      "old_control",
+      "new_repeat"
+    ],
+    "total_samples": 117,
+    "runs": {
+      "new_initial": {
+        "coverage_test": "passed",
+        "budget_test": "failed",
+        "sample_count": 39,
+        "routes": [
+          {
+            "path": "/",
+            "samples_ms": [
+              371,
+              275,
+              191
+            ],
+            "median_ms": 275,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "samples_ms": [
+              578,
+              306,
+              226
+            ],
+            "median_ms": 306,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "samples_ms": [
+              585,
+              298,
+              508
+            ],
+            "median_ms": 508,
+            "budget_ms": 500,
+            "api_budget": 3,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "samples_ms": [
+              694,
+              494,
+              829
+            ],
+            "median_ms": 694,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/backtests",
+            "samples_ms": [
+              536,
+              451,
+              487
+            ],
+            "median_ms": 487,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "path": "/experiments",
+            "samples_ms": [
+              129,
+              553,
+              472
+            ],
+            "median_ms": 472,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/reports",
+            "samples_ms": [
+              506,
+              589,
+              518
+            ],
+            "median_ms": 518,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "samples_ms": [
+              651,
+              598,
+              553
+            ],
+            "median_ms": 598,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "samples_ms": [
+              473,
+              411,
+              412
+            ],
+            "median_ms": 412,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/templates",
+            "samples_ms": [
+              472,
+              371,
+              430
+            ],
+            "median_ms": 430,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/platform",
+            "samples_ms": [
+              133,
+              184,
+              224
+            ],
+            "median_ms": 184,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "samples_ms": [
+              206,
+              206,
+              176
+            ],
+            "median_ms": 206,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "samples_ms": [
+              219,
+              261,
+              176
+            ],
+            "median_ms": 219,
+            "budget_ms": 500,
+            "api_budget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "over_budget": [
+          "/signals",
+          "/market-data",
+          "/reports",
+          "/reports/7"
+        ]
+      },
+      "old_control": {
+        "coverage_test": "passed",
+        "budget_test": "failed",
+        "sample_count": 39,
+        "routes": [
+          {
+            "path": "/",
+            "samples_ms": [
+              198,
+              137,
+              133
+            ],
+            "median_ms": 137,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "samples_ms": [
+              612,
+              175,
+              178
+            ],
+            "median_ms": 178,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "samples_ms": [
+              274,
+              542,
+              211
+            ],
+            "median_ms": 274,
+            "budget_ms": 500,
+            "api_budget": 3,
+            "api_counts": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "samples_ms": [
+              558,
+              546,
+              605
+            ],
+            "median_ms": 558,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/backtests",
+            "samples_ms": [
+              599,
+              486,
+              481
+            ],
+            "median_ms": 486,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "path": "/experiments",
+            "samples_ms": [
+              142,
+              609,
+              467
+            ],
+            "median_ms": 467,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "path": "/reports",
+            "samples_ms": [
+              466,
+              542,
+              546
+            ],
+            "median_ms": 542,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "samples_ms": [
+              531,
+              472,
+              452
+            ],
+            "median_ms": 472,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "samples_ms": [
+              707,
+              474,
+              579
+            ],
+            "median_ms": 579,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/templates",
+            "samples_ms": [
+              500,
+              495,
+              354
+            ],
+            "median_ms": 495,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/platform",
+            "samples_ms": [
+              156,
+              207,
+              145
+            ],
+            "median_ms": 156,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "samples_ms": [
+              184,
+              158,
+              297
+            ],
+            "median_ms": 184,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "samples_ms": [
+              180,
+              146,
+              224
+            ],
+            "median_ms": 180,
+            "budget_ms": 500,
+            "api_budget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "over_budget": [
+          "/market-data",
+          "/reports",
+          "/reports/batches/1"
+        ]
+      },
+      "new_repeat": {
+        "coverage_test": "passed",
+        "budget_test": "failed",
+        "sample_count": 39,
+        "routes": [
+          {
+            "path": "/",
+            "samples_ms": [
+              314,
+              353,
+              164
+            ],
+            "median_ms": 314,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "samples_ms": [
+              659,
+              437,
+              216
+            ],
+            "median_ms": 437,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "samples_ms": [
+              513,
+              579,
+              190
+            ],
+            "median_ms": 513,
+            "budget_ms": 500,
+            "api_budget": 3,
+            "api_counts": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "samples_ms": [
+              562,
+              624,
+              603
+            ],
+            "median_ms": 603,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/backtests",
+            "samples_ms": [
+              605,
+              598,
+              497
+            ],
+            "median_ms": 598,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "path": "/experiments",
+            "samples_ms": [
+              167,
+              504,
+              439
+            ],
+            "median_ms": 439,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/reports",
+            "samples_ms": [
+              475,
+              391,
+              453
+            ],
+            "median_ms": 453,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "samples_ms": [
+              479,
+              548,
+              440
+            ],
+            "median_ms": 479,
+            "budget_ms": 500,
+            "api_budget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "samples_ms": [
+              460,
+              383,
+              450
+            ],
+            "median_ms": 450,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/templates",
+            "samples_ms": [
+              428,
+              418,
+              429
+            ],
+            "median_ms": 428,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "path": "/platform",
+            "samples_ms": [
+              164,
+              278,
+              195
+            ],
+            "median_ms": 195,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "samples_ms": [
+              225,
+              168,
+              248
+            ],
+            "median_ms": 225,
+            "budget_ms": 500,
+            "api_budget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "samples_ms": [
+              185,
+              227,
+              151
+            ],
+            "median_ms": 185,
+            "budget_ms": 500,
+            "api_budget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "over_budget": [
+          "/signals",
+          "/market-data",
+          "/backtests"
+        ]
+      }
+    },
+    "interpretation": "All three runs fail; fixed nonrandom order, only three samples each. Old reports also exceed budget; new report detail repeats near old control. Do not attribute jitter to CSS or claim that timing regressions are excluded."
+  },
+  "reproduction": {
+    "styles_tool": "tools/measure_backtest_styles.py",
+    "browser_test": "frontend/tests/smoke/backtest-responsive.spec.ts",
+    "capture_env": "BACKTEST_RESPONSIVE_CAPTURE_DIR",
+    "vscode_entry": "回测页：生产样式体积采集"
+  },
+  "evidence_root": [
+    ".run/site-refactor/backtest-responsive-*",
+    ".run/site-refactor/backtest-styles-*"
+  ],
+  "remaining": [
+    "global 500ms route budget failures",
+    "automatic navigation prefetch and other shared costs",
+    "backtest runtime and polling modules",
+    "remaining per-page/module audit"
+  ]
+}

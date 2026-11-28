@@ -1,0 +1,114 @@
+version: 1
+
+# python strategy_studio_cli.py --config .\config\cli-market-signal-pipeline.example.yaml
+# 用途：默认对全部已启用合约池的当前成员完成 Yahoo 日线更新、指标、信号和闭环段计算；不回测。
+# 包含全球指数合集（global_indices）；执行前自动补齐缺失内置池，按合约去重更新。
+#
+# 文字版流程图（网络 / 内存 / 数据库边界）：
+# [DB：读取 CN 码表快照中 listing_status=active 的合约或 symbol_pool 成员，按 symbol 去重]
+#   -> [DB：合约池成员中的 CN 代码若已标记 delisted，则在下载前过滤]
+#   -> [日志：记录已跳过的退市代码样本]
+#   -> [DB：读取序列版本与月度审计时间，决定全历史审计或安全增量窗口]
+#   -> [阶段 1，合约级并发：网络 Yahoo 尾部 K 线 + 公司行动 -> 内存 DataFrame]
+#   -> [每个成功合约的 DB 事务：upsert instrument / alias / raw series / MarketDataBar]
+#   -> [同一事务：写 MARKET_DATA_PIPELINE_PROCESS_KEY 水位 -> commit；失败则回滚且不写水位]
+#   -> [阶段 2：DB 一次读取 series 内容版本 + 派生水位；命中则完全不读 K 线]
+#   -> [DB：未命中序列按有界分片读取；可增量时只读信号上下文 + 脏区间后缀]
+#   -> [内存：按物理核/内存预算自适应并发，精确递推 EMA 与信号闭环]
+#   -> [DB：每个分片算完即写，成功提交后才推进派生水位并释放内存]
+#   -> [TTY 控制台：Rich 固定面板显示阶段、ETA、CPU、RSS/峰值、可用内存、I/O；日志重定向回退文本]
+#
+# 日线日常运行只下载末根 K 线前的重叠窗口，并检查 Yahoo 分红与拆合股；公司行动会
+# 修复此前 Adj Close 并触发派生重算。每月一次全历史审计覆盖 Yahoo 的迟到修订。
+execution:
+  # 阶段 1 K 线下载会拆成单合约行情子任务；这里仅控制下载并发。
+  # 通过此 YAML 调整，范围 1-8。Yahoo 对高并发较敏感，
+  # 建议从 4 开始，需要更快再提高到 8。
+  max_processes: 4
+  # 阶段 2 指标/信号/闭环在内存中并发计算，随后按持久化分片批量写库并分别提交。
+  # 仅支持 YAML 配置，范围 1-32；通常可明显高于下载并发。
+  compute_workers: 12
+  # 非交互日志的详细摘要间隔，范围 5-300 秒；TTY Rich 面板以最多 4Hz 刷新，业务采样不变。
+  progress_interval_seconds: 15
+  # compact（默认）突出剩余工作量、剩余时间和预计完成时刻；detailed 展开事件/资源；
+  # plain 强制逐行文本，适合旧终端或人工保存日志。
+  console_display: plain
+  # auto 会按当前可用内存推导（默认最多使用约 2GiB 任务预算）；也可填 >=256 的 MiB。
+  derivative_memory_limit_mb: auto
+  # auto 会综合实际物理核与内存预算推导，运行中还会按 RSS/可用内存缩放下一分片。
+  derivative_batch_symbols: auto
+  # true 时强制跳过阶段 1 K 线下载，直接进入阶段 2 指标/信号/闭环检查。
+  # K 线内容版本及派生运行时配置均未变化的合约会自动跳过；默认 false。
+  skip_download_stage: false
+  # true 时忽略派生新鲜度水位，对已有 K 线完整重算指标/信号/闭环。
+  # 仅用于修复历史数据或排障；正常定时运行请保持 false，以避免重复写库。
+  force_derivative_recalculation: false
+  # true 时即使派生输入未变化，也会删建 Signals 页面读模型；仅修复读模型时启用。
+  force_read_model_rebuild: false
+
+market_data_runtime:
+  download_intervals:
+    - 1d
+
+  period_by_interval:
+    # 仅用于首次建库、复权口径迁移及月度全历史审计；日常日线不再全量下载。
+    1d: ""
+
+  daily_sync:
+    # 日常请求从本地末根 K 向前回看 max(overlap_calendar_days, action_lookback_days)，
+    # 当前为 45 天；同时修复最终 bar 与近期 Yahoo 修订。
+    overlap_calendar_days: 5
+    # 公司行动回看窗口也参与确定实际行情下载起点。
+    action_lookback_days: 45
+    # 以每个序列最近一次成功全历史审计为准；到期才请求 Yahoo max。
+    full_audit_interval_days: 31
+
+  derivative:
+    # indicator_keys 按指标族控制宽表预计算列。
+    # 例如 ema 会自动补齐当前默认信号依赖的 ema20 / ema100。
+    # Merla 递推 SMA 仍由信号算法内部计算，不复用这里的通用 SMA 列。
+    indicator_keys:
+      - ema
+
+    # pipeline 默认按这里计算信号；market_signal_pipeline 任务自身的
+    # signal_keys 会覆盖本任务的信号列表，避免只改任务级配置却没生效。
+    signal_keys:
+      - ema_cross_20_100
+      - ema_cross_20_100_trend_filtered
+      - ema_cross_20_100_oscillation_filtered
+      - ema_cross_20_100_filtered
+      - ema_cross_20_100_fast_rising_filtered
+
+    # 仅对 signal_keys 中出现的信号生效；这里给增强版 EMA 金叉配置。
+    # 信号定义默认值仍是 2%，但对 csi_300 日线样例过严，近 10 年几乎不出
+    # `filtered_golden_cross`。样例模板改用 0.1% 作为覆盖值，保留“EMA100 需
+    # 要抬头”的约束，同时让 recent segments / 回测样本能稳定看到结果。
+    signal_parameters:
+      ema_cross_20_100_filtered:
+        min_slow_slope_return: 0.001
+
+    # 信号闭环段默认只计算做多方向：买入状态开始、卖出状态结束。
+    # 如需同时落库做空/避险段，改为 true。
+    include_short_segments: false
+
+tasks:
+  - kind: market_signal_pipeline
+    name: 每日任务
+    # symbol_pool 与 market 至少配置一个，也可以同时配置：
+    # - symbol_pool: 使用数据库维护的合约池；其中已在 CN 码表明确标为 delisted
+    #   的成员会在下载和派生前跳过，历史池成员本身不会被删除；
+    # - symbol_pool: all 表示展开所有已启用合约池（含全球指数合集），并按 symbol 去重；
+    # - market: 使用已缓存的市场全集，支持 US / HK / CN / JP；CN 由独立的
+    #   market_universe_refresh 任务从东方财富普通 A 股清单刷新，自动跳过 listing_status=delisted
+    #   的代码，再从 Yahoo 下载其余行情。
+    # - 同时配置时：先取合约池成员，再按 market 过滤。
+    symbol_pool: all
+    # false（默认）仅处理每个池的最新成员版本；true 时把历史版本中已退出当前池的
+    # 代码也按 symbol 去重后参与 K 线下载、指标和信号计算，适合研究完整历史样本。
+    include_historical_pool_members: false
+    interval: all
+    signal_keys:
+      - ema_cross_20_100
+      - ema_cross_20_100_fast_rising_filtered
+    force_download: false
+    # max_symbols: 50

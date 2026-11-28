@@ -1,0 +1,37 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/prepare-production.cjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --require ./scripts/register-unit-tests.cjs --test tests/unit/*.test.ts tests/unit/*.test.cjs tests/unit/*.test.mjs tests/lib/*.test.ts",
+    "test:smoke": "node scripts/run-smoke.cjs",
+    "measure:routes": "node scripts/measure-workbench-routes.cjs",
+    "measure:kline": "node scripts/measure-kline.cjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.2.3",
+    "@ant-design/nextjs-registry": "^1.3.0",
+    "antd": "^6.4.3",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.0.6",
+    "klinecharts": "^9.8.12",
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,4251 @@
+{
+  "scope": "Separate shared API request cache from page activity scheduling across workbench, topbar, backtests, platform and report batches.",
+  "baselineCommit": "e0fe9082b8204abe2be445823a7e92a5bb9cdcf4",
+  "sourceProof": {
+    "baselineCommit": "e0fe9082b8204abe2be445823a7e92a5bb9cdcf4",
+    "modified": [
+      "components/backtests-view.tsx",
+      "components/console-shell.tsx",
+      "components/dashboard-view.tsx",
+      "components/platform-status-view.tsx",
+      "components/reports-hub-view.tsx",
+      "lib/activity-refresh.ts",
+      "lib/api-resource.ts"
+    ],
+    "unchangedSourceFiles": 172,
+    "builds": {
+      "before": {
+        "sourceFiles": 179,
+        "buildId": "X2Lc33LOtoIJa9q2_bBTH",
+        "assets": {
+          ".css": {
+            "count": 10,
+            "bytes": 323957,
+            "sha256": [
+              "074a79f18b195cda78c18445282ef805c5b9aba9232d4adc1a552638b2e36599",
+              "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+              "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+              "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+              "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "8be99252ea04c3c758f7b8a617f022dd623c84a50b816fd5dcf1adfca9b50135",
+              "93d73c7414b1f5e7ba01daf7eda5093fce2067dcbc6ac8672e95abdf99503bda",
+              "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+              "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3"
+            ]
+          },
+          ".js": {
+            "count": 78,
+            "bytes": 4707463,
+            "sha256": [
+              "00638713623ba12b65ed12f46fe5335eb66312d3c5be7cd10cb51e2547bb143e",
+              "04455a9dcfd1242c53269decb3cdec06960b1a9bb499737894f2ac61e819fef6",
+              "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+              "10e0394ea933809e9290ea28f2d5c5c156b9d684360bfcf862d22bfeb02ebb5f",
+              "131119d7a373d0baeb140f8ee12e99291851de7d815127c01dec3580159f9295",
+              "13d4c93c85909b1b4e2b9b9da2b89be7158ed991280ff58011315bca8b879e6b",
+              "17e9d752ac0bac82cfcb81545ad8df498e39a5e1b4e9e3163037ae3fd4067455",
+              "17e9d752ac0bac82cfcb81545ad8df498e39a5e1b4e9e3163037ae3fd4067455",
+              "18c5392659ff3214afceb47179340eacb5c0b723c72ef04cdbd2eb213f4395db",
+              "1a6e1faad53731fbe449c428a22ec0d8ab1a5d3da7897813deae83fce97e422e",
+              "1d12e5ff9eed5c5f6823c0513531fd1127abd4b868048143506083bb43a3a9aa",
+              "25249c375a05035e440c926df6ea18b553e7dd901bce6cf2b9d4ed74c8ce1b90",
+              "26d69b66ff41a42d88eb8f1c4e61c7587cccd5d31994dcb9b6e296f98beaf40c",
+              "2cbc199578b324789cb35e29965ab7507216093b7542564c3d66eeea19c42913",
+              "3177e9c5f9ad8dff41797966671745108a8ccb4da924b6956ca5165245d72478",
+              "354e061a68183208d6569567bb39773b941efd2f719cda926814e3106451715b",
+              "3604ef08a34ae1919f8f0b915068d19026c672434ff76aa73edd54e02998893d",
+              "3d8a155e4c9a29e1b2eb19186f982782d845f57f0f6b68eee442f8e54c0539c3",
+              "3de7a9c5d59fa10e0ca1e6882aa50447a61da6de7059aceb1ec063af24b7edc7",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3eb194b813d30527d38ede3e68b2641f5ba284777f3d87d6dbe464b9302824ca",
+              "40926d56f24bd634b55f5ff899b4686455d58052bfe5d5d00c67d98e0e4c33e7",
+              "41953a74e7c9aef13a0570e9f26e851be2b3993fd1521a38ed88215a66c88c15",
+              "48302a302ad6b0946160fa6a3b93050444dc8529073c17124c7b7e3a5920fd6a",
+              "4d73a51e3449114cd486dc522efaeed44ff83c2707b7986a666875f1fe54a170",
+              "50596b39094abd3111c127fe9e8f3af1a843d40e46aa9a3505bcb42ca114d533",
+              "52d8c475f8c806c390f5657dd0671adc7244f5b8319dc3865c37305f3a06dbea",
+              "55ea4cb1c1ae039bde2aa96b83e1612d66fb84dd59245a8acb845ea56e5d6831",
+              "59c3fdc572c16d8d1b370954353c1886c075ea31b30a1d64b9b88deee02d8b03",
+              "61f07d15b9f80da280c0b6d41ae8c626a548887629e7e7844644354003623b9d",
+              "6210d237baed33b9f4a7836e2c2f6c1f2c16ced2e1508c22f53320c591a103f9",
+              "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+              "6a1b6ec0fcc87284450e70efccddc746100a4f7cf15a91098a1897d63d7e56ab",
+              "6b0ef4b99e7ce9b4a13d159646d6247478387d1d470f337b54ad5011937deabd",
+              "6b1005a2979ac5b4320a76082efe90f040e8e4ca2df2e3e86f21bbfe922e0558",
+              "6b741dfa07541a9ed5702ec0d889af4da97c0fd6ff36e0f82678840ec122beb1",
+              "6c062d7962c79c8043d6f952e75e82e46dc6725eb7ea3b84fefe68e17c2e97bd",
+              "7ba3566295a45e1621b4e1b474076f646492eef05e09a3b2160f75452b7489f9",
+              "7ecfb604546e21e2101b0774922208254b7498f91ebeab01ef88ea783958eaec",
+              "818e29a0673fbc56556d092690db1d4e008f20e2e186d5e1562418e4893ad915",
+              "879a679bcdd8bf3eb9c7eaeb00f10feb5831623dfb35e61765c49879e10c8b91",
+              "8d648264f640271963a6e68818eb3acb87238375726d7c2df6c8bf81dbf9d7ff",
+              "8dc8b43e8ec1f8dbb0f68a78b574c799e6ec5302898decf4f0d5fa08bd2ed3c8",
+              "917517d4c6b1e4a59b87ece4b5ea453535354e9a6b256e3943660ba18ff54e32",
+              "94cda6575e2061931a5795d0741972411ce20341ea50805f7dc9c27e7a0af88d",
+              "95bbcbc602efb923d8b99c4fa9d6af46c7c370cda4fc0f4ad07003bdd649d559",
+              "9cdbceff2a8bac6d267e551371a8b1e5756ff806d60c24c7872692e9ddd1e234",
+              "a4342e888133d126c440878402a048a2bf93d04f94b297918d66e8b7f93441c1",
+              "a8a967978365d6836a4b5842fe6a73f5bfe15404be5fd3d64d8f5e25ec10f4c7",
+              "aa59279d36cd591de6ee6d625a0c1f6947a1c4f06e4ad0aa88184a7a3e7e63a7",
+              "aab7547b274eab2013e2fbb04a78738ba2418e50c19e646c24bdb97860be10bf",
+              "b1b8476a195e59a6ad0eed215a5a5bb6db6dabf919b169602bfbfb490f36ddbc",
+              "b88153fc57f0bdd03b87adb87f66deb1c38e20029dc609e589e1c55c380b6962",
+              "c2562917aea07dadcdd6c782b26d8058069c7574489ac100042f588ff4425740",
+              "c98a91c40310dda62ed1be23c0652a0875cd3d5178a4894e3e48cef4de79ff7e",
+              "cd55bf6e4bc98256a5ba6852b2a54d64c535d6d5ed946afedb0387ba7a7ad106",
+              "d000665bdd78642172e240e73725e0fcd24b34d21cedb9f11e8e9f69cf9c60ae",
+              "d1e8f1240e2d0c2ad18c8bda670f62313e664642b9882c471ce16d42c6fbdac5",
+              "d24c032fd494331f54f163aec423640c4b26e59ae69351ef695037815302d99f",
+              "d4fa31501d45201eea750dc06eb3461b6600ea419381fee33e730ad2a364cd55",
+              "d4fceb05ddec6591dbe5e1c21602aa07a955407e1ee92409c8696e83441829ee",
+              "d5650c84541166599b477efca73dfb69c225bb305aaf8727ae0b98fe8881900e",
+              "d8aaedfc1b65acce7d12b5e8427d9f4efe88266ada6dbfdff884152e69611c41",
+              "decc5a519e70a4f8f1c37c5a23fe835aebf9cdcadf00a4e2c5f7c98a5f517a90",
+              "ea7ee39dd991ca0cb385d735a0a8a8303a2e2b8e431909b49256747805a261ca",
+              "f352d92edd6d5e4c2c25723fd4ff9b666dc07f1fb60899b0178396d263902a90",
+              "f510d62c88488ba895623af5a81f6a95d7c987a68d5d4130c85d2ad134095d7e",
+              "f6905f32ec5dbac58cdc6d4388ca4e08173e5ac1ecf1e4de3083f029ccb4e06c",
+              "fa97fb437f8bc6d42ceb1817baa8c59d95485cf8311d8c36ce6192fea8f11f73",
+              "fcf0d17052205ad654f238c210998d9da4959f53ea8636aade43c2bac9f6982b",
+              "fd2d20e022b80f5886fb0327425cf8c0da3994acbb6853453ba24ba4573386ca",
+              "fff5bce26c5a7b5689031da9932887e05f01381ade52f81a1f8d9a9eb1d1561b"
+            ]
+          }
+        }
+      },
+      "after": {
+        "sourceFiles": 179,
+        "buildId": "fYOk0HlbK06UyfHXcxBKl",
+        "assets": {
+          ".css": {
+            "count": 10,
+            "bytes": 323957,
+            "sha256": [
+              "074a79f18b195cda78c18445282ef805c5b9aba9232d4adc1a552638b2e36599",
+              "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+              "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+              "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+              "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+              "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+              "8be99252ea04c3c758f7b8a617f022dd623c84a50b816fd5dcf1adfca9b50135",
+              "93d73c7414b1f5e7ba01daf7eda5093fce2067dcbc6ac8672e95abdf99503bda",
+              "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+              "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3"
+            ]
+          },
+          ".js": {
+            "count": 78,
+            "bytes": 4709394,
+            "sha256": [
+              "00638713623ba12b65ed12f46fe5335eb66312d3c5be7cd10cb51e2547bb143e",
+              "0325baf856fe680bed142159d1a3f7771ff9f7f34b8815dd2d0f593e53fd43c4",
+              "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+              "10e0394ea933809e9290ea28f2d5c5c156b9d684360bfcf862d22bfeb02ebb5f",
+              "131119d7a373d0baeb140f8ee12e99291851de7d815127c01dec3580159f9295",
+              "13d4c93c85909b1b4e2b9b9da2b89be7158ed991280ff58011315bca8b879e6b",
+              "17596bef9e6bd5f4344ec7c3c98380f473a00bedf5db3f7d10aba664306b0577",
+              "17e9d752ac0bac82cfcb81545ad8df498e39a5e1b4e9e3163037ae3fd4067455",
+              "17e9d752ac0bac82cfcb81545ad8df498e39a5e1b4e9e3163037ae3fd4067455",
+              "18c5392659ff3214afceb47179340eacb5c0b723c72ef04cdbd2eb213f4395db",
+              "1997dc72aba26eb6fce4545be61da127e079da807f65fbce91f87ec58ad8e869",
+              "1d12e5ff9eed5c5f6823c0513531fd1127abd4b868048143506083bb43a3a9aa",
+              "1d985d7b365fe6e46f1625f1085903eecd2dc17695a132c45230c1d2d2b1be3b",
+              "21625c231e1afe78c47a17765f76a2190df39cb8b0d54f01d149e91df9a37824",
+              "223f41f88c465ce03e4e29ff841a69bd38f0af1dccfd2e26212c62962f8cda68",
+              "25249c375a05035e440c926df6ea18b553e7dd901bce6cf2b9d4ed74c8ce1b90",
+              "26d69b66ff41a42d88eb8f1c4e61c7587cccd5d31994dcb9b6e296f98beaf40c",
+              "2c298622dd278e85a4256b57ba55393351412d2619686f155d5b5ad8f96d1abd",
+              "2cbc199578b324789cb35e29965ab7507216093b7542564c3d66eeea19c42913",
+              "2ee2d5b486a31ead180b2cd226e4607639036d670d2bed7d7c1c1bd20954bf15",
+              "3169a960f25ef8d6e690a7e7303658bf8ab5065a09c34adb00307cab6dc56f0c",
+              "3177e9c5f9ad8dff41797966671745108a8ccb4da924b6956ca5165245d72478",
+              "354e061a68183208d6569567bb39773b941efd2f719cda926814e3106451715b",
+              "357d784230e738a1348413e49861439456288b0e1875a39e265796f09d76b534",
+              "3604ef08a34ae1919f8f0b915068d19026c672434ff76aa73edd54e02998893d",
+              "3d8a155e4c9a29e1b2eb19186f982782d845f57f0f6b68eee442f8e54c0539c3",
+              "3de7a9c5d59fa10e0ca1e6882aa50447a61da6de7059aceb1ec063af24b7edc7",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3deec37e00f6916e489a51a1731dcd19d410f52c6b0c19a14d0e3b50de00078f",
+              "3eb194b813d30527d38ede3e68b2641f5ba284777f3d87d6dbe464b9302824ca",
+              "402018cda7f4f83bcbbde55ad1686549be9e8b077453a6aa69470c8410564dbc",
+              "48302a302ad6b0946160fa6a3b93050444dc8529073c17124c7b7e3a5920fd6a",
+              "4e0e6b903ea2d72a09b80f2ccb4b252dbec56eed83466ab025202a99e660d179",
+              "5014e1724e919d8d95cdef6b68972592531aac934dd2d775d26481b7111498a9",
+              "50596b39094abd3111c127fe9e8f3af1a843d40e46aa9a3505bcb42ca114d533",
+              "52d8c475f8c806c390f5657dd0671adc7244f5b8319dc3865c37305f3a06dbea",
+              "57598c0876361b3f6156ec84f963ba097c8ed85522a41d58d653e1bc50505f5d",
+              "59c3fdc572c16d8d1b370954353c1886c075ea31b30a1d64b9b88deee02d8b03",
+              "6361dd63689943e0530cc34ff7d593b739bbcacd590d200eddeb0df4adadd446",
+              "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+              "7ba3566295a45e1621b4e1b474076f646492eef05e09a3b2160f75452b7489f9",
+              "818e29a0673fbc56556d092690db1d4e008f20e2e186d5e1562418e4893ad915",
+              "879a679bcdd8bf3eb9c7eaeb00f10feb5831623dfb35e61765c49879e10c8b91",
+              "8d648264f640271963a6e68818eb3acb87238375726d7c2df6c8bf81dbf9d7ff",
+              "917517d4c6b1e4a59b87ece4b5ea453535354e9a6b256e3943660ba18ff54e32",
+              "93cfb8ebae14f3811cfe90609700e96d0d4c85f572f7b3e541793fbf9973fa9d",
+              "94cda6575e2061931a5795d0741972411ce20341ea50805f7dc9c27e7a0af88d",
+              "95bbcbc602efb923d8b99c4fa9d6af46c7c370cda4fc0f4ad07003bdd649d559",
+              "9fd60d8e372bd4c91ed380fd15b5e102aa22ece1c5e21b285e9010d99429cf25",
+              "a1957380b533396426799cf5b64e717c63d7dfc79c09a52c8d991ee98aa210cf",
+              "a3bc8bc89a5f127fa24f9cb612081444d7a164092c6ac0f906a7fa3d2843ef99",
+              "a4342e888133d126c440878402a048a2bf93d04f94b297918d66e8b7f93441c1",
+              "a8a967978365d6836a4b5842fe6a73f5bfe15404be5fd3d64d8f5e25ec10f4c7",
+              "aab7547b274eab2013e2fbb04a78738ba2418e50c19e646c24bdb97860be10bf",
+              "b2ee5e0d208a46c532409a7552009b475fe66aabe9033d23aa83621cd9c54809",
+              "b88153fc57f0bdd03b87adb87f66deb1c38e20029dc609e589e1c55c380b6962",
+              "beaf9975a1f776590354051b87c346badbe494c3018b67f110355ca6c1fedec5",
+              "cab8a8e905260743e5bfea064ffda929031f22d956fc08142bffb080ca419bf5",
+              "d1e8f1240e2d0c2ad18c8bda670f62313e664642b9882c471ce16d42c6fbdac5",
+              "d3b19dadacc2bfcc38bbbda799e93d0646f1fe6edd0d866b1ffaa4357e31064f",
+              "d4fa31501d45201eea750dc06eb3461b6600ea419381fee33e730ad2a364cd55",
+              "d4fceb05ddec6591dbe5e1c21602aa07a955407e1ee92409c8696e83441829ee",
+              "d5650c84541166599b477efca73dfb69c225bb305aaf8727ae0b98fe8881900e",
+              "d8aaedfc1b65acce7d12b5e8427d9f4efe88266ada6dbfdff884152e69611c41",
+              "decc5a519e70a4f8f1c37c5a23fe835aebf9cdcadf00a4e2c5f7c98a5f517a90",
+              "e27d6e3b2db4d2282cbe650904fccb1b5fc3f83fdaecc1cb0edc305502253438",
+              "f352d92edd6d5e4c2c25723fd4ff9b666dc07f1fb60899b0178396d263902a90",
+              "f4882eba9529d88a6757a22be9f93102af6222f56c68178b4606aa39ecfdf250",
+              "f510d62c88488ba895623af5a81f6a95d7c987a68d5d4130c85d2ad134095d7e",
+              "f6905f32ec5dbac58cdc6d4388ca4e08173e5ac1ecf1e4de3083f029ccb4e06c",
+              "fcf0d17052205ad654f238c210998d9da4959f53ea8636aade43c2bac9f6982b",
+              "fd2d20e022b80f5886fb0327425cf8c0da3994acbb6853453ba24ba4573386ca",
+              "fff5bce26c5a7b5689031da9932887e05f01381ade52f81a1f8d9a9eb1d1561b"
+            ]
+          }
+        }
+      }
+    },
+    "sourceAudit": {
+      "cacheImplementationUnchangedExceptPollingRemoval": true,
+      "pages": {
+        "backtests-view": {
+          "jsxRootsEqual": 1,
+          "unchangedFunctions": [
+            "applyRangePreset",
+            "applyTemplate",
+            "batchPreview",
+            "batchWorkflowSteps",
+            "buildBatchParameterPreview",
+            "buildFieldTip",
+            "buildTemplateFieldValues",
+            "bulkCancelJobs",
+            "bulkRetryJobs",
+            "cancelJob",
+            "cleanSubmittedBacktestValues",
+            "collectBulkTargetIds",
+            "defaultSignalEventTypes",
+            "deleteAllJobs",
+            "deleteJob",
+            "effectiveInterval",
+            "enableSecondaryData",
+            "estimateParameterCombinationCount",
+            "fieldTips",
+            "filteredTemplateOptions",
+            "filteredTemplates",
+            "hasActiveBacktestJobs",
+            "intervalOptionsForForm",
+            "isActiveBacktestStatus",
+            "knownInstruments",
+            "normalizeSymbolValue",
+            "onFinish",
+            "parameterCombinationCount",
+            "previewDurationMinutes",
+            "queryPreset",
+            "refreshBacktestData",
+            "resolveStatus",
+            "retryJob",
+            "runnableCoverages",
+            "selectableSymbolSet",
+            "selectedCoverage",
+            "signalDefinitionOptions",
+            "singleWorkflowSteps",
+            "strategyCapabilityMap",
+            "strategyOptionsForForm",
+            "supportedIntervals"
+          ],
+          "requestKeysAndPaths": [
+            [
+              "\"market-data:overview\"",
+              "\"/api/market-data/overview\""
+            ],
+            [
+              "\"market-data:coverages\"",
+              "\"/api/market-data/coverages\""
+            ],
+            [
+              "\"templates:active\"",
+              "\"/api/templates?active_only=true\""
+            ],
+            [
+              "\"strategies:capabilities\"",
+              "\"/api/strategies/capabilities\""
+            ],
+            [
+              "\"market-data:signals:catalog\"",
+              "\"/api/market-data/signals/catalog\""
+            ],
+            [
+              "\"backtests:list\"",
+              "\"/api/backtests?limit=100\""
+            ],
+            [
+              "\"backtests:summary\"",
+              "\"/api/backtests/summary\""
+            ]
+          ]
+        },
+        "console-shell": {
+          "jsxRootsEqual": 9,
+          "unchangedFunctions": [
+            "ConsoleShellFrame",
+            "handleSearchTemplatesLoaded",
+            "hasActiveShellSnapshot",
+            "resolveSelectedKey",
+            "snapshotContextValue",
+            "snapshotPollInterval",
+            "snapshotState"
+          ],
+          "requestKeysAndPaths": [
+            [
+              "\"dashboard:snapshot:topbar\"",
+              "\"/api/dashboard/snapshot?job_limit=12&report_limit=12\""
+            ]
+          ]
+        },
+        "dashboard-view": {
+          "jsxRootsEqual": 15,
+          "unchangedFunctions": [
+            "LatestResultsCardImpl",
+            "RecentJobsCardImpl",
+            "ReportLibraryOverviewCardImpl",
+            "cancelJob",
+            "focusJob",
+            "handleRefreshDashboard",
+            "hasActiveDashboardRuntime",
+            "instrumentCountReady",
+            "jobs",
+            "libraryStats",
+            "recentJobs",
+            "reports",
+            "retryJob"
+          ],
+          "requestKeysAndPaths": [
+            [
+              "\"dashboard:workbench-snapshot\"",
+              "DASHBOARD_SNAPSHOT_PATH"
+            ]
+          ]
+        },
+        "platform-status-view": {
+          "jsxRootsEqual": 15,
+          "unchangedFunctions": [
+            "PlatformImage",
+            "aggregateProcessesByService",
+            "aggregatedProcessGroups",
+            "diagnosticStatusLabel",
+            "diagnosticTone",
+            "downloadIntegrityReport",
+            "downloadTextFile",
+            "exportCurrentLogs",
+            "filteredLogEntries",
+            "handleCleanupAgedJobs",
+            "latestProcessRows",
+            "localExportCurrentLogs",
+            "parseLogLevel",
+            "processDisplayName",
+            "processRoleLabel",
+            "processes",
+            "refreshPlatform",
+            "runDatabaseCheck",
+            "runHealthCheck",
+            "shouldRefreshPlatformStatus",
+            "showPlatformMetadata"
+          ],
+          "requestKeysAndPaths": [
+            [
+              "\"platform:status\"",
+              "\"/api/platform/status\""
+            ],
+            [
+              "\"platform:processes\"",
+              "\"/api/platform/processes\""
+            ],
+            [
+              "`platform:logs:${logService}:${logLevel}:${logKeyword}`",
+              "`/api/platform/logs?service=${logService}&limit=200&level=${logLevel}&q=${encodeURIComponent(logKeyword)}`"
+            ]
+          ]
+        },
+        "reports-hub-view": {
+          "jsxRootsEqual": 7,
+          "unchangedFunctions": [
+            "ReportsHubView",
+            "isReportsHubTab",
+            "items",
+            "parseTab",
+            "resolveReportsHubTab"
+          ],
+          "requestKeysAndPaths": [
+            [
+              "\"report-batches:hub\"",
+              "\"/api/report-batches?limit=20\""
+            ]
+          ]
+        }
+      }
+    },
+    "fixtureAudit": {
+      "platformPayloadUnchanged": true,
+      "sha256": "a1e81deb09127d8cecba83d97660ddd25312802969ed890a3aeeabbcba2e6916"
+    },
+    "cssIdentical": true,
+    "currentSourceByteForByteMatchesBuild": true,
+    "unchangedGateFiles": {
+      "frontend/playwright.config.ts": "6e6f980a32afc1ede5c6e2e43f31594a4ce5c05f52745a9ab04f5e4ee7c7a23b",
+      "frontend/tests/smoke/workbench-performance.spec.ts": "6aa7c6d0d28f58b142e0afd1564ff591f759c13340b00a3d1ed55e5b0c4ff4a1"
+    }
+  },
+  "method": {
+    "data": "fixed complete API fixtures; all unmatched browser API requests fail closed; no business DB writes",
+    "samples": "five routes at 1600px runtime and 390px layout, one sample each, before then after serially; fresh active and terminal contexts per route",
+    "fixedBrowserDate": "2026-10-26T00:00:00Z using Date-only Proxy; native setInterval is preserved",
+    "runtimeWaitsMs": {
+      "visible": "route interval + 700",
+      "drainAfterHide": 400,
+      "hidden": 1200,
+      "resume": 1500
+    },
+    "layoutWaitMs": 1500,
+    "completed": "separate fresh context with terminal fixture; live backtest terminal transition additionally tested in browser regression",
+    "timerScope": "native 3000/4000/5000/15000ms intervals only; counts include readiness and capture overhead; portfolio 8s and explicit or deferred requests excluded",
+    "visibility": "controlled document.visibilityState/hidden with visibilitychange; does not measure OS background throttling",
+    "recording": "diagnostic has no trace/video; existing recorded 500ms route gate unchanged",
+    "limitations": "single fixed-order runtime sample per route, no P95, no HTTP/DB latency or startup speedup claim; user market-data worker remains active"
+  },
+  "samples": [
+    {
+      "width": 1600,
+      "path": "/",
+      "intervalMs": 4000,
+      "before": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 1,
+              "/api/dashboard/snapshot": 1
+            },
+            "timers": {
+              "created": 4,
+              "wakeups": 0,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 8,
+              "wakeups": 2,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 8,
+              "wakeups": 2,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 8,
+              "wakeups": 3,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/workbench/snapshot": 3,
+            "/api/dashboard/snapshot": 3
+          },
+          "timers": {
+            "created": 10,
+            "wakeups": 3,
+            "active": []
+          }
+        }
+      },
+      "after": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 1,
+              "/api/dashboard/snapshot": 1
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 0,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 2,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 2,
+              "active": []
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 2,
+              "active": []
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/workbench/snapshot": 3,
+            "/api/dashboard/snapshot": 3
+          },
+          "timers": {
+            "created": 4,
+            "wakeups": 2,
+            "active": []
+          }
+        }
+      },
+      "completeResponseSignaturesEqual": {
+        "active GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7869,
+            "sha256": "e68bbeb978c64bf955b652b1a7edd9ec43876c6f13d8bf6aa7a84513b021cd0e"
+          }
+        ],
+        "active GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "active GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11409,
+            "sha256": "89acbee626d3c65951a107befd696cc6ac5e49487f163baf8ce1494c2863cdd0"
+          }
+        ],
+        "active POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ],
+        "terminal GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7975,
+            "sha256": "a0a89a3f909b1dcf93d9c15a9b9b81bef2b4e90afe0b5eef1207dce929698d6a"
+          }
+        ],
+        "terminal GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "terminal GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11517,
+            "sha256": "abc5d31ebc772c6b734f6292b5e10edffe98c3b1d6f37ff1390e326cd58d5647"
+          }
+        ],
+        "terminal POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "f8000f62aadbb991eb1a993049d10d39d105c4c25935d5ef6680555b23628b9a"
+        },
+        "hidden": {
+          "equal": true,
+          "sha256": "f8000f62aadbb991eb1a993049d10d39d105c4c25935d5ef6680555b23628b9a"
+        },
+        "resumed": {
+          "equal": true,
+          "sha256": "a1b5dc662df987b0a476022d9d13ce29b6f29063fbbae5f89c6428740236c1c1"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "a1b5dc662df987b0a476022d9d13ce29b6f29063fbbae5f89c6428740236c1c1"
+        }
+      }
+    },
+    {
+      "width": 1600,
+      "path": "/dashboard",
+      "intervalMs": 4000,
+      "before": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 1,
+              "/api/dashboard/snapshot": 1
+            },
+            "timers": {
+              "created": 4,
+              "wakeups": 0,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 8,
+              "wakeups": 2,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 8,
+              "wakeups": 2,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 8,
+              "wakeups": 3,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/workbench/snapshot": 3,
+            "/api/dashboard/snapshot": 3
+          },
+          "timers": {
+            "created": 10,
+            "wakeups": 3,
+            "active": []
+          }
+        }
+      },
+      "after": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 1,
+              "/api/dashboard/snapshot": 1
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 0,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 2,
+              "active": [
+                4000,
+                4000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 2,
+              "active": []
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/workbench/snapshot": 2,
+              "/api/dashboard/snapshot": 2
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 2,
+              "active": []
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/workbench/snapshot": 3,
+            "/api/dashboard/snapshot": 3
+          },
+          "timers": {
+            "created": 4,
+            "wakeups": 2,
+            "active": []
+          }
+        }
+      },
+      "completeResponseSignaturesEqual": {
+        "active GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7869,
+            "sha256": "e68bbeb978c64bf955b652b1a7edd9ec43876c6f13d8bf6aa7a84513b021cd0e"
+          }
+        ],
+        "active GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "active GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11409,
+            "sha256": "89acbee626d3c65951a107befd696cc6ac5e49487f163baf8ce1494c2863cdd0"
+          }
+        ],
+        "active POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ],
+        "terminal GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7975,
+            "sha256": "a0a89a3f909b1dcf93d9c15a9b9b81bef2b4e90afe0b5eef1207dce929698d6a"
+          }
+        ],
+        "terminal GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "terminal GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11517,
+            "sha256": "abc5d31ebc772c6b734f6292b5e10edffe98c3b1d6f37ff1390e326cd58d5647"
+          }
+        ],
+        "terminal POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "f8000f62aadbb991eb1a993049d10d39d105c4c25935d5ef6680555b23628b9a"
+        },
+        "hidden": {
+          "equal": true,
+          "sha256": "f8000f62aadbb991eb1a993049d10d39d105c4c25935d5ef6680555b23628b9a"
+        },
+        "resumed": {
+          "equal": true,
+          "sha256": "a1b5dc662df987b0a476022d9d13ce29b6f29063fbbae5f89c6428740236c1c1"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "a1b5dc662df987b0a476022d9d13ce29b6f29063fbbae5f89c6428740236c1c1"
+        }
+      }
+    },
+    {
+      "width": 1600,
+      "path": "/backtests",
+      "intervalMs": 3000,
+      "before": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/backtests": 1,
+              "/api/backtests/summary": 1
+            },
+            "timers": {
+              "created": 2,
+              "wakeups": 0,
+              "active": [
+                3000,
+                3000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/backtests": 2,
+              "/api/backtests/summary": 2
+            },
+            "timers": {
+              "created": 6,
+              "wakeups": 2,
+              "active": [
+                3000,
+                3000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/backtests": 2,
+              "/api/backtests/summary": 2
+            },
+            "timers": {
+              "created": 6,
+              "wakeups": 2,
+              "active": [
+                3000,
+                3000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/backtests": 2,
+              "/api/backtests/summary": 2
+            },
+            "timers": {
+              "created": 6,
+              "wakeups": 4,
+              "active": [
+                3000,
+                3000
+              ]
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/backtests": 4,
+            "/api/backtests/summary": 4
+          },
+          "timers": {
+            "created": 8,
+            "wakeups": 4,
+            "active": []
+          }
+        }
+      },
+      "after": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/backtests": 1,
+              "/api/backtests/summary": 1
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 0,
+              "active": [
+                3000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/backtests": 2,
+              "/api/backtests/summary": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": [
+                3000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/backtests": 2,
+              "/api/backtests/summary": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": []
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/backtests": 2,
+              "/api/backtests/summary": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": []
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/backtests": 4,
+            "/api/backtests/summary": 4
+          },
+          "timers": {
+            "created": 2,
+            "wakeups": 1,
+            "active": []
+          }
+        }
+      },
+      "completeResponseSignaturesEqual": {
+        "active GET /api/backtests/summary": [
+          {
+            "status": 200,
+            "bytes": 292,
+            "sha256": "bb7926c2b944cce1d5d0ff6c0ef4a749a13830cfdfbafbc92e99c1e13bc986fd"
+          }
+        ],
+        "active GET /api/backtests?limit=100": [
+          {
+            "status": 200,
+            "bytes": 355,
+            "sha256": "b258bce45bd08c7dfd6a14ac83364c431b128713f6c0ba39ae7699a43668e69a"
+          }
+        ],
+        "active GET /api/market-data/coverages": [
+          {
+            "status": 200,
+            "bytes": 631,
+            "sha256": "27511ed382ea416c4c514915b93de12f89741fd49d7afd5f5c6e47739ce6deb2"
+          }
+        ],
+        "active GET /api/market-data/overview": [
+          {
+            "status": 200,
+            "bytes": 300,
+            "sha256": "0d7eb0dabab7f264e8bc3a8d5d3a96f9ef76e2ac470d4037cd1eefad621d1547"
+          }
+        ],
+        "active GET /api/market-data/signals/catalog": [
+          {
+            "status": 200,
+            "bytes": 556,
+            "sha256": "e0780add97bd7baf68799698ca4bc9804f038586d01846ca83edc9ec116b18f1"
+          }
+        ],
+        "active GET /api/strategies/capabilities": [
+          {
+            "status": 200,
+            "bytes": 265,
+            "sha256": "bff7c650ca03bd6d2bf9d4084f8e5256abeedd25460549ca590a97bf3ab6b813"
+          }
+        ],
+        "active GET /api/templates?active_only=true": [
+          {
+            "status": 200,
+            "bytes": 1229,
+            "sha256": "f5a4bbd0bf30a59bfe0dfd18e079bd10d46fd12ea3056180e1649fd6d7785bd2"
+          }
+        ],
+        "terminal GET /api/backtests/summary": [
+          {
+            "status": 200,
+            "bytes": 294,
+            "sha256": "777e5f09c2ebb5af3c69ad04ca4e2d472e33a743c587536a24ee196673518e23"
+          }
+        ],
+        "terminal GET /api/backtests?limit=100": [
+          {
+            "status": 200,
+            "bytes": 459,
+            "sha256": "f45cb3a2b2fa5d0016d60ebb43063eea7e8bc1f2966382618eee327c937c753a"
+          }
+        ],
+        "terminal GET /api/market-data/coverages": [
+          {
+            "status": 200,
+            "bytes": 631,
+            "sha256": "27511ed382ea416c4c514915b93de12f89741fd49d7afd5f5c6e47739ce6deb2"
+          }
+        ],
+        "terminal GET /api/market-data/overview": [
+          {
+            "status": 200,
+            "bytes": 300,
+            "sha256": "0d7eb0dabab7f264e8bc3a8d5d3a96f9ef76e2ac470d4037cd1eefad621d1547"
+          }
+        ],
+        "terminal GET /api/market-data/signals/catalog": [
+          {
+            "status": 200,
+            "bytes": 556,
+            "sha256": "e0780add97bd7baf68799698ca4bc9804f038586d01846ca83edc9ec116b18f1"
+          }
+        ],
+        "terminal GET /api/strategies/capabilities": [
+          {
+            "status": 200,
+            "bytes": 265,
+            "sha256": "bff7c650ca03bd6d2bf9d4084f8e5256abeedd25460549ca590a97bf3ab6b813"
+          }
+        ],
+        "terminal GET /api/templates?active_only=true": [
+          {
+            "status": 200,
+            "bytes": 1229,
+            "sha256": "f5a4bbd0bf30a59bfe0dfd18e079bd10d46fd12ea3056180e1649fd6d7785bd2"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "02d69e9d283260a95f7c9c966035d0c74b91286abdec8b4afffa4729c5e1c7d6"
+        },
+        "hidden": {
+          "equal": true,
+          "sha256": "02d69e9d283260a95f7c9c966035d0c74b91286abdec8b4afffa4729c5e1c7d6"
+        },
+        "resumed": {
+          "equal": true,
+          "sha256": "ac9ae7e21087c852501627f1f83c64246527050fe474cd8dcd5e67288d015956"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "ac9ae7e21087c852501627f1f83c64246527050fe474cd8dcd5e67288d015956"
+        }
+      }
+    },
+    {
+      "width": 1600,
+      "path": "/platform",
+      "intervalMs": 5000,
+      "before": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/platform/status": 1
+            },
+            "timers": {
+              "created": 3,
+              "wakeups": 0,
+              "active": [
+                5000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/platform/status": 2
+            },
+            "timers": {
+              "created": 5,
+              "wakeups": 1,
+              "active": [
+                5000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/platform/status": 2
+            },
+            "timers": {
+              "created": 5,
+              "wakeups": 1,
+              "active": [
+                5000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/platform/status": 2
+            },
+            "timers": {
+              "created": 5,
+              "wakeups": 1,
+              "active": [
+                5000
+              ]
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/platform/status": 3
+          },
+          "timers": {
+            "created": 6,
+            "wakeups": 1,
+            "active": []
+          }
+        }
+      },
+      "after": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/platform/status": 1
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 0,
+              "active": [
+                5000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/platform/status": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": [
+                5000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/platform/status": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": []
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/platform/status": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": []
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/platform/status": 3
+          },
+          "timers": {
+            "created": 2,
+            "wakeups": 1,
+            "active": []
+          }
+        }
+      },
+      "completeResponseSignaturesEqual": {
+        "active GET /api/platform/status": [
+          {
+            "status": 200,
+            "bytes": 1813,
+            "sha256": "e7898c09a2f7cba60cd9875c8d91b930d1c90908c7f146b7dde2eed9d45f7ebe"
+          }
+        ],
+        "terminal GET /api/platform/status": [
+          {
+            "status": 200,
+            "bytes": 1813,
+            "sha256": "022fdd802ea0b4c4337f7018867e3a15d58145d3bcc2c3af207e7e72c36f7c64"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "4e0381dd43f91552b361853e9b14634189f7f8cf93794e0400978cee7372d264"
+        },
+        "hidden": {
+          "equal": true,
+          "sha256": "4e0381dd43f91552b361853e9b14634189f7f8cf93794e0400978cee7372d264"
+        },
+        "resumed": {
+          "equal": true,
+          "sha256": "afee2e84fcdb9f0e7da5f357641d98ee0003987a31c10609ae030429bfdea631"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "afee2e84fcdb9f0e7da5f357641d98ee0003987a31c10609ae030429bfdea631"
+        }
+      }
+    },
+    {
+      "width": 1600,
+      "path": "/reports?tab=batches",
+      "intervalMs": 15000,
+      "before": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/report-batches": 1
+            },
+            "timers": {
+              "created": 3,
+              "wakeups": 0,
+              "active": [
+                15000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/report-batches": 2
+            },
+            "timers": {
+              "created": 5,
+              "wakeups": 1,
+              "active": [
+                15000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/report-batches": 2
+            },
+            "timers": {
+              "created": 5,
+              "wakeups": 1,
+              "active": [
+                15000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/report-batches": 2
+            },
+            "timers": {
+              "created": 5,
+              "wakeups": 1,
+              "active": [
+                15000
+              ]
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/report-batches": 3
+          },
+          "timers": {
+            "created": 6,
+            "wakeups": 1,
+            "active": []
+          }
+        }
+      },
+      "after": {
+        "visible": {
+          "before": {
+            "counts": {
+              "/api/report-batches": 1
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 0,
+              "active": [
+                15000
+              ]
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/report-batches": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": [
+                15000
+              ]
+            }
+          }
+        },
+        "hidden": {
+          "before": {
+            "counts": {
+              "/api/report-batches": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": []
+            }
+          },
+          "after": {
+            "counts": {
+              "/api/report-batches": 2
+            },
+            "timers": {
+              "created": 1,
+              "wakeups": 1,
+              "active": []
+            }
+          }
+        },
+        "resumed": {
+          "counts": {
+            "/api/report-batches": 3
+          },
+          "timers": {
+            "created": 2,
+            "wakeups": 1,
+            "active": []
+          }
+        }
+      },
+      "completeResponseSignaturesEqual": {
+        "active GET /api/report-batches?limit=20": [
+          {
+            "status": 200,
+            "bytes": 361,
+            "sha256": "3f1aab4bc913ce91fc458e5b0e2cc999de6e4005656fa237127815b542c68714"
+          }
+        ],
+        "terminal GET /api/report-batches?limit=20": [
+          {
+            "status": 200,
+            "bytes": 363,
+            "sha256": "fce41620938c910989d3fa94ca67732327f56bec02885a9bfb92567537de34ab"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "491279789c2ab033a8610e8c57df81d58f74af13e2c4d8a1cccba268e3c5ca1a"
+        },
+        "hidden": {
+          "equal": true,
+          "sha256": "491279789c2ab033a8610e8c57df81d58f74af13e2c4d8a1cccba268e3c5ca1a"
+        },
+        "resumed": {
+          "equal": true,
+          "sha256": "cb39ef9d07ff22c21039c6af356e94b1285905b2c4c88c92c8521ce041bcd947"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "cb39ef9d07ff22c21039c6af356e94b1285905b2c4c88c92c8521ce041bcd947"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "intervalMs": 4000,
+      "before": {},
+      "after": {},
+      "completeResponseSignaturesEqual": {
+        "active GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7869,
+            "sha256": "e68bbeb978c64bf955b652b1a7edd9ec43876c6f13d8bf6aa7a84513b021cd0e"
+          }
+        ],
+        "active GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "active GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11409,
+            "sha256": "89acbee626d3c65951a107befd696cc6ac5e49487f163baf8ce1494c2863cdd0"
+          }
+        ],
+        "active POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ],
+        "terminal GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7975,
+            "sha256": "a0a89a3f909b1dcf93d9c15a9b9b81bef2b4e90afe0b5eef1207dce929698d6a"
+          }
+        ],
+        "terminal GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "terminal GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11517,
+            "sha256": "abc5d31ebc772c6b734f6292b5e10edffe98c3b1d6f37ff1390e326cd58d5647"
+          }
+        ],
+        "terminal POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "cdae40f0c8c5c3b967fb02d531995e0ec02da22a37703a5fae7ec3732434f72a"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "d476e1721d7f6c306d677bf02f06e81340ed827c5bcc5f8e1fadbac668c3e07a"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "path": "/dashboard",
+      "intervalMs": 4000,
+      "before": {},
+      "after": {},
+      "completeResponseSignaturesEqual": {
+        "active GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7869,
+            "sha256": "e68bbeb978c64bf955b652b1a7edd9ec43876c6f13d8bf6aa7a84513b021cd0e"
+          }
+        ],
+        "active GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "active GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11409,
+            "sha256": "89acbee626d3c65951a107befd696cc6ac5e49487f163baf8ce1494c2863cdd0"
+          }
+        ],
+        "active POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ],
+        "terminal GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+          {
+            "status": 200,
+            "bytes": 7975,
+            "sha256": "a0a89a3f909b1dcf93d9c15a9b9b81bef2b4e90afe0b5eef1207dce929698d6a"
+          }
+        ],
+        "terminal GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+          {
+            "status": 200,
+            "bytes": 528,
+            "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+          }
+        ],
+        "terminal GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+          {
+            "status": 200,
+            "bytes": 11517,
+            "sha256": "abc5d31ebc772c6b734f6292b5e10edffe98c3b1d6f37ff1390e326cd58d5647"
+          }
+        ],
+        "terminal POST /api/principal/portfolio/snapshot": [
+          {
+            "status": 200,
+            "bytes": 328,
+            "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "cdae40f0c8c5c3b967fb02d531995e0ec02da22a37703a5fae7ec3732434f72a"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "d476e1721d7f6c306d677bf02f06e81340ed827c5bcc5f8e1fadbac668c3e07a"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "path": "/backtests",
+      "intervalMs": 3000,
+      "before": {},
+      "after": {},
+      "completeResponseSignaturesEqual": {
+        "active GET /api/backtests/summary": [
+          {
+            "status": 200,
+            "bytes": 292,
+            "sha256": "bb7926c2b944cce1d5d0ff6c0ef4a749a13830cfdfbafbc92e99c1e13bc986fd"
+          }
+        ],
+        "active GET /api/backtests?limit=100": [
+          {
+            "status": 200,
+            "bytes": 355,
+            "sha256": "b258bce45bd08c7dfd6a14ac83364c431b128713f6c0ba39ae7699a43668e69a"
+          }
+        ],
+        "active GET /api/market-data/coverages": [
+          {
+            "status": 200,
+            "bytes": 631,
+            "sha256": "27511ed382ea416c4c514915b93de12f89741fd49d7afd5f5c6e47739ce6deb2"
+          }
+        ],
+        "active GET /api/market-data/overview": [
+          {
+            "status": 200,
+            "bytes": 300,
+            "sha256": "0d7eb0dabab7f264e8bc3a8d5d3a96f9ef76e2ac470d4037cd1eefad621d1547"
+          }
+        ],
+        "active GET /api/market-data/signals/catalog": [
+          {
+            "status": 200,
+            "bytes": 556,
+            "sha256": "e0780add97bd7baf68799698ca4bc9804f038586d01846ca83edc9ec116b18f1"
+          }
+        ],
+        "active GET /api/strategies/capabilities": [
+          {
+            "status": 200,
+            "bytes": 265,
+            "sha256": "bff7c650ca03bd6d2bf9d4084f8e5256abeedd25460549ca590a97bf3ab6b813"
+          }
+        ],
+        "active GET /api/templates?active_only=true": [
+          {
+            "status": 200,
+            "bytes": 1229,
+            "sha256": "f5a4bbd0bf30a59bfe0dfd18e079bd10d46fd12ea3056180e1649fd6d7785bd2"
+          }
+        ],
+        "terminal GET /api/backtests/summary": [
+          {
+            "status": 200,
+            "bytes": 294,
+            "sha256": "777e5f09c2ebb5af3c69ad04ca4e2d472e33a743c587536a24ee196673518e23"
+          }
+        ],
+        "terminal GET /api/backtests?limit=100": [
+          {
+            "status": 200,
+            "bytes": 459,
+            "sha256": "f45cb3a2b2fa5d0016d60ebb43063eea7e8bc1f2966382618eee327c937c753a"
+          }
+        ],
+        "terminal GET /api/market-data/coverages": [
+          {
+            "status": 200,
+            "bytes": 631,
+            "sha256": "27511ed382ea416c4c514915b93de12f89741fd49d7afd5f5c6e47739ce6deb2"
+          }
+        ],
+        "terminal GET /api/market-data/overview": [
+          {
+            "status": 200,
+            "bytes": 300,
+            "sha256": "0d7eb0dabab7f264e8bc3a8d5d3a96f9ef76e2ac470d4037cd1eefad621d1547"
+          }
+        ],
+        "terminal GET /api/market-data/signals/catalog": [
+          {
+            "status": 200,
+            "bytes": 556,
+            "sha256": "e0780add97bd7baf68799698ca4bc9804f038586d01846ca83edc9ec116b18f1"
+          }
+        ],
+        "terminal GET /api/strategies/capabilities": [
+          {
+            "status": 200,
+            "bytes": 265,
+            "sha256": "bff7c650ca03bd6d2bf9d4084f8e5256abeedd25460549ca590a97bf3ab6b813"
+          }
+        ],
+        "terminal GET /api/templates?active_only=true": [
+          {
+            "status": 200,
+            "bytes": 1229,
+            "sha256": "f5a4bbd0bf30a59bfe0dfd18e079bd10d46fd12ea3056180e1649fd6d7785bd2"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "3db2e8b8bea18bafa43a1d6c8de68ce94b4a23b107004634a7e8aaa6946450a7"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "dbcd18c5c09de3dab430ca09491cff821c022a5da320ed90e6a26ef010407881"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "path": "/platform",
+      "intervalMs": 5000,
+      "before": {},
+      "after": {},
+      "completeResponseSignaturesEqual": {
+        "active GET /api/platform/status": [
+          {
+            "status": 200,
+            "bytes": 1813,
+            "sha256": "e7898c09a2f7cba60cd9875c8d91b930d1c90908c7f146b7dde2eed9d45f7ebe"
+          }
+        ],
+        "terminal GET /api/platform/status": [
+          {
+            "status": 200,
+            "bytes": 1813,
+            "sha256": "022fdd802ea0b4c4337f7018867e3a15d58145d3bcc2c3af207e7e72c36f7c64"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "744a2b3f5dd5e1a1a53df971e2fae271333af5a145db694f31bd95f378ec31df"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "418c8cecc9050fb7ce874166c3d4abeb3f9fe7dce91745e850cdc0fe98ef16b7"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "path": "/reports?tab=batches",
+      "intervalMs": 15000,
+      "before": {},
+      "after": {},
+      "completeResponseSignaturesEqual": {
+        "active GET /api/report-batches?limit=20": [
+          {
+            "status": 200,
+            "bytes": 361,
+            "sha256": "3f1aab4bc913ce91fc458e5b0e2cc999de6e4005656fa237127815b542c68714"
+          }
+        ],
+        "terminal GET /api/report-batches?limit=20": [
+          {
+            "status": 200,
+            "bytes": 363,
+            "sha256": "fce41620938c910989d3fa94ca67732327f56bec02885a9bfb92567537de34ab"
+          }
+        ]
+      },
+      "states": {
+        "active": {
+          "equal": true,
+          "sha256": "ead0833596ec854b1768464e2955e5fe62372e361f0342e2a76c10b015bf54c0"
+        },
+        "completed": {
+          "equal": true,
+          "sha256": "6358393f2ebfd130c1315e541910286a5ffee892e747cd17793f03afef9939cc"
+        }
+      }
+    }
+  ],
+  "sharedImages": {
+    "1600-_-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_-hidden.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_-resumed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_dashboard-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_dashboard-hidden.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_dashboard-resumed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_dashboard-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_backtests-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_backtests-hidden.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_backtests-resumed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_backtests-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_platform-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_platform-hidden.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_platform-resumed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_platform-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_reports_tab=batches-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_reports_tab=batches-hidden.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_reports_tab=batches-resumed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "1600-_reports_tab=batches-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_dashboard-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_dashboard-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_backtests-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_backtests-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_platform-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_platform-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_reports_tab=batches-active.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    },
+    "390-_reports_tab=batches-completed.png": {
+      "equal": true,
+      "fileIdentical": true,
+      "maximum_channel_delta": 0,
+      "channel_tolerance": 8
+    }
+  },
+  "otherLayout": {
+    "responsive": {
+      "images": {
+        "1600-dca-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-dca-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-dca-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-grid-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-grid-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-grid-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-long-signal-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-long-signal-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-long-signal-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-dca-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-dca-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-dca-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-grid-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-grid-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-grid-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-long-signal-expanded.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 2192960,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 1,
+          "fileIdentical": false
+        },
+        "320-long-signal-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "320-long-signal-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-dca-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-dca-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-dca-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-grid-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-grid-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-grid-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-long-signal-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-long-signal-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-long-signal-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-dca-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-dca-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-dca-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-grid-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-grid-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-grid-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-long-signal-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-long-signal-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "768-long-signal-page-two.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        }
+      },
+      "states": {
+        "1600-dca-states.json": {
+          "equal": true,
+          "sha256": "8b9f44a325758fbc5f86aea8f5040b0ef8ec4ef333509a4ce40122be4efc84f9"
+        },
+        "1600-grid-states.json": {
+          "equal": true,
+          "sha256": "7240b69de5ea12be69211eb0b6d588edc3f314dec9477361200bb7911d07d6fd"
+        },
+        "1600-long-signal-states.json": {
+          "equal": true,
+          "sha256": "e443d19927a06cd69053b30f4c9b13128f95c237d584f9342448dd0da4763cc4"
+        },
+        "320-dca-states.json": {
+          "equal": true,
+          "sha256": "8858feb7f6b68be5323559f770267ad5ff313119fe40aae0d2d6d4c550c32b73"
+        },
+        "320-grid-states.json": {
+          "equal": true,
+          "sha256": "ac58441527aa21d9ac68d9cbe4c66be00ad7632cb97741f26afff60ab60b3a2a"
+        },
+        "320-long-signal-states.json": {
+          "equal": true,
+          "sha256": "17e8cfd7cfab5a11d13580e752618c240e888cd3e4f97d8f5661bf52c6da5509"
+        },
+        "390-dca-states.json": {
+          "equal": true,
+          "sha256": "bcd4dd0b6747450b924347765d1555ef6fc5b25355cd53d86e56d0ba89d30792"
+        },
+        "390-grid-states.json": {
+          "equal": true,
+          "sha256": "33db8e96ec69d6cf999ce3e92516fc248f265213e1d5d80dcc6fb40f418a3305"
+        },
+        "390-long-signal-states.json": {
+          "equal": true,
+          "sha256": "03ac4bb3d934c1e970d4f8496f26dd4138dd73bbe2ff4290d65d85b2cf235281"
+        },
+        "768-dca-states.json": {
+          "equal": true,
+          "sha256": "1b265b3098c40892233e9d1d63c28405daccf49e9ef512dbe47eb39c0a030abd"
+        },
+        "768-grid-states.json": {
+          "equal": true,
+          "sha256": "81978fd4ae3afaeaeab9f78a8137b5c3c8aeb42f9f0952c6d1eac2ab1f527ef2"
+        },
+        "768-long-signal-states.json": {
+          "equal": true,
+          "sha256": "4bedbb1ba10356eb71690be28c0e6a532f01ee7fff0b283b5c3dd10698736806"
+        }
+      }
+    },
+    "hero": {
+      "images": {
+        "0-1600-_-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_backtests-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_backtests-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_backtests-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_platform-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_platform-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_platform-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_reports_7-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_reports_7-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_reports_7-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_templates-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_templates-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-1600-_templates-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_backtests-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_backtests-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_backtests-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_platform-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_platform-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_platform-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_reports_7-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_reports_7-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_reports_7-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_templates-backtests.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_templates-dashboard.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "0-390-_templates-direct.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        }
+      },
+      "states": {
+        "1600-_.json": {
+          "equal": true,
+          "sha256": "37756b464e88c4098e4643f8123363d543bf07a55d06cd56d22f5e2acfdc9ea9"
+        },
+        "1600-_backtests.json": {
+          "equal": true,
+          "sha256": "8d94ee48da2393ae6a75cc6ef750438eb3adbd6978508d68e7ac19cd16186d10"
+        },
+        "1600-_platform.json": {
+          "equal": true,
+          "sha256": "df3b3049cc0186ddab59f99f0ac19589abe2c2d4cf2cf7188247a21c48974349"
+        },
+        "1600-_reports_7.json": {
+          "equal": true,
+          "sha256": "63533b58b01c8d9970a145853c71bdee46f8ac7411fa4a794c4784d7bf61341f"
+        },
+        "1600-_templates.json": {
+          "equal": true,
+          "sha256": "0ded9edf8e87e967982905ec6a25a376815389930cd9d2c425a867e997687af0"
+        },
+        "390-_.json": {
+          "equal": true,
+          "sha256": "1d62f9269bce4d9c255770a4f534f3052fe81954acdfb8745753f8ece31b2cb8"
+        },
+        "390-_backtests.json": {
+          "equal": true,
+          "sha256": "666c95233f7f9953a2302292a38c29023c8be4ac1ca2afe78ffe09f5b5247f1c"
+        },
+        "390-_platform.json": {
+          "equal": true,
+          "sha256": "9c2312f11178edd54487a219b30d991e3166c80deb6d9ada804abaa00b26913c"
+        },
+        "390-_reports_7.json": {
+          "equal": true,
+          "sha256": "d7f4b2f380a09a9cb699ad72a80c957cb32d38f12c2168f9bc601db6897d3935"
+        },
+        "390-_templates.json": {
+          "equal": true,
+          "sha256": "559de48b3def88d17451bc377f1a767e48919686a9b338c2c4fcf77db6f028ca"
+        }
+      }
+    },
+    "workbench": {
+      "images": {
+        "1600-backtests-delete-preview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-backtests-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-backtests-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-backtests-失败.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-backtests-已完成.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-backtests-运行中.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-dashboard-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "1600-home-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-backtests-delete-preview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-backtests-expanded.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-backtests-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-backtests-失败.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-backtests-已完成.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-backtests-运行中.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-dashboard-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        },
+        "390-home-overview.png": {
+          "equal": true,
+          "fileIdentical": true,
+          "maximum_channel_delta": 0,
+          "channel_tolerance": 8
+        }
+      },
+      "states": {
+        "states.json": {
+          "equal": true,
+          "sha256": "07046d7f6a032cfa29d8f4f4431cd3b403624547a7ac5162e651d4d9b1b79eb4"
+        }
+      }
+    }
+  },
+  "tests": {
+    "frontendUnit": {
+      "passed": 130,
+      "newSchedulerCases": 3
+    },
+    "specialized": {
+      "passed": 17,
+      "failed": 0,
+      "log": ".run\\site-refactor\\shared-poll-tests-after.log"
+    },
+    "functional": {
+      "passed": 186,
+      "failed": 0,
+      "log": ".run\\site-refactor\\shared-poll-functional.log"
+    },
+    "baseline": [
+      {
+        "passed": 1,
+        "failed": 10,
+        "log": ".run\\site-refactor\\shared-poll-tests-before.log"
+      },
+      {
+        "passed": 6,
+        "failed": 0,
+        "log": ".run\\site-refactor\\shared-poll-tests-before-extra.log"
+      }
+    ],
+    "typecheck": true,
+    "relatedTypeScriptEslint": true,
+    "collectorNodeSyntax": true,
+    "productionBuild": true,
+    "backendProductFilesChanged": false
+  },
+  "collectorCorrections": [
+    {
+      "outputs": ".run/site-refactor/shared-poll-before*, shared-poll-mobile-before*",
+      "reason": "Playwright setFixedTime replaced timer instrumentation: zero creation counts despite periodic API reads; rejected timer data, replaced with Date-only Proxy."
+    },
+    {
+      "outputs": ".run/site-refactor/shared-poll-mobile-after* excluding *-clean",
+      "reason": "Terminal reload reused prior document request counts; portfolio response landed in a different stage. Strict complete-response comparison failed; isolated fresh terminal context and waited for active portfolio readiness. Comparator not weakened; all clean before and after samples rerun."
+    }
+  ],
+  "defaultRouteGate": {
+    "before": {
+      "rows": [
+        {
+          "path": "/",
+          "elapsedSamples": [
+            308,
+            190,
+            163
+          ],
+          "medianElapsedMs": 190,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/dashboard",
+          "elapsedSamples": [
+            484,
+            200,
+            600
+          ],
+          "medianElapsedMs": 484,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 24,
+                  "startedAt": 1792970186561
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/workbench/snapshot": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 24
+                }
+              }
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 25,
+                  "startedAt": 1792970187653
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/workbench/snapshot": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/signals",
+          "elapsedSamples": [
+            213,
+            514,
+            554
+          ],
+          "medianElapsedMs": 514,
+          "budgetMs": 500,
+          "apiBudget": 3,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/signals/segments/options",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 22,
+                  "startedAt": 1792970188692
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/signals/segments/options": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 22
+                }
+              }
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/market-data",
+          "elapsedSamples": [
+            644,
+            467,
+            622
+          ],
+          "medianElapsedMs": 622,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/page-summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 14,
+                  "startedAt": 1792970189948
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/page-summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 14
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/page-summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 21,
+                  "startedAt": 1792970190546
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/page-summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 21
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/page-summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 29,
+                  "startedAt": 1792970191240
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/page-summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/backtests",
+          "elapsedSamples": [
+            513,
+            610,
+            510
+          ],
+          "medianElapsedMs": 513,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/overview",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 50,
+                  "startedAt": 1792970192066
+                },
+                {
+                  "path": "/api/market-data/coverages",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 49,
+                  "startedAt": 1792970192067
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/overview": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 50
+                },
+                "/api/market-data/coverages": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 49
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/overview",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 54,
+                  "startedAt": 1792970192841
+                },
+                {
+                  "path": "/api/market-data/coverages",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 55,
+                  "startedAt": 1792970192843
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/overview": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 54
+                },
+                "/api/market-data/coverages": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 55
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/overview",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 38,
+                  "startedAt": 1792970193528
+                },
+                {
+                  "path": "/api/market-data/coverages",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 56,
+                  "startedAt": 1792970193529
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/overview": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 38
+                },
+                "/api/market-data/coverages": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 56
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/experiments",
+          "elapsedSamples": [
+            493,
+            468,
+            175
+          ],
+          "medianElapsedMs": 468,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/experiments?limit=50",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 19,
+                  "startedAt": 1792970194136
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/experiments": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 19
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/experiments?limit=50",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 18,
+                  "startedAt": 1792970194645
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/experiments": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 18
+                }
+              }
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/reports",
+          "elapsedSamples": [
+            594,
+            512,
+            451
+          ],
+          "medianElapsedMs": 512,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/reports?limit=200",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 18,
+                  "startedAt": 1792970195549
+                },
+                {
+                  "path": "/api/reports/summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 18,
+                  "startedAt": 1792970195550
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 18
+                },
+                "/api/reports/summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 18
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports?limit=200",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 30,
+                  "startedAt": 1792970196116
+                },
+                {
+                  "path": "/api/reports/summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 30,
+                  "startedAt": 1792970196116
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 30
+                },
+                "/api/reports/summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 30
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports?limit=200",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 14,
+                  "startedAt": 1792970196697
+                },
+                {
+                  "path": "/api/reports/summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 15,
+                  "startedAt": 1792970196697
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 14
+                },
+                "/api/reports/summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/reports/7",
+          "elapsedSamples": [
+            524,
+            627,
+            517
+          ],
+          "medianElapsedMs": 524,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/reports/7",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 10,
+                  "startedAt": 1792970197288
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports/7": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 10
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports/7",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 11,
+                  "startedAt": 1792970198102
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports/7": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 11
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports/7",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 33,
+                  "startedAt": 1792970198714
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports/7": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/reports/batches/1",
+          "elapsedSamples": [
+            460,
+            382,
+            421
+          ],
+          "medianElapsedMs": 421,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/report-batches/1",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 12,
+                  "startedAt": 1792970199370
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/report-batches/1": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 12
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/report-batches/1",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 26,
+                  "startedAt": 1792970199835
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/report-batches/1": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 26
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/report-batches/1",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 7,
+                  "startedAt": 1792970200354
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/report-batches/1": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/templates",
+          "elapsedSamples": [
+            336,
+            359,
+            354
+          ],
+          "medianElapsedMs": 354,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/templates",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 7,
+                  "startedAt": 1792970200741
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/templates": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 7
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/templates",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 10,
+                  "startedAt": 1792970201207
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/templates": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 10
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/templates",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 11,
+                  "startedAt": 1792970201620
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/templates": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/platform",
+          "elapsedSamples": [
+            160,
+            241,
+            178
+          ],
+          "medianElapsedMs": 178,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/market-data/kline",
+          "elapsedSamples": [
+            287,
+            215,
+            253
+          ],
+          "medianElapsedMs": 253,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+          "elapsedSamples": [
+            325,
+            243,
+            238
+          ],
+          "medianElapsedMs": 243,
+          "budgetMs": 500,
+          "apiBudget": 8,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        }
+      ],
+      "overBudget": [
+        "/signals",
+        "/market-data",
+        "/backtests",
+        "/reports",
+        "/reports/7"
+      ],
+      "apiViolations": []
+    },
+    "after": {
+      "rows": [
+        {
+          "path": "/",
+          "elapsedSamples": [
+            184,
+            218,
+            162
+          ],
+          "medianElapsedMs": 184,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/dashboard",
+          "elapsedSamples": [
+            238,
+            506,
+            169
+          ],
+          "medianElapsedMs": 238,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/signals",
+          "elapsedSamples": [
+            497,
+            262,
+            469
+          ],
+          "medianElapsedMs": 469,
+          "budgetMs": 500,
+          "apiBudget": 3,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/signals/segments/options",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 26,
+                  "startedAt": 1792970222198
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/signals/segments/options": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 26
+                }
+              }
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/market-data",
+          "elapsedSamples": [
+            566,
+            415,
+            547
+          ],
+          "medianElapsedMs": 547,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/page-summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 12,
+                  "startedAt": 1792970223573
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/page-summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 12
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/page-summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 45,
+                  "startedAt": 1792970224309
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/page-summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 45
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/page-summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 17,
+                  "startedAt": 1792970224974
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/page-summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/backtests",
+          "elapsedSamples": [
+            706,
+            558,
+            621
+          ],
+          "medianElapsedMs": 621,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/overview",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 59,
+                  "startedAt": 1792970225900
+                },
+                {
+                  "path": "/api/market-data/coverages",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 61,
+                  "startedAt": 1792970225901
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/overview": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 59
+                },
+                "/api/market-data/coverages": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 61
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/overview",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 56,
+                  "startedAt": 1792970226642
+                },
+                {
+                  "path": "/api/market-data/coverages",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 81,
+                  "startedAt": 1792970226642
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/overview": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 56
+                },
+                "/api/market-data/coverages": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 81
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/market-data/overview",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 65,
+                  "startedAt": 1792970227403
+                },
+                {
+                  "path": "/api/market-data/coverages",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 65,
+                  "startedAt": 1792970227405
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/market-data/overview": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 65
+                },
+                "/api/market-data/coverages": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/experiments",
+          "elapsedSamples": [
+            168,
+            526,
+            506
+          ],
+          "medianElapsedMs": 506,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/experiments?limit=50",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 35,
+                  "startedAt": 1792970228484
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/experiments": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 35
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/experiments?limit=50",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 34,
+                  "startedAt": 1792970229035
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/experiments": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/reports",
+          "elapsedSamples": [
+            485,
+            515,
+            444
+          ],
+          "medianElapsedMs": 485,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/reports?limit=200",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 19,
+                  "startedAt": 1792970229519
+                },
+                {
+                  "path": "/api/reports/summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 19,
+                  "startedAt": 1792970229519
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 19
+                },
+                "/api/reports/summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 19
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports?limit=200",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 17,
+                  "startedAt": 1792970230176
+                },
+                {
+                  "path": "/api/reports/summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 17,
+                  "startedAt": 1792970230177
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 17
+                },
+                "/api/reports/summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 17
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports?limit=200",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 34,
+                  "startedAt": 1792970230772
+                },
+                {
+                  "path": "/api/reports/summary",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 33,
+                  "startedAt": 1792970230774
+                }
+              ],
+              "totalCount": 2,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 34
+                },
+                "/api/reports/summary": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/reports/7",
+          "elapsedSamples": [
+            572,
+            478,
+            449
+          ],
+          "medianElapsedMs": 478,
+          "budgetMs": 500,
+          "apiBudget": 2,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/reports/7",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 6,
+                  "startedAt": 1792970231472
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports/7": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 6
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports/7",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 9,
+                  "startedAt": 1792970232102
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports/7": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 9
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/reports/7",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 12,
+                  "startedAt": 1792970232656
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/reports/7": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/reports/batches/1",
+          "elapsedSamples": [
+            407,
+            371,
+            443
+          ],
+          "medianElapsedMs": 407,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/report-batches/1",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 9,
+                  "startedAt": 1792970233265
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/report-batches/1": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 9
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/report-batches/1",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 8,
+                  "startedAt": 1792970233696
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/report-batches/1": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 8
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/report-batches/1",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 9,
+                  "startedAt": 1792970234209
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/report-batches/1": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/templates",
+          "elapsedSamples": [
+            411,
+            388,
+            360
+          ],
+          "medianElapsedMs": 388,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "requests": [
+                {
+                  "path": "/api/templates",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 8,
+                  "startedAt": 1792970234623
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/templates": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 8
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/templates",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 18,
+                  "startedAt": 1792970235119
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/templates": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 18
+                }
+              }
+            },
+            {
+              "requests": [
+                {
+                  "path": "/api/templates",
+                  "method": "GET",
+                  "status": 200,
+                  "ok": true,
+                  "durationMs": 7,
+                  "startedAt": 1792970235604
+                }
+              ],
+              "totalCount": 1,
+              "slowCount": 0,
+              "byPath": {
+                "/api/templates": {
+                  "count": 1,
+                  "slowCount": 0,
+                  "maxDurationMs": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/platform",
+          "elapsedSamples": [
+            195,
+            250,
+            175
+          ],
+          "medianElapsedMs": 195,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/market-data/kline",
+          "elapsedSamples": [
+            216,
+            265,
+            288
+          ],
+          "medianElapsedMs": 265,
+          "budgetMs": 500,
+          "apiBudget": 1,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        },
+        {
+          "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+          "elapsedSamples": [
+            226,
+            185,
+            308
+          ],
+          "medianElapsedMs": 226,
+          "budgetMs": 500,
+          "apiBudget": 8,
+          "apiSamples": [
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            },
+            {
+              "totalCount": 0,
+              "slowCount": 0,
+              "byPath": {}
+            }
+          ]
+        }
+      ],
+      "overBudget": [
+        "/market-data",
+        "/backtests",
+        "/experiments"
+      ],
+      "apiViolations": []
+    }
+  },
+  "remaining": [
+    "Full-site 500ms acceptance remains open; no trace/video, API or visibility budget relaxed.",
+    "Market submit 10s/60s compensating reads and portfolio 8s timer unchanged; require later lifecycle review.",
+    "Initial/manual/in-flight/retry requests are outside the hidden periodic timer claim.",
+    "Existing active-state predicates preserved; waiting-state consistency needs a separate business audit.",
+    "Other page modules, cache transport behavior and unaccepted backend read/write chains remain in the full-site goal."
+  ]
+}

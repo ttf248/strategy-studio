@@ -1,0 +1,1704 @@
+/* =========================================================
+   page-backtests.css · 回测实验页
+   ========================================================= */
+
+/* ===== from globals.css line 6560 - 8035 · Backtests ===== */
+/* =========================================================
+   11. 页面专属：backtests
+   ========================================================= */
+
+.backtests-workbench {
+  gap: 12px;
+}
+
+/* v3 重构 · 提交 8：删除 .bt-step-flow / .bt-step-row / .bt-step-item /
+   .bt-step-index / .bt-step-copy 等 v2 横向 stepper 旧版（无 TSX 引用），
+   新版流程指示器使用 .bt-workflow / .bt-workflow-node 系统，定义在下方。
+   旧的 ::after 连接线 hack 已弃用。 */
+
+/* 回测实验页主区：单栏紧凑表单 + 运行记录。
+   单标的 / 批量模式通过顶部 Tabs 切换，表单内按 Step 1/2/3 分段。
+   批次组合预览表紧跟在执行配置下方。 */
+.bt-studio-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.bt-config-stage,
+.bt-runtime-merged,
+.bt-batch-board {
+  min-width: 0;
+}
+
+/* 批量回测表单辅助：表单控件全宽、警示 Alert 与上一行间距。 */
+.bt-full-width {
+  width: 100%;
+}
+
+.bt-alert-top {
+  margin-top: 12px;
+}
+
+.bt-batch-hint {
+  margin: 0 0 12px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bt-batch-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+/* v3 重构 · 提交 8：批次预览表用 .data-table 全局表格视觉（th/td padding
+   10/12、行 hover、border-bottom 已在 layouts.css 统一），
+   单独写一份会让回测表与其他页表格不一致。 */
+
+.bt-batch-row-desc {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.bt-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.bt-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 14px;
+}
+
+.bt-panel-title {
+  margin: 2px 0 0;
+  color: var(--ink-1);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 740;
+}
+
+.bt-panel-subtitle {
+  margin: 4px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bt-subsection-title {
+  margin: 2px 0 0;
+  color: var(--ink-1);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 720;
+}
+
+.bt-template-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bt-template-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.bt-template-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-soft);
+}
+
+.bt-template-chip.is-active {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.bt-template-chip strong {
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.bt-template-chip span {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bt-mini-kicker {
+  color: var(--ink-4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bt-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bt-block-head strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 720;
+}
+
+/* 配置实验块头部的"已选"提示：放在 strong 之后，
+   让用户快速看到 Step N 当前是否完成 / 缺什么。 */
+.bt-block-hint {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 540;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 配置实验 section header 走流程化版式：标题 + 副说明文字一行。 */
+.bt-config-head {
+  align-items: center;
+}
+
+.bt-config-head .bt-panel-subtitle {
+  margin: 2px 0 0;
+}
+
+/* v3 设计语言：bt-block-grid 与全局 .form-grid-2/3/4 同形，
+   gap 统一到 var(--s-3)（12px）。如未来统一需要，
+   可直接把 bt-block-grid 改为 form-grid-2/3/4。 */
+.bt-block-grid {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.bt-block-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bt-block-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bt-block-grid.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.bt-ghost-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bt-inline-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+/* 通用小型指标单元：参数摘要 / 提交核对 / 预期输出 三处共用一套视觉，
+   把 .bt-parameter-item / .bt-review-card / .bt-preview-metric 三个旧类名
+   合并为单一类 .mr-mini-cell。 */
+.mr-mini-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+}
+
+.mr-mini-cell > span {
+  color: var(--ink-4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mr-mini-cell > strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 720;
+}
+
+.mr-mini-cell > small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+/* 当前样本卡内的紧凑变体：单行 4 列时单元格需要更小 padding 和更紧字号，
+   避免 K 线数量 / 时间戳等 long 值溢出 260-300px 的卡宽。 */
+.mr-mini-cell.is-compact {
+  padding: 7px 9px;
+  gap: 2px;
+  border-radius: 10px;
+}
+
+.mr-mini-cell.is-compact > span {
+  font-size: 10.5px;
+  line-height: 14px;
+}
+
+.mr-mini-cell.is-compact > strong {
+  font-size: 12.5px;
+  line-height: 17px;
+}
+
+/* 批量回测表单 */
+.market-batch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 标的预览区工具条：搜索框 + 匹配统计 */
+.market-batch-preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.market-batch-preview-toolbar .ant-input-affix-wrapper {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.market-batch-preview-stat {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-batch-symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.market-batch-symbol-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-4);
+  font-size: 12px;
+  line-height: 18px;
+  padding: 4px 0;
+}
+
+.market-batch-symbol-footer .anticon {
+  color: var(--success);
+}
+
+.market-batch-symbol-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.market-batch-symbol-name {
+  color: var(--ink-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.market-batch-symbol-set-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--ink-4);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bt-readonly-stat {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.bt-field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-4);
+  margin-bottom: 4px;
+}
+
+.bt-submit-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+/* 桌面端把提交条升级为 sticky 浮条：固定在视口底部，长表单滚动时
+   用户始终能看到"开始回测"主操作；窄屏退回普通流式排版。 */
+.bt-submit-band-sticky {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  margin-top: 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(var(--shadow-color-rgb), 0.08), var(--shadow-1);
+}
+
+.bt-submit-band-sticky .bt-config-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bt-submit-band-sticky .ant-btn {
+  flex: 0 0 auto;
+  box-shadow: 0 4px 12px rgba(var(--brand-rgb), 0.18);
+}
+
+.bt-config-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+  align-self: stretch;
+}
+
+.bt-config-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: var(--r-1);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.bt-config-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+
+.bt-config-tab:hover:not(.is-active) { color: var(--ink-1); }
+
+.bt-config-divider {
+  height: 1px;
+  background: var(--line-soft);
+  margin: 4px 0;
+}
+
+.bt-config-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.bt-config-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.bt-config-summary strong { color: var(--ink-1); font-weight: 600; }
+
+@media (max-width: 1279px) {
+  .bt-block-grid.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .bt-block-grid.is-two,
+  .bt-block-grid.is-three,
+  .bt-block-grid.is-four {
+    grid-template-columns: 1fr;
+  }
+
+  .bt-submit-band {
+    align-items: stretch;
+  }
+
+  .bt-submit-band .ant-btn {
+    width: 100%;
+  }
+
+  /* 窄屏关闭 sticky，避免在表单填到一半时挡住输入。 */
+  .bt-submit-band-sticky {
+    position: static;
+    bottom: auto;
+    box-shadow: var(--shadow-1);
+  }
+}
+
+/* 批次预览表的参数维度单元格：把单值升级为 chip 视觉，
+   提升横向扫描效率；表格整体 padding 收紧 2px，避免宽列。 */
+.bt-batch-param-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--ink-1);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 批次预览表 th 列宽：ID 列固定 64px、参数列固定 88px，
+   避免长 label 把列宽撑乱。 */
+.bt-batch-table th.bt-batch-col-id {
+  width: 64px;
+}
+
+.bt-batch-table th.bt-batch-col-param {
+  width: 88px;
+}
+
+.bt-batch-board > .table-clean-wrapper {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* 回测运行记录区：状态过滤 + 按状态分组卡片 + 焦点 banner + 可展开完整表格。 */
+.bt-recent-jobs {
+  min-width: 0;
+}
+
+.bt-recent-jobs-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* section body 内的工具条：左 status filter Tabs，右批量操作。 */
+.bt-recent-jobs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bt-recent-jobs-bulkbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bt-job-filters {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  align-self: flex-start;
+}
+
+.bt-job-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-1);
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.bt-job-filter:hover {
+  color: var(--ink-1);
+}
+
+.bt-job-filter.is-active {
+  background: var(--bg-surface);
+  color: var(--brand-ink);
+  box-shadow: var(--shadow-1);
+}
+
+.bt-job-filter small {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bt-job-filter.is-active small {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.bt-job-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 按状态分组的容器：每个 group 自带 mini-kicker 标题 + 计数，
+   避免在过滤 Tabs 之外再设计二级导航。 */
+.bt-job-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bt-job-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+}
+
+.bt-job-group.is-active {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+}
+
+.bt-job-group.is-failed {
+  border-color: var(--danger-soft);
+  background: rgba(var(--danger-soft-rgb), 0.45);
+}
+
+.bt-job-group.is-recent {
+  border-color: var(--success-soft);
+  background: rgba(var(--down-soft-rgb), 0.4);
+}
+
+.bt-job-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bt-job-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.bt-job-group.is-active .bt-job-group-count {
+  background: var(--brand);
+  color: var(--ink-inverse);
+}
+
+.bt-job-group.is-failed .bt-job-group-count {
+  background: var(--danger);
+  color: var(--ink-inverse);
+}
+
+.bt-job-group.is-recent .bt-job-group-count {
+  background: var(--success);
+  color: var(--ink-inverse);
+}
+
+.bt-job-group-empty {
+  margin: 0;
+  padding: 8px 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+/* 焦点任务 banner：在有活跃任务时，section 顶部展示最优先的那条；
+   视觉比普通卡片更醒目（左侧 4px 品牌色实边 + 浅色背景）。 */
+.bt-focus-banner {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--brand-border);
+  background: var(--grad-card-brand);
+  box-shadow: inset 4px 0 0 var(--brand), var(--shadow-1);
+}
+
+.bt-focus-banner-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bt-focus-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bt-focus-banner-head strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  font-weight: 720;
+}
+
+.bt-focus-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.bt-focus-banner-progress {
+  margin-top: 2px;
+}
+
+.bt-focus-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.bt-job-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.bt-job-card.is-running { box-shadow: inset 3px 0 0 var(--brand), var(--shadow-1); }
+.bt-job-card.is-queued,
+.bt-job-card.is-cancel_requested { box-shadow: inset 3px 0 0 var(--info); }
+.bt-job-card.is-failed { box-shadow: inset 3px 0 0 var(--danger); }
+.bt-job-card.is-cancelled { box-shadow: inset 3px 0 0 var(--warning); }
+.bt-job-card.is-succeeded { box-shadow: inset 3px 0 0 var(--success); }
+
+.bt-job-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bt-job-card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bt-job-card-title strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  font-weight: 720;
+}
+
+.bt-job-card-title span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bt-job-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.bt-job-card-error {
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--r-1);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bt-job-card-progress .ant-progress-bg {
+  background: var(--brand) !important;
+}
+
+.bt-job-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.bt-recent-jobs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 16px;
+  border-radius: var(--r-3);
+  border: 1px dashed var(--line);
+  background: var(--bg-soft);
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.bt-recent-jobs-empty-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.bt-recent-jobs-empty-copy strong {
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bt-recent-jobs-empty-copy span {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.bt-recent-jobs-empty-cta {
+  text-decoration: none;
+}
+
+.bt-expand-table {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.bt-expand-table:hover {
+  background: var(--bg-surface);
+  border-color: var(--line);
+}
+
+.bt-jobs-table-wrap {
+  min-width: 0;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+  overflow: auto;
+}
+
+.bt-jobs-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .bt-job-filters {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .bt-focus-banner {
+    flex-direction: column;
+  }
+
+  .bt-focus-banner-meta > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bt-focus-banner-actions {
+    max-width: 100%;
+    align-self: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* —— reports v2 ——————————————————————————————— */
+
+.reports-workbench {
+  gap: 12px;
+}
+
+.rp-side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.rp-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rp-side-head strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 740;
+}
+
+.rp-side-head span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.rp-compare-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rp-compare-pill {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  text-align: left;
+}
+
+.rp-compare-pill strong {
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rp-compare-pill small,
+.rp-empty-note {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.rp-empty-compare-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--r-2);
+  border: 1px dashed rgba(var(--brand-rgb), 0.22);
+  background: rgba(var(--brand-rgb), 0.04);
+}
+
+.rp-empty-compare-state strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 720;
+}
+
+.rp-empty-compare-state p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.rp-empty-compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 报告页对比面板：折叠态只保留标题与已选报告 mini tag；
+   展开态再显示完整 pills、指标矩阵与 sparkline。 */
+.rp-compare-panel {
+  gap: 0;
+}
+
+.rp-compare-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rp-compare-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.rp-compare-mini-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.rp-compare-mini-pill {
+  height: 20px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+
+.rp-compare-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.rp-compare-panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rp-compare-matrix {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-2);
+  overflow: hidden;
+}
+
+.rp-compare-matrix-head,
+.rp-compare-matrix-row {
+  display: grid;
+  grid-template-columns: minmax(88px, 0.78fr) repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.rp-compare-matrix-head strong,
+.rp-compare-matrix-row strong,
+.rp-compare-matrix-row span {
+  padding: 10px;
+  border-bottom: 1px solid var(--line-soft);
+  border-right: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+}
+
+.rp-compare-matrix-head strong {
+  color: var(--ink-1);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.rp-compare-matrix-row span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.rp-compare-matrix-row strong {
+  color: var(--ink-1);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rp-compare-matrix-head > :last-child,
+.rp-compare-matrix-row > :last-child {
+  border-right: 0;
+}
+
+/* 对比面板里收益曲线 sparkline 行：沿用 compare-matrix 的 1+4 网格，
+   每个单元渲染 132×48 的缩略趋势图；底色与单元背景一致，避免视觉冲突。 */
+.rp-compare-sparkline-row > span,
+.rp-compare-sparkline-row > .rp-compare-sparkline {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  border-right: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+}
+
+.rp-compare-sparkline-row > :last-child {
+  border-right: 0;
+}
+
+.rp-compare-sparkline {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 48px;
+}
+
+.rp-compare-sparkline svg {
+  display: block;
+  width: 100%;
+  max-width: 132px;
+  height: 48px;
+}
+
+.rp-sparkline-line.is-positive {
+  fill: none;
+  stroke: var(--up);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rp-sparkline-line.is-negative {
+  fill: none;
+  stroke: var(--down);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rp-insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rp-insight-item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+}
+
+.rp-insight-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rp-insight-item strong {
+  color: var(--ink-1);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.rp-insight-item p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.rp-filter-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.72fr);
+  gap: 8px 12px;
+  align-items: center;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow-1);
+}
+
+.rp-filter-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rp-filter-group.is-secondary {
+  grid-template-columns: minmax(150px, 1fr) minmax(180px, auto) auto;
+}
+
+.rp-filter-group .ant-select,
+.rp-filter-group .ant-input-affix-wrapper,
+.rp-filter-group .ant-segmented,
+.rp-filter-group .ant-btn {
+  width: 100%;
+}
+
+.rp-filter-strip-meta {
+  grid-column: 1 / -1;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.rp-summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rp-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  min-height: 96px;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.rp-summary-card span,
+.rp-summary-card small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.rp-summary-card strong {
+  color: var(--ink-1);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 760;
+}
+
+.rp-list-shell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.rp-list-shell-head h3 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 720;
+}
+
+.rp-list-shell-head span {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.rp-report-table.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 14px;
+}
+
+.rp-report-table.data-table tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+.rp-report-table input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+}
+
+.rp-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink-3);
+}
+
+.rp-report-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rp-report-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rp-report-main strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.rp-report-main > span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.rp-report-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rp-metric-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp-sparkline {
+  width: 58px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.rp-sparkline-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.rp-sparkline-line.is-positive {
+  stroke: var(--up);
+}
+
+.rp-sparkline-line.is-negative {
+  stroke: var(--down);
+}
+
+.rp-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1440px) {
+  .rp-filter-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1279px) {
+  .rp-filter-strip { grid-template-columns: 1fr; }
+
+  .rp-summary-row,
+  .rp-filter-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rp-compare-matrix-head,
+  .rp-compare-matrix-row {
+    grid-template-columns: minmax(88px, 0.78fr) repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .rp-summary-row,
+  .rp-filter-group,
+  .rp-filter-group.is-secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-compare-matrix-head,
+  .rp-compare-matrix-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-compare-matrix-head > span {
+    display: none;
+  }
+
+  .rp-report-table {
+    min-width: 980px;
+  }
+}
+
+/* Phase F:回测页 v2 紧凑工作台。
+   段 0 PageHero.side 槽(模式切换 + 4 指标)、段 2 紧凑模式、
+   段 3 左右分栏 + 焦点任务高亮。 */
+
+/* 段 0:PageHero.side 槽容器。 */
+.bt-config-stage.is-dense .bt-panel-body {
+  gap: 12px;
+  padding: 12px 14px 14px;
+}
+
+/* 回测页顶部一级模式 Tabs：单标的回测 / 批量回测。
+   使用按钮组式卡片，激活态用品牌色填充，未激活态用浅底，
+   让"先选模式再配置"的操作意图一眼可见。 */
+.bt-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bt-mode-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line);
+  background: var(--bg-sunken);
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.bt-mode-tab:hover {
+  background: var(--bg-surface);
+  border-color: var(--line-strong);
+}
+
+.bt-mode-tab.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--ink-inverse);
+  box-shadow: var(--shadow-1);
+}
+
+.bt-mode-tab strong {
+  font-size: 14px;
+  font-weight: 720;
+  line-height: 20px;
+}
+
+.bt-mode-tab span {
+  font-size: 12px;
+  line-height: 17px;
+  opacity: 0.86;
+}
+
+/* 回测实验页顶部横向流程指示器：节点 + 副标题 + 节点间连接线。
+   取代原先散落在配置实验和运行记录 section 里的 Step 1/2/3/4 文字，
+   把"选合约 → 选策略/模板 → 执行配置 → 跟踪运行"串成一条主线。 */
+.bt-workflow {
+  display: grid;
+  grid-template-columns: repeat(var(--bt-workflow-columns, 4), minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-3);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.bt-workflow[data-columns="3"] { --bt-workflow-columns: 3; }
+.bt-workflow[data-columns="4"] { --bt-workflow-columns: 4; }
+
+.bt-workflow-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-right: 1px solid var(--line-soft);
+  transition: background 140ms ease;
+}
+
+.bt-workflow-node:last-child {
+  border-right: 0;
+}
+
+.bt-workflow-marker {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--bg-surface);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.bt-workflow-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bt-workflow-copy strong {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 720;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bt-workflow-copy span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bt-workflow-node.is-done {
+  background: var(--brand-soft);
+}
+
+.bt-workflow-node.is-done .bt-workflow-marker {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--ink-inverse);
+}
+
+.bt-workflow-node.is-done .bt-workflow-copy strong {
+  color: var(--brand-ink);
+}
+
+.bt-workflow-node.is-current {
+  background: var(--bg-surface);
+}
+
+.bt-workflow-node.is-current .bt-workflow-marker {
+  border-color: var(--brand);
+  color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.bt-workflow-node.is-current .bt-workflow-copy strong {
+  color: var(--ink-1);
+}
+
+.bt-workflow-connector {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  .bt-workflow {
+    --bt-workflow-columns: 2 !important;
+  }
+
+  .bt-workflow-node:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bt-workflow {
+    --bt-workflow-columns: 1 !important;
+  }
+
+  .bt-workflow-node {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .bt-workflow-node:last-child {
+    border-bottom: 0;
+  }
+}
+
+.pf-mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-process-full {
+  padding: 14px;
+}
+
+.pf-process-full .pf-process-table {
+  margin-top: 8px;
+}
+
+.pf-logs-panel {
+  padding: 14px;
+}
+
+.pf-diagnostics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.pf-diagnostic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.pf-diagnostic-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 760;
+  color: var(--ink-1);
+}
+
+.pf-diagnostic-card p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 19px;
+}
+
+.pf-diagnostic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 单标的回测下的二级 Tabs：策略回测 / 信号回测。 */
+.bt-subtype-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+}
+
+.bt-subtype-tab {
+  padding: 7px 14px;
+  border-radius: var(--r-1);
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.bt-subtype-tab:hover {
+  color: var(--ink-1);
+}
+
+.bt-subtype-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--brand-ink);
+  box-shadow: var(--shadow-1);
+}

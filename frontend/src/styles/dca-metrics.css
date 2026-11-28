@@ -1,0 +1,17 @@
+.dca-time-bar { display: flex; height: 6px; overflow: hidden; border-radius: 4px; background: var(--line-soft); }
+.dca-time-bar .is-profit { background: var(--up); }
+.dca-time-bar .is-flat { background: var(--ink-4); }
+.dca-time-bar .is-loss { background: var(--down); }
+.dca-time-breakdown dl { display: grid; gap: 2px; margin: 4px 0 0; }
+.dca-time-breakdown dl > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 4px; min-width: 0; font-size: 11px; }
+.dca-time-breakdown dt { font-size: 10px; }
+.dca-time-breakdown dt::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-right: 3px; border-radius: 50%; background: var(--ink-4); }
+.dca-time-breakdown .is-profit dt::before { background: var(--up); }
+.dca-time-breakdown .is-loss dt::before { background: var(--down); }
+.dca-time-breakdown dd { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 6px; margin: 0 0 0 auto; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.dca-time-breakdown dd small { font-size: 10px; color: var(--ink-3); }
+.dca-performance-point-rate, .dca-performance-point-profit { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 6px; }
+.dca-performance-point-profit > span { color: var(--ink-3); font-size: 10px; }
+.dca-performance-point-profit > strong { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.dca-performance-point-profit small { font-weight: 400; }
+.dca-return-point > small { display: block; color: var(--ink-3); font-size: 11px; }

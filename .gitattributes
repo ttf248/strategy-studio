@@ -1,0 +1,15 @@
+* text=auto
+*.bat text eol=crlf
+*.png binary
+*.csv text eol=lf
+
+# 公共同步从 git archive 导出。原始行情和内部验证材料留在私有仓库。
+/.cnb.yml export-ignore
+/.cnb export-ignore
+/.github/workflows/sync-public.yml export-ignore
+/tools/sync_public_snapshot.py export-ignore
+/20260721164552.csv export-ignore
+/doc/蛋卷网页版定投回测核对.md export-ignore
+/doc/assets/danjuan export-ignore
+/tests/fixtures/danjuan export-ignore
+/tests/服务层单测/test_danjuan_web_snapshot.py export-ignore

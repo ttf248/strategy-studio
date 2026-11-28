@@ -1,0 +1,126 @@
+.dca-pools-detail-drawer .ant-drawer-header { padding: 18px 24px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, var(--brand-tint), var(--bg-surface) 60%); }
+.dca-pools-detail-drawer .ant-drawer-body { padding: 0 24px 24px; background: var(--bg-canvas); }
+.dca-pools-detail-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dca-pools-detail-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid var(--brand-border-soft); border-radius: 11px; background: var(--brand-soft); color: var(--brand-ink); font-size: 20px; }
+.dca-pools-detail-title > div { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.dca-pools-detail-title strong { color: var(--ink-1); font-size: 20px; letter-spacing: -0.3px; overflow-wrap: anywhere; }
+.dca-pools-detail-title > div > span { color: var(--ink-3); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.dca-pools-detail-strategy { margin-left: auto; flex-shrink: 0; padding: 4px 10px; border: 1px solid var(--brand-border-soft); border-radius: 6px; background: var(--brand-soft); color: var(--brand-ink); font-size: 12px; font-weight: 500; }
+.dca-pools-detail { min-width: 0; color: var(--ink-1); font-variant-numeric: tabular-nums; }
+.dca-pools-detail-loading { padding: 28px 0; }
+.dca-pools-detail-context { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 18px 0 4px; color: var(--ink-3); font-size: 12px; }
+.dca-pools-detail-period { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.dca-pools-detail-period > span { color: var(--ink-3); }
+.dca-pools-detail-currency { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-surface); color: var(--ink-2); font-size: 11px; }
+.dca-pools-detail-source { margin-left: auto; }
+.dca-pools-detail-tabs > .ant-tabs-nav { margin-bottom: 18px; }
+.dca-pools-detail-tabs > .ant-tabs-nav .ant-tabs-tab { padding: 15px 2px 12px; font-size: 13px; }
+.dca-pools-detail-tabs > .ant-tabs-nav::before { border-color: var(--line); }
+.dca-pools-detail-overview { display: flex; flex-direction: column; gap: 18px; }
+.dca-pools-detail-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-surface); overflow: hidden; }
+.dca-pools-detail-kpis > div { min-width: 0; padding: 18px 20px; }
+.dca-pools-detail-kpis > div + div { border-left: 1px solid var(--line-soft); }
+.dca-pools-detail-kpis > .dca-pools-detail-kpi-primary { background: linear-gradient(120deg, var(--brand-tint), var(--bg-surface)); }
+.dca-pools-detail-kpis dt { display: flex; align-items: baseline; gap: 6px; color: var(--ink-2); font-size: 12px; }
+.dca-pools-detail-kpis dt > span { color: var(--ink-3); font-size: 10px; }
+.dca-pools-detail-kpis dd { margin: 8px 0 6px; font-size: clamp(20px, 2vw, 26px); font-weight: 650; line-height: 1.3; letter-spacing: -0.6px; overflow-wrap: anywhere; }
+.dca-pools-detail-kpis small { display: block; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+.dca-pools-detail-kpis small > span { color: var(--ink-2); margin-left: 4px; }
+.dca-pools-detail-section { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-surface); }
+.dca-pools-detail-section-heading, .dca-pools-detail .dca-performance-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 18px; }
+.dca-pools-detail-section-heading h3, .dca-pools-detail .dca-performance-heading :is(h3, h4) { margin: 0; color: var(--ink-1); font-size: 14px; font-weight: 650; }
+.dca-pools-detail-section-heading > span, .dca-pools-detail .dca-performance-heading > span { color: var(--ink-3); font-size: 11px; }
+.dca-pools-detail .kline-dca-chart-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.dca-pools-detail .kline-dca-chart-toolbar > span { color: var(--ink-3); font-size: 11px; }
+.dca-pools-detail .ant-segmented { max-width: 100%; font-size: 12px; }
+.dca-pools-detail .ant-segmented-group { flex-wrap: wrap; gap: 2px; }
+.dca-pools-detail .ant-segmented-item-label { min-height: 28px; padding-inline: 10px; line-height: 28px; }
+.dca-pools-detail p { color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+.dca-pools-detail details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-soft); color: var(--ink-3); font-size: 12px; }
+.dca-pools-detail summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--ink-2); line-height: 20px; }
+.dca-pools-detail summary:hover { color: var(--brand-ink); }
+.dca-pools-detail summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.dca-pools-detail details p:last-child { margin-bottom: 0; }
+.dca-pools-detail .dca-performance-heading { margin-bottom: 6px; }
+.dca-pools-detail .dca-performance-summary > .kline-dca-note { margin: 0 0 20px; }
+.dca-pools-detail .dca-performance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dca-pools-detail .dca-performance-grid > article { min-width: 0; padding: 18px 20px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--bg-soft); }
+.dca-pools-detail .dca-performance-grid article header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.dca-pools-detail .dca-performance-grid h5 { margin: 0; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.dca-pools-detail .dca-performance-grid header > strong { font-size: 23px; font-weight: 650; letter-spacing: -0.5px; }
+.dca-pools-detail .dca-performance-grid time { display: block; margin: 4px 0 14px; color: var(--ink-3); font-size: 11px; text-align: right; }
+.dca-pools-detail .dca-performance-grid dl { display: grid; gap: 6px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.dca-pools-detail .dca-performance-grid dl > div { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.dca-pools-detail .dca-performance-grid dt { color: var(--ink-3); }
+.dca-pools-detail .dca-performance-grid dd { margin: 0; text-align: right; }
+.dca-pools-detail .dca-performance-grid .dca-performance-drawdown { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; grid-column: 1 / -1; background: var(--bg-surface); }
+.dca-pools-detail .dca-performance-drawdown header { flex-direction: column; gap: 6px; min-width: 140px; }
+.dca-pools-detail .dca-performance-drawdown dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1; min-width: 0; gap: 24px; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--line); }
+.dca-pools-detail .dca-performance-drawdown dl > div { position: relative; flex-direction: column; gap: 8px; padding-top: 18px; }
+.dca-pools-detail .dca-performance-drawdown dl > div::before { content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 7px; height: 7px; border: 2px solid var(--bg-surface); outline: 1px solid var(--brand-border); border-radius: 50%; background: var(--brand); }
+.dca-pools-detail .dca-performance-drawdown dl > div:not(:last-child)::after { content: ""; position: absolute; top: 5px; left: 10px; width: calc(100% + 14px); height: 1px; background: var(--line); }
+.dca-pools-detail .dca-performance-drawdown dd { text-align: left; overflow-wrap: anywhere; }
+.dca-pools-detail .dca-performance-retreat { margin: 16px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--bg-soft); }
+.dca-pools-detail-count { margin-left: 6px; padding: 2px 7px; border-radius: 5px; background: var(--brand-soft); color: var(--brand-ink); font-size: 11px; font-weight: 500; }
+.dca-pools-detail-records > section { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.dca-pools-detail-records > section > details { width: 100%; margin: 10px 0 16px; padding-top: 0; border-top: 0; }
+.dca-pools-detail-records .ant-table-wrapper { width: 100%; min-width: 0; }
+.dca-pools-detail-records .ant-table-cell { font-size: 12px; }
+.dca-pools-detail .kline-dca-decision { padding: 8px 12px; }
+.dca-pools-detail .kline-dca-decision > strong { font-size: 13px; }
+.dca-pools-detail .kline-dca-allocation { padding: 12px 16px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--bg-surface); }
+.dca-pools-detail .kline-dca-allocation h4 { margin: 0; font-size: 12px; }
+.dca-pools-detail .kline-dca-allocation p { margin: 6px 0 0; }
+.dca-pools-detail .kline-dca-quantity-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-left: 16px; font-size: 12px; color: var(--ink-2); }
+.dca-pools-detail .dca-rolling-extrema > section { margin-top: 24px; }
+.dca-pools-detail .dca-rolling-extrema h4 { margin: 0 0 12px; font-size: 13px; }
+.dca-pools-detail .dca-extreme-window { max-width: 100%; margin-top: 12px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font-size: 12px; text-align: left; cursor: pointer; }
+.dca-pools-detail .dca-extreme-window:hover { text-decoration: underline; }
+.dca-pools-detail .dca-rolling-table-scroll { overflow-x: auto; }
+.dca-pools-detail .data-table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+.dca-pools-detail .data-table :is(th, td) { padding: 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.dca-pools-detail .data-table th { background: var(--bg-soft); color: var(--ink-3); font-weight: 500; }
+.dca-pools-detail-extremes > .ant-alert { margin-top: 16px; }
+@media (max-width: 760px) {
+  .dca-pools-detail-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dca-pools-detail-kpis > div { padding: 16px; }
+  .dca-pools-detail-kpis > div:nth-child(3) { border-left: 0; }
+  .dca-pools-detail-kpis > div:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+  .dca-pools-detail .dca-performance-drawdown header { min-width: 100%; flex-direction: row; }
+  .dca-pools-detail .dca-performance-drawdown dl { padding: 0; border-left: 0; }
+}
+@media (max-width: 620px) {
+  .dca-pools-detail-drawer .ant-drawer-header { padding: 14px 12px; }
+  .dca-pools-detail-drawer .ant-drawer-body { padding: 0 12px 16px; }
+  .dca-pools-detail-title { gap: 8px; }
+  .dca-pools-detail-title > div { flex-direction: column; gap: 0; }
+  .dca-pools-detail-title strong { font-size: 17px; }
+  .dca-pools-detail-title > div > span { font-size: 11px; }
+  .dca-pools-detail-strategy { padding: 3px 6px; font-size: 11px; }
+  .dca-pools-detail-context { padding-top: 14px; gap: 6px 10px; font-size: 11px; }
+  .dca-pools-detail-source { margin-left: 0; }
+  .dca-pools-detail-tabs > .ant-tabs-nav .ant-tabs-tab + .ant-tabs-tab { margin-left: 24px; }
+  .dca-pools-detail-section { padding: 14px 12px; }
+  .dca-pools-detail-kpis dd { font-size: 21px; }
+  .dca-pools-detail-section-heading { margin-bottom: 14px; }
+  .dca-pools-detail .dca-performance-grid { grid-template-columns: minmax(0, 1fr); }
+  .dca-pools-detail .dca-performance-grid > article { padding: 16px; }
+  .dca-pools-detail .dca-performance-drawdown dl { gap: 12px; }
+  .dca-pools-detail .dca-performance-drawdown dl > div { font-size: 11px; }
+  .dca-pools-detail .dca-performance-drawdown dl > div:not(:last-child)::after { width: calc(100% + 2px); }
+}
+
+.dca-pool-all-metrics { display: grid; gap: 16px; }
+.dca-pool-all-metrics > p { margin: 0; }
+.dca-pool-all-metrics > section { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-surface); }
+.dca-pool-all-metrics h3 { margin: 0 0 12px; font-size: 14px; }
+.dca-pool-all-metrics dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.dca-pool-all-metrics dl > div { min-width: 0; }
+.dca-pool-all-metrics dt { color: var(--ink-3); font-size: 12px; }
+.dca-pool-all-metrics dd { margin: 4px 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.dca-pool-all-metrics small { display: block; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+.dca-pool-extreme-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 620px) {
+  .dca-pool-all-metrics dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dca-pool-extreme-points { grid-template-columns: 1fr; }
+}

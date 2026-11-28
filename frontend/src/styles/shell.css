@@ -1,0 +1,494 @@
+/* =========================================================
+   shell.css 路 搴旂敤澶栧３ + 妯悜椤舵爮 + 璧勯噾鏉?
+   鍗曚竴 Shell 浣撶郴锛歛pp-shell-v2 + topbar-v2 + topbar-v2-status銆?
+   椤舵爮楂樺害 56px / 璧勯噾鏉￠珮搴?36px锛堝悎璁?92px chrome锛夈€?
+   ========================================================= */
+
+.app-shell-v2 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+}
+
+.app-main-v2 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.app-content-v2 {
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: var(--s-6) clamp(24px, 2.1vw, 40px) var(--s-8);
+}
+
+.app-content-v2.is-kline-workspace {
+  max-width: none;
+  padding: var(--s-4) clamp(12px, 1.15vw, 24px) var(--s-7);
+}
+
+.content-frame-v2 { min-width: 0; }
+
+/* 鈥斺€?椤舵爮 路 56px 绱у噾 鈥斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€?*/
+
+.topbar-v2 {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: var(--topbar-h);
+  padding: 0 32px;
+  background: rgba(var(--bg-surface-rgb), 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(180%) blur(10px);
+}
+
+.topbar-v2-primary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.studio-brand-v2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--ink-1);
+}
+
+.studio-brand-mark-v2 {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-inverse);
+  font-size: 13px;
+  background: var(--grad-brand-mark);
+  box-shadow: 0 4px 12px rgba(var(--brand-rgb), 0.28);
+}
+
+.studio-brand-wordmark-v2 {
+  font-family: var(--font-brand-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--ink-1);
+}
+
+.topbar-v2-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.topbar-v2-nav-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-1);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.topbar-v2-nav-link:hover {
+  background: var(--bg-soft);
+  color: var(--ink-1);
+}
+
+.topbar-v2-nav-link.is-active {
+  color: var(--brand-ink);
+  font-weight: 600;
+  position: relative;
+}
+
+.topbar-v2-nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -10px;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+
+.topbar-v2-nav-tip {
+  display: grid;
+  gap: 4px;
+  max-width: 320px;
+  line-height: 1.55;
+}
+
+.topbar-v2-nav-tip strong {
+  font-size: 12px;
+}
+
+.topbar-v2-nav-tip span {
+  color: rgba(var(--ink-inverse-rgb), 0.88);
+  font-size: 12px;
+}
+
+.topbar-v2-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  color: inherit;
+}
+
+.topbar-v2-workspace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.topbar-v2-search-slot {
+  width: 290px;
+  flex: 0 0 290px;
+}
+
+.topbar-v2-actions {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.topbar-v2-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-1);
+  background: var(--brand);
+  color: var(--ink-inverse);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px var(--brand-shadow);
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.topbar-v2-cta:hover { background: var(--brand-ink); }
+
+.topbar-v2-icon-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.topbar-v2-icon-btn:hover { background: var(--bg-soft); }
+
+.topbar-v2-icon-dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warning);
+  border: 1.5px solid var(--bg-surface);
+}
+
+.topbar-v2-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--grad-brand-avatar);
+  color: var(--ink-inverse);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* 鈥斺€?璧勯噾鐘舵€佹潯 路 36px 绱у噾 鈥斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€?*/
+
+.topbar-v2-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  height: var(--topbar-status-h);
+  padding: 0 32px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.topbar-v2-status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-body-sm);
+}
+
+.topbar-v2-status-label {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.topbar-v2-status-value {
+  color: var(--ink-1);
+  font-weight: 700;
+  font-size: var(--text-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar-v2-status-value.is-up { color: var(--up); }
+.topbar-v2-status-value.is-down { color: var(--down); }
+
+.topbar-v2-status-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+}
+
+/* 鈥斺€?椤舵爮鎼滅储 路 鍊欓€変笅鎷?鈥斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€?*/
+
+.app-topbar-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+
+.app-topbar-search .ant-input {
+  width: 100%;
+  height: 36px;
+  padding-left: 38px !important;
+  /* 右侧 ⌘K 快捷键徽标宽度约 50px，给输入框留出尾部空间避免遮挡 query。 */
+  padding-right: 56px !important;
+  background: var(--bg-soft) !important;
+  color: var(--ink-1) !important;
+  font-size: var(--text-body-sm) !important;
+  border: 1px solid var(--line-soft) !important;
+  border-radius: var(--r-3) !important;
+  box-shadow: none !important;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.app-topbar-search .ant-input::placeholder { color: var(--ink-4); }
+.app-topbar-search .ant-input:hover {
+  background: var(--bg-surface) !important;
+  border-color: var(--line) !important;
+}
+.app-topbar-search .ant-input:focus,
+.app-topbar-search .ant-input-focused {
+  background: var(--bg-surface) !important;
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px var(--brand-tint-3) !important;
+}
+
+.app-topbar-search > .anticon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-4);
+  font-size: 14px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.app-topbar-search.is-open { z-index: 30; }
+
+/* 顶栏搜索框右侧快捷键提示徽标：
+   - 默认显示一个小尺寸 kbd，让用户知道 ⌘K / Ctrl K 可直接拉起；
+   - 同时是 button：点一下等同于 Cmd+K，把搜索入口也覆盖到鼠标用户。
+   - 用户开始输入时隐藏，把空间让给 query。
+   - 与 .ant-input 共享 .app-topbar-search 容器，不增加额外高度。 */
+.app-topbar-search-kbd {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+.app-topbar-search-kbd.is-hidden { opacity: 0; }
+.app-topbar-search-kbd:hover kbd { color: var(--ink-2); border-color: var(--ink-4); }
+.app-topbar-search-kbd:focus-visible {
+  outline: 2px solid var(--brand-soft);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.app-topbar-search-kbd kbd {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line-soft);
+  white-space: nowrap;
+}
+.app-topbar-search-kbd.is-hidden kbd { visibility: hidden; }
+/* Input 已经聚焦时也不显示，避免与聚焦边框叠加。 */
+.app-topbar-search:focus-within .app-topbar-search-kbd { opacity: 0; }
+
+/* .topbar-search-* 候选面板样式已迁移至 styles/search-popover.css
+   （v4 暖米系：SearchPopover 公共基类，统一面板壳 / 行 / 分组 / kbd footer）。
+   此处只保留顶栏输入框本体与 z-index 提升。 */
+
+/* 鈥斺€?鏍囩殑鑷姩琛ュ叏 路 鏁版嵁椤靛悓姝ヨ〃鍗?鈥斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€?*/
+
+.instrument-lookup {
+  position: relative;
+  width: 100%;
+}
+
+.instrument-lookup.is-open { z-index: 30; }
+
+/* .instrument-lookup-* 候选面板样式已迁移至 styles/search-popover.css。
+   此处只保留外层容器与 is-open 时的 z-index 提升。 */
+
+/* 鈥斺€?椤舵爮鍝嶅簲寮?鈥斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€斺€?*/
+
+@media (max-width: 1500px) {
+  .topbar-v2 { gap: 12px; padding-left: 24px; padding-right: 24px; }
+  .topbar-v2-primary { gap: 18px; }
+  .topbar-v2-search-slot { width: 240px; flex-basis: 240px; }
+}
+
+/* 中屏为主题入口留出宽度，导航与搜索保持各自可点击的区域。 */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .topbar-v2 .topbar-v2-primary { gap: 12px; }
+  .topbar-v2 .topbar-v2-nav { gap: 2px; }
+  .topbar-v2 .topbar-v2-nav-link { padding-inline: 8px; gap: 4px; }
+  .topbar-v2 .topbar-v2-search-slot { width: 220px; flex-basis: 220px; }
+  .topbar-v2 .topbar-v2-actions { gap: 8px; }
+}
+
+@media (max-width: 1279px) {
+  .topbar-v2 {
+    height: auto;
+    min-height: var(--topbar-h);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 20px;
+  }
+  .topbar-v2-primary,
+  .topbar-v2-workspace { width: 100%; }
+  .topbar-v2-primary { justify-content: space-between; }
+  .topbar-v2-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-v2-nav::-webkit-scrollbar { display: none; }
+  .topbar-v2-workspace { justify-content: space-between; flex-wrap: wrap; }
+  .topbar-v2-search-slot { width: auto; flex: 1 1 280px; }
+  .topbar-v2-status {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-status-h);
+    row-gap: 8px;
+    padding: 10px 20px;
+  }
+  .app-content-v2 { padding: var(--s-5) 20px 36px; }
+}
+
+@media (max-width: 860px) {
+  .topbar-v2 { padding-left: 16px; padding-right: 16px; }
+  .topbar-v2-primary { flex-wrap: wrap; justify-content: flex-start; }
+  .topbar-v2-nav { order: 2; width: 100%; }
+  .topbar-v2-workspace { align-items: stretch; }
+  .topbar-v2-search-slot { width: 100%; flex: 1 1 100%; }
+  .topbar-v2-actions { margin-left: auto; }
+  .topbar-v2-status { padding-left: 16px; padding-right: 16px; }
+  .app-content-v2 { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 640px) {
+  .studio-brand-wordmark-v2 { font-size: 17px; }
+  .topbar-v2-nav-link { height: 30px; padding: 0 10px; font-size: 12px; }
+  .topbar-v2-nav-link.is-active::after { bottom: -8px; }
+  .topbar-v2-actions { width: 100%; justify-content: space-between; }
+  .topbar-v2-cta { flex: 1 1 auto; justify-content: center; }
+  .topbar-v2-status-cell { width: 100%; justify-content: space-between; }
+  .topbar-v2-status-divider { display: none; }
+}
+
+/* K 线与股票池定投共用收起式导航，为研究结果释放顶部空间。 */
+.app-shell-v2.has-collapsed-navigation {
+  position: relative;
+  --workspace-page-inset: clamp(12px, 1.15vw, 24px);
+}
+
+.has-collapsed-navigation .app-content-v2.is-kline-workspace {
+  padding-top: 16px;
+  padding-inline: var(--workspace-page-inset);
+}
+
+.workspace-navigation-trigger {
+  position: absolute;
+  top: 21px;
+  left: calc(var(--workspace-page-inset) + 10px);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--brand-ink);
+  box-shadow: 0 3px 10px rgba(var(--shadow-color-rgb), 0.1);
+  cursor: pointer;
+}
+
+.workspace-navigation-trigger:hover { background: var(--bg-soft); }
+.workspace-navigation-trigger:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.workspace-navigation-content { display: grid; gap: 24px; }
+.workspace-navigation-content .topbar-v2-primary { flex-direction: column; align-items: stretch; gap: 24px; }
+.workspace-navigation-content .topbar-v2-nav { display: grid; width: 100%; gap: 6px; overflow: visible; }
+.workspace-navigation-content .topbar-v2-nav-link { height: 40px; }
+.workspace-navigation-content .topbar-v2-nav-link.is-active { background: var(--brand-tint); }
+.workspace-navigation-content .topbar-v2-nav-link.is-active::after { display: none; }
+.workspace-navigation-content .topbar-v2-workspace { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; width: 100%; gap: 20px; }
+.workspace-navigation-content .topbar-v2-search-slot { width: 100%; }
+.workspace-navigation-content .topbar-v2-actions { width: 100%; margin: 0; }
+.workspace-navigation-content .topbar-v2-cta { flex: 1; justify-content: center; }

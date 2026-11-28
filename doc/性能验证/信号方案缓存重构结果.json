@@ -1,0 +1,196 @@
+{
+  "baseline_commit": "aa041a8d",
+  "production_baseline": "3014 / frontend-hero-after；前端与基线源码相同",
+  "production_after": "3016 / frontend-preset-after",
+  "source_proof": {
+    "files": 176,
+    "mismatch": [],
+    "changed": {
+      "components\\signals-preview-view.tsx": "e95ff5738fff3854d1728f578773eaf035e7eaafe1afa33011a2a7eb3c1871c7",
+      "lib\\api-resource.ts": "1cc657bb32b0ea9ac004f3c2f5e2c440d6c4667e1db5f1c4219ec5ba68c3d833"
+    }
+  },
+  "behavior": {
+    "presets_after_successful_write": "invalidate signal-segments-options; retain visible results; re-read directory once pending older request settles",
+    "older_responses": "request revision must equal current revision to update data or errors",
+    "successful_delete_already_absent": "clear selection and read current directory",
+    "failed_write": "retain directory and selection; no re-query",
+    "failed_directory_read": "show retry scoped to directory"
+  },
+  "verification": {
+    "new_browser_tests_before": {
+      "failed": 9,
+      "passed": 2,
+      "note": "目录错误定位修正后单独在原构建复测仍失败；按钮定位失败的两次中止运行不计业务基线。"
+    },
+    "new_browser_tests_after": {
+      "passed": 11,
+      "failed": 0
+    },
+    "frontend_unit_tests_passed": 107,
+    "typecheck": "passed",
+    "targeted_eslint": "passed",
+    "all_functional_tests": {
+      "passed": 130,
+      "failed": 0
+    },
+    "layout": {
+      "1600-loaded": {
+        "state_equal": true,
+        "cell_count": 32,
+        "write_equal": true,
+        "pixels": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 106476,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "before_requests": {
+          "options": 1,
+          "search": 1,
+          "curve": 1
+        },
+        "after_requests": {
+          "options": 1,
+          "search": 1,
+          "curve": 1
+        }
+      },
+      "1600-saved": {
+        "state_equal": true,
+        "cell_count": 32,
+        "write_equal": true,
+        "pixels": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 106476,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "before_requests": {
+          "options": 1,
+          "search": 2,
+          "curve": 1
+        },
+        "after_requests": {
+          "options": 2,
+          "search": 1,
+          "curve": 1
+        }
+      },
+      "390-loaded": {
+        "state_equal": true,
+        "cell_count": 32,
+        "write_equal": true,
+        "pixels": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 41724,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "before_requests": {
+          "options": 1,
+          "search": 1,
+          "curve": 1
+        },
+        "after_requests": {
+          "options": 1,
+          "search": 1,
+          "curve": 1
+        }
+      },
+      "390-saved": {
+        "state_equal": true,
+        "cell_count": 32,
+        "write_equal": true,
+        "pixels": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 41724,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "before_requests": {
+          "options": 1,
+          "search": 2,
+          "curve": 1
+        },
+        "after_requests": {
+          "options": 2,
+          "search": 1,
+          "curve": 1
+        }
+      }
+    },
+    "performance_budget": {
+      "passed": 1,
+      "failed": 1,
+      "budget_ms": 500,
+      "route": "/market-data",
+      "samples_ms": [
+        605,
+        617,
+        426
+      ],
+      "median_ms": 605,
+      "note": "保留失败；当前测试遇首个超时退出，后续路由未采样。"
+    }
+  },
+  "normal_save_request_counts": {
+    "before": {
+      "options": 1,
+      "search": 2,
+      "curve": 1
+    },
+    "after": {
+      "options": 2,
+      "search": 1,
+      "curve": 1
+    },
+    "note": "包含首次加载；写入后只重读目录，不重查未改变的信号数据。不是HTTP请求总数下降，也不是完整接口延迟基准。"
+  },
+  "build_assets": {
+    "before": {
+      "css_files": 10,
+      "css_bytes": 324445,
+      "css_sha256": [
+        "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+        "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+        "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+        "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+        "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+        "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+        "93d73c7414b1f5e7ba01daf7eda5093fce2067dcbc6ac8672e95abdf99503bda",
+        "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+        "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+        "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04"
+      ],
+      "js_files": 45,
+      "js_bytes": 4079660,
+      "js_gzip_level_9_bytes": 1286868
+    },
+    "after": {
+      "css_files": 10,
+      "css_bytes": 324445,
+      "css_sha256": [
+        "108ac94da06ee9dd38f468e6df93a01d77b27aac6f6d6e6fec13d754e526a506",
+        "13144c18597bbc04b2eb53e604af7fcc6dfb2a8df2c89919a70d8fe23231b4f6",
+        "1331e00aaa7768656903e2773e8652369e02c3633fd896218272f232e8085595",
+        "28918fcd820d57bd8bd03a2a577cb46766b17cc3f0ea4a95c8e961ec6d611284",
+        "2d5eaedece6aa72fd2017513339b49438402aae8bebdd64a80effc986f6dfcf4",
+        "61ab679a418718f3684b24a83b2e6885b1e2ec7007b7515ba93d4cde42653b92",
+        "93d73c7414b1f5e7ba01daf7eda5093fce2067dcbc6ac8672e95abdf99503bda",
+        "988d3a491424114122ac25ce9e8122f6541b04f8140de1e7f1bbff73ebf100ce",
+        "b35a1321495c51aeb4b878c2972e86d4766fc3e8556b6a1eba475cd021b4f5e3",
+        "c0b7b64e8ad8639f5de42cceb44dc3b8aa388d40b6b6e48b7b0c74c8d0a68b04"
+      ],
+      "js_files": 45,
+      "js_bytes": 4079838,
+      "js_gzip_level_9_bytes": 1286927
+    },
+    "scope": "全部构建文件求和；gzip按文件level9独立估算，不代表首次传输量。"
+  },
+  "raw_artifacts_directory": ".run/site-refactor/"
+}

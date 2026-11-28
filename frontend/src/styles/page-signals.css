@@ -1,0 +1,1362 @@
+/* =========================================================
+   Strategy Studio · 信号预览页 (signals)
+   仅作用于 /signals 路由；dashboard 那边的 daily-signal-table-wrap
+   仍由 page-dashboard.css 维护，本文件不再与其耦合。
+   所有颜色/阴影/渐变 token 引用 src/styles/tokens.css。
+   ========================================================= */
+
+/* —— Section 容器：3 段独立卡片 ——————————————————— */
+
+.signal-page-stack { display: flex; flex-direction: column; gap: 16px; }
+.signal-workbench { gap: 10px; }
+.signal-workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(760px, 1fr) minmax(560px, 620px);
+  gap: 10px;
+  align-items: start;
+}
+.signal-workbench-primary,
+.signal-workbench-main,
+.signal-workbench-sidebar {
+  min-width: 0;
+}
+.signal-workbench-primary,
+.signal-workbench-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: start;
+}
+.signal-workbench-main {
+  /* 表格填满主列，避免按内容宽度收缩后在侧栏前留下空隙。 */
+  width: 100%;
+  max-height: 1190px;
+}
+.signal-workbench-secondary {
+  min-width: 0;
+}
+.signal-insight-tabs .ant-tabs-nav {
+  margin-bottom: 10px;
+}
+.signal-insight-tabs .ant-tabs-tab {
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+.signal-insight-placeholder {
+  min-height: 220px;
+}
+.signal-workbench-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: start;
+}
+
+/* —— Section B · KPI 摘要区 ——————————————————————— */
+
+.signal-symbol-summary-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--bg-surface);
+}
+
+.signal-symbol-summary-strip-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.signal-symbol-summary-strip-head strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.signal-symbol-summary-strip-head span {
+  color: var(--ink-4);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.signal-symbol-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.signal-symbol-summary-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-1);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.signal-symbol-summary-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.signal-symbol-summary-title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.signal-symbol-summary-title strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.signal-symbol-summary-title small,
+.signal-symbol-summary-card-meta span,
+.signal-symbol-summary-metric small {
+  color: var(--ink-4);
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-symbol-summary-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.signal-symbol-summary-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.signal-symbol-summary-state.is-open {
+  border-color: var(--brand-border);
+  background: var(--brand-tint);
+  color: var(--brand-ink);
+}
+
+.signal-symbol-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.signal-symbol-summary-metric {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.signal-symbol-summary-metric strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-symbol-summary-metric strong.value-up { color: var(--up); }
+.signal-symbol-summary-metric strong.value-success { color: var(--success); }
+
+.signal-symbol-summary-metric strong.value-down { color: var(--down); }
+.signal-symbol-summary-metric strong.value-danger { color: var(--danger); }
+
+.signal-kpi-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--bg-surface);
+}
+
+.signal-kpi-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.signal-kpi-headline { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.signal-kpi-headline strong { color: var(--ink-1); font-size: var(--text-body); font-weight: 700; line-height: 18px; }
+.signal-kpi-headline span { color: var(--ink-3); font-size: var(--text-meta); line-height: 18px; }
+
+/* 标题改为 Tooltip 触发器：cursor: help + ? 图标，hover/focus 时给 brand 描边作为可点提示 */
+.signal-kpi-headline-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: help;
+  border-radius: var(--r-1);
+  padding: 0 2px;
+  margin: 0 -2px;
+  transition: color .12s ease, background-color .12s ease;
+  outline: none;
+}
+.signal-kpi-headline-trigger:hover,
+.signal-kpi-headline-trigger:focus-visible {
+  color: var(--brand-ink);
+  background: var(--brand-tint);
+}
+.signal-kpi-headline-trigger:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 1px;
+}
+.signal-kpi-headline-icon {
+  font-size: 13px;
+  color: var(--ink-4);
+  transition: color .12s ease;
+}
+.signal-kpi-headline-trigger:hover .signal-kpi-headline-icon,
+.signal-kpi-headline-trigger:focus-visible .signal-kpi-headline-icon {
+  color: var(--brand-ink);
+}
+
+/* —— KPI 卡片网格（合并"全部 / 按信号 / 按市场"三个维度） ———————— */
+
+.signal-kpi-card-grid {
+  display: grid;
+  /* 4 列紧凑布局：主网格 + 子分组标题（跨列）+ 子分组卡片共处一图，靠 border-bottom 与 divider 视觉分隔 */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 0;
+}
+
+.signal-kpi-card {
+  display: grid;
+  gap: 2px;
+  padding: 6px 2px 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.signal-kpi-card.is-explainable {
+  cursor: help;
+  outline: none;
+}
+
+.signal-kpi-card.is-explainable:focus-visible {
+  border-radius: var(--r-1);
+  outline: 2px solid var(--brand-border);
+  outline-offset: 2px;
+}
+
+.signal-kpi-card strong {
+  color: var(--ink-1);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-kpi-card small {
+  color: var(--ink-4);
+  font-size: 11px;
+  line-height: 13px;
+  min-height: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 占位卡片：保留 border-bottom 让 row 2 底线贯穿 4 列，但去掉内部 padding / strong / small */
+.signal-kpi-card.is-placeholder {
+  padding: 0;
+  pointer-events: none;
+}
+
+/* 数值染色：仅涨跌幅 / 胜率 / 金额变动按 tone 调整文字色，卡片本身保持白底透明 */
+.signal-kpi-card.value-up strong { color: var(--up); }
+.signal-kpi-card.value-down strong { color: var(--down); }
+.signal-kpi-card.value-success strong { color: var(--success); }
+.signal-kpi-card.value-danger strong { color: var(--danger); }
+
+.signal-kpi-tip-list {
+  display: grid;
+  gap: 4px;
+  max-width: 360px;
+  line-height: 1.55;
+}
+
+.signal-kpi-tip-list strong {
+  font-size: 12px;
+}
+
+.signal-kpi-tip-list span {
+  font-size: 12px;
+}
+
+/* 跨列分隔行：子分组标题（"按信号 · Merla SMA6/SMA13 趋势"），以横线 + label 提示分组起点 */
+.signal-kpi-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 4px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--line-soft);
+}
+.signal-kpi-divider-label {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+.signal-kpi-divider-value { color: var(--ink-1); }
+
+.signal-kpi-empty {
+  padding: 16px 12px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-2);
+  color: var(--ink-4);
+  font-size: 12px;
+  text-align: center;
+  background: var(--bg-soft);
+}
+
+/* 分组切换 chip bar：跨 4 列，作为主网格与子分组之间的视觉分隔 + 控件 */
+.signal-kpi-toggle-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.signal-kpi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 16px;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+
+.signal-kpi-chip:hover {
+  background: var(--brand-tint);
+  border-color: var(--brand-border-soft);
+  color: var(--brand-ink);
+}
+
+.signal-kpi-chip:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 1px;
+}
+
+.signal-kpi-chip.is-active {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand-ink);
+}
+
+.signal-kpi-chip-caret {
+  color: var(--brand);
+  font-size: 10px;
+  line-height: 1;
+  width: 10px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.signal-kpi-chip-count {
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  padding: 0 6px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  margin-left: 1px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.signal-kpi-chip.is-active .signal-kpi-chip-count {
+  background: var(--bg-surface);
+  color: var(--brand-ink);
+}
+
+/* 子分组（按信号 / 按市场）：由 signal-kpi-divider + 卡片组成，不再使用独立 subsection 容器 */
+
+/* —— Section A · 工具栏（筛选 + 预设合一） ———————————————— */
+
+.signal-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+}
+
+/* 工具栏顶部 header：左侧 "筛选条件" 标签 + 右侧折叠按钮；折叠后只剩这一行 */
+.signal-toolbar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.signal-toolbar-header-label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding-left: 6px;
+  border-left: 2px solid var(--brand);
+  line-height: 18px;
+}
+
+.signal-toolbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+
+.signal-toolbar-toggle:hover {
+  background: var(--brand-tint);
+  border-color: var(--brand-border-soft);
+  color: var(--brand-ink);
+}
+
+.signal-toolbar-toggle:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 1px;
+}
+
+.signal-toolbar-toggle-caret {
+  color: var(--brand);
+  font-size: 10px;
+  line-height: 1;
+  width: 10px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* —— 三态轮转的侧栏：is-toolbar-collapsed 收紧 sidebar，is-sidebar-hidden 整块收起 —— */
+.signal-workbench-grid.is-sidebar-hidden {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+/* 三态下的浮动重展按钮：父容器网格第二列，自动布局到右侧贴边。复用 .signal-toolbar-toggle 视觉
+   保持外观一致，只新增 alignment 内联 + 24 寸下的浮动样式。 */
+.signal-toolbar-toggle-floating {
+  align-self: start;
+  position: sticky;
+  top: 12px;
+  margin-top: 4px;
+  box-shadow: var(--shadow-1);
+}
+
+.signal-toolbar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* —— 筛选组（核心 / 进阶 / 基本面）折叠卡片 —————————— */
+
+.signal-toolbar-group-section {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-1);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.signal-toolbar-group-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg-soft);
+  border: none;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background-color .12s ease, color .12s ease;
+  line-height: 18px;
+}
+
+.signal-toolbar-group-header:hover {
+  background: var(--brand-tint);
+  color: var(--brand-ink);
+}
+
+.signal-toolbar-group-header:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: -1px;
+}
+
+/* 展开时加底边框将 header 和 body 分隔；收起时无底边靠 section 自身 border 收束 */
+.signal-toolbar-group-header[aria-expanded="true"] {
+  border-bottom: 1px solid var(--brand-border-soft);
+}
+
+.signal-toolbar-group-caret {
+  color: var(--brand);
+  font-size: 10px;
+  line-height: 1;
+  width: 10px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.signal-toolbar-group-body {
+  padding: 10px 12px;
+  background: var(--bg-surface);
+}
+
+/* 如果 section 内直接放 filters（核心筛选），不加额外包裹 */
+.signal-toolbar-group-section > .signal-toolbar-row {
+  padding: 10px 12px;
+}
+
+/* 字段网格：flex-wrap + 各字段 min-width，按内容自然撑开后自动折行；
+   与 dashboard 的 .daily-signal-filter 命名一致（is-compact/is-status/...），
+   让 6-7 个核心筛选项在 560-620px sidebar 内紧凑排版，不再被均匀拉成 50% 宽度。 */
+.signal-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: start;
+}
+
+/* 各字段按内容自然撑开：基类 .signal-toolbar .signal-field 已在下方统一声明
+   flex/min-width/display，此处只追加 per-class min-width。 */
+.signal-toolbar .signal-field.is-compact { min-width: 96px; }
+.signal-toolbar .signal-field.is-status { min-width: 112px; }
+.signal-toolbar .signal-field.is-direction { min-width: 132px; }
+.signal-toolbar .signal-field.is-sort { min-width: 140px; }
+.signal-toolbar .signal-field.is-event-type { min-width: 152px; }
+.signal-toolbar .signal-field.is-holding-days { min-width: 112px; }
+.signal-toolbar .signal-field.is-return-threshold { min-width: 116px; }
+.signal-toolbar .signal-field.is-win-rate { min-width: 116px; }
+.signal-toolbar .signal-field.is-signal-count { min-width: 132px; }
+.signal-toolbar .signal-field.is-capital-limit { min-width: 152px; }
+
+/* 起止日期字段：单独成面板后，前置 .signal-toolbar-row 包裹器已移除，
+   .signal-field.is-date-range 直接作为 .signal-toolbar-group-body 子节点展示。
+   用 group-body 自身的 padding(10px 12px) 即可；这里只控制字段内部节奏 + draft 高亮。 */
+.signal-field.is-date-range {
+  gap: 8px;
+}
+
+.signal-field-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.signal-field-hint {
+  font-size: 11px;
+  color: var(--ink-4);
+  opacity: 0.85;
+}
+
+.signal-date-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.signal-date-range-inputs .ant-picker {
+  flex: 1 1 0;
+  min-width: 140px;
+}
+
+.signal-date-range-separator {
+  color: var(--ink-4);
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+
+/* 确认 / 取消按钮行 */
+.signal-date-range-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* draft 未确认时：hint 文案变橙，让用户清楚本地改值尚未触发请求 */
+.signal-field.is-date-range.is-draft .signal-field-hint {
+  color: var(--brand);
+  opacity: 1;
+  font-weight: 500;
+}
+
+.signal-field.is-date-range.is-draft .signal-date-range-inputs .ant-picker {
+  border-color: var(--brand);
+}
+
+.signal-toolbar-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 0 2px;
+}
+
+.signal-toolbar-divider.is-horizontal {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  background: var(--line-soft);
+}
+
+.signal-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.signal-toolbar-preset { min-width: 220px; flex: 1 1 220px; max-width: 360px; }
+
+/* —— 工具栏内的字段 label/select 节奏（沿用 daily-signal-filter 命名） —— */
+
+.signal-toolbar .signal-field {
+  display: grid;
+  gap: 5px;
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.signal-toolbar .signal-field .ant-select,
+.signal-toolbar .signal-field .ant-input-number {
+  min-width: 0;
+  width: 100%;
+}
+
+/* —— Section C · 交易段表格（白底卡片，保留旧网格结构） ——————— */
+
+.signal-table-wrap {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--bg-surface);
+  overflow: hidden;
+  align-self: start;
+  width: 100%;
+  max-height: 1190px;
+}
+
+.signal-table-loading,
+.signal-table-empty,
+.signal-table-error { padding: 24px 16px; }
+.signal-table-empty { display: flex; justify-content: center; }
+.signal-table-error { display: flex; flex-direction: column; gap: 12px; }
+
+.signal-table {
+  min-width: 1780px;
+  flex: 1 1 auto;
+}
+.signal-table-row {
+  display: grid;
+  /* 13 列 + 3 间隔列 = 16 个 grid track：
+     · track 1-4：前缀（合约 / 信号 / 区间 / 持仓）
+     · track 5：组间隔 0 —— 由空 .signal-table-group-separator 占据
+     · track 6-9：第一组（区间收益 / 最大浮盈 / 最大回撤 / 沪深300）
+     · track 10：组间隔 1 —— 由空 .signal-table-group-separator 占据
+     · track 11-12：第二组（历史最大 / 历史最小）
+     · track 13：组间隔 2 —— 由空 .signal-table-group-separator 占据
+     · track 14-16：第三组（合约胜率 / 合约期望 / 合约金额变动）
+     组内指标列保持窄 fr，组间空白用 clamp 固定出清晰断点。 */
+  grid-template-columns:
+    minmax(160px, 1.05fr)
+    minmax(190px, 1.2fr)
+    minmax(145px, 0.9fr)
+    minmax(68px, 0.42fr)
+    clamp(52px, 3.2vw, 72px)
+    minmax(92px, 0.58fr)
+    minmax(92px, 0.58fr)
+    minmax(92px, 0.58fr)
+    minmax(92px, 0.58fr)
+    clamp(52px, 3.2vw, 72px)
+    minmax(104px, 0.64fr)
+    minmax(104px, 0.64fr)
+    clamp(52px, 3.2vw, 72px)
+    minmax(92px, 0.58fr)
+    minmax(96px, 0.64fr)
+    minmax(88px, 0.58fr);
+  column-gap: 6px;
+  align-items: stretch;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* 组间隔列占位：无内容、无 padding，仅占据 grid track 形成视觉空白。 */
+.signal-table-group-separator {
+  display: block;
+  min-width: clamp(52px, 3.2vw, 72px);
+  position: relative;
+  align-self: stretch;
+  pointer-events: none;
+}
+.signal-table-group-separator::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 1px;
+  background: var(--line-strong);
+  opacity: 0.56;
+}
+.signal-table-row.is-header .signal-table-group-separator::before {
+  opacity: 0.72;
+}
+.signal-table-row:first-child { border-top: 0; }
+.signal-table-row.is-header {
+  background: var(--bg-soft);
+  color: var(--ink-4);
+  font-size: 12px;
+  font-weight: 600;
+}
+.signal-table-row.is-link-row { color: inherit; text-decoration: none; cursor: pointer; transition: background-color .16s ease, color .16s ease; }
+.signal-table-row.is-link-row:hover { background: var(--bg-soft); }
+.signal-table-row.is-link-row:hover strong { color: var(--brand-ink); }
+.signal-table-row.is-link-row:focus-visible { outline: 2px solid var(--brand-soft); outline-offset: -2px; background: var(--bg-soft); }
+.signal-table-row.is-link-row.is-open-segment { border-left: 3px solid var(--brand); }
+.signal-table-row.is-link-row.is-open-segment:hover { border-left-color: var(--brand-ink); }
+
+/* 数据行 cell：统一双行结构（strong + small），顶部对齐 */
+.signal-table-row > span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+/* 指标组内收紧双行距离，避免宽屏下每组内部显得松散。 */
+.signal-table-row > span:nth-child(6),
+.signal-table-row > span:nth-child(7),
+.signal-table-row > span:nth-child(8),
+.signal-table-row > span:nth-child(9),
+.signal-table-row > span:nth-child(11),
+.signal-table-row > span:nth-child(12),
+.signal-table-row > span:nth-child(14),
+.signal-table-row > span:nth-child(15),
+.signal-table-row > span:nth-child(16) {
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-table-row > span > strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-1);
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signal-table-row > span > small {
+  font-size: 11px;
+  color: var(--ink-4);
+  line-height: 14px;
+  min-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-table-row > span.value-up > strong,
+.signal-table-row .signal-metric-trigger.value-up,
+.signal-table-row .signal-metric-trigger.value-up > strong {
+  color: var(--up);
+}
+
+.signal-table-row > span.value-down > strong,
+.signal-table-row .signal-metric-trigger.value-down,
+.signal-table-row .signal-metric-trigger.value-down > strong {
+  color: var(--down);
+}
+
+.signal-table-row > span.value-success > strong,
+.signal-table-row .signal-metric-trigger.value-success,
+.signal-table-row .signal-metric-trigger.value-success > strong {
+  color: var(--success);
+}
+
+.signal-table-row > span.value-danger > strong,
+.signal-table-row .signal-metric-trigger.value-danger,
+.signal-table-row .signal-metric-trigger.value-danger > strong {
+  color: var(--danger);
+}
+
+/* 数字列右对齐：strong + small 都靠右；组间空白列 nth-child(5/10/13) 不参与。 */
+.signal-table-row > span:nth-child(6),
+.signal-table-row > span:nth-child(7),
+.signal-table-row > span:nth-child(8),
+.signal-table-row > span:nth-child(9),
+.signal-table-row > span:nth-child(11),
+.signal-table-row > span:nth-child(12),
+.signal-table-row > span:nth-child(14),
+.signal-table-row > span:nth-child(15),
+.signal-table-row > span:nth-child(16) {
+  text-align: right;
+  justify-items: end;
+}
+
+/* 表头：单行 block，文字颜色与列对齐方式保持一致 */
+.signal-table-row.is-header > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+.signal-table-row.is-header > span:nth-child(6),
+.signal-table-row.is-header > span:nth-child(7),
+.signal-table-row.is-header > span:nth-child(8),
+.signal-table-row.is-header > span:nth-child(9),
+.signal-table-row.is-header > span:nth-child(11),
+.signal-table-row.is-header > span:nth-child(12),
+.signal-table-row.is-header > span:nth-child(14),
+.signal-table-row.is-header > span:nth-child(15),
+.signal-table-row.is-header > span:nth-child(16) {
+  text-align: right;
+}
+
+/* 表头 trigger：cursor: help，hover/focus 时 brand 色染色作为可点提示 */
+.signal-table-header-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: inherit;
+  gap: 4px;
+  cursor: help;
+  border-radius: var(--r-1);
+  padding: 1px 4px;
+  margin: -1px -4px;
+  transition: color .12s ease, background-color .12s ease;
+  outline: none;
+}
+.signal-table-header-trigger.is-sortable {
+  cursor: pointer;
+}
+.signal-table-header-trigger.is-active {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 800;
+}
+.signal-table-sort-indicator {
+  min-width: 10px;
+  color: var(--ink-4);
+  font-size: 10px;
+  line-height: 1;
+  text-align: center;
+}
+.signal-table-header-trigger.is-active .signal-table-sort-indicator {
+  color: var(--accent-ink);
+  font-weight: 900;
+}
+.signal-table-header-trigger:hover,
+.signal-table-header-trigger:focus-visible {
+  color: var(--brand-ink);
+  background: var(--brand-tint);
+}
+.signal-table-header-trigger:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 1px;
+}
+
+/* 表头 popover 内容：分段结构（intro / heading + body / bullets）
+   antd Tooltip 默认深色背景，所有文字统一改为白色 var(--ink-inverse) */
+.signal-table-header-tip {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-inverse);
+}
+
+/* antd v6 Tooltip root：原本通过 styles.root 内联传入的 maxWidth 360
+   抽到 class，与内容 .signal-table-header-tip 解耦。 */
+.signal-table-header-tip-popup {
+  max-width: 360px;
+}
+.signal-table-header-tip-section {
+  display: grid;
+  gap: 3px;
+}
+.signal-table-header-tip-section + .signal-table-header-tip-section {
+  padding-top: 8px;
+  border-top: 1px solid rgba(var(--bg-surface-rgb), 0.16);
+}
+.signal-table-header-tip-heading {
+  color: var(--ink-inverse);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+.signal-table-header-tip-body {
+  color: var(--ink-inverse);
+  font-size: 12px;
+  line-height: 17px;
+}
+.signal-table-header-tip-bullets {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.signal-table-header-tip-bullets li {
+  position: relative;
+  padding-left: 12px;
+  color: var(--ink-inverse);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.signal-table-header-tip-bullets li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand-tint);
+  font-size: 10px;
+  line-height: 16px;
+}
+
+/* —— 行内状态点 + 文字（替代 Ant Tag） —————————————————— */
+
+.signal-row-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* 持仓中标记：作为 caption 行展示（与 X天 形成上下结构） */
+.signal-row-open-indicator {
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+
+/* —— K 线合约基础资料 popover ——————————————————————— */
+
+.signal-symbol-popover-trigger {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  cursor: help;
+}
+
+.signal-profile-popover {
+  display: grid;
+  gap: 9px;
+  width: min(320px, calc(100vw - 32px));
+}
+.signal-profile-popover.is-empty {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+.signal-profile-popover header {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.signal-profile-popover header strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+}
+.signal-profile-popover header span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.signal-profile-popover dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+.signal-profile-popover div { min-width: 0; }
+.signal-profile-popover dt { color: var(--ink-3); font-size: 11px; line-height: 16px; }
+.signal-profile-popover dd {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signal-table-pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-surface);
+}
+
+/* —— 响应式 ————————————————————————————————————— */
+
+@media (max-width: 1200px) {
+  .signal-workbench-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+  }
+  .signal-symbol-summary-grid { grid-template-columns: 1fr; }
+  .signal-table-wrap { overflow-x: auto; }
+}
+
+@media (max-width: 980px) {
+  .signal-workbench-grid {
+    grid-template-columns: 1fr;
+  }
+  .signal-toolbar-divider { display: none; }
+  /* 窄屏下让每个字段撑满整行；继续走 flex-wrap，min-width 允许被 100% 覆盖。 */
+  .signal-toolbar .signal-field,
+  .signal-toolbar .signal-field.is-compact,
+  .signal-toolbar .signal-field.is-status,
+  .signal-toolbar .signal-field.is-direction,
+  .signal-toolbar .signal-field.is-sort,
+  .signal-toolbar .signal-field.is-event-type,
+  .signal-toolbar .signal-field.is-holding-days,
+  .signal-toolbar .signal-field.is-return-threshold,
+  .signal-toolbar .signal-field.is-win-rate,
+  .signal-toolbar .signal-field.is-capital-limit {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .signal-page-stack { gap: 12px; }
+  .signal-symbol-summary-strip { padding: 12px; }
+  .signal-symbol-summary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signal-kpi-section { padding: 14px; }
+  .signal-equity-card-header { flex-direction: column; }
+  .signal-equity-kpi-grid { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signal-equity-kpi { min-width: 0; }
+}
+
+/* —— 24 寸 1920×1080 紧凑布局 ———————————————————————————
+   设计稿默认宽度（27 寸 2K 1780px / 16 条/页）在 1920 视口下过宽且行数过多，
+   抢竖向空间。此断点把表格最小列宽收紧到 1220px、列内边距设为 12px，
+   调整行高并放宽表格封顶高度；主区域宽度始终跟随网格列。
+   该规则须放在文件末尾，确保与小屏断点（1200/980/620）不冲突。 */
+@media (max-width: 1920px) {
+  .signal-table-wrap {
+    /* 行 padding 14 12（每行高度 62）后，12 行 × 62 + 头 38 + 翻页 44 + 边框 13 ≈ 847。
+       max-height 给到 920 留 73 像素 buffer，应对 padding/flex 取整差异；
+       flex column 让 pagination 始终紧贴表底，超出部分由 overflow:hidden 裁剪。
+       工作区高度比 27 寸 (1190/1190) 显著高，让 signal-workbench-main 在 24 寸
+       1080 视口下尽量撑满底部留白。 */
+    max-height: 920px;
+  }
+
+  .signal-table {
+    min-width: 1220px;
+    /* 16 列 track 总宽度 = 数据列 + 3 个组间隔 + 15 个 gap。
+       1220 容器分配：gap 15 × 3 = 45，组间隔 3 × 22 = 66，剩 1109 给 13 个数据列。
+       数据列 min 之和需 ≤ 1109 才能完整显示。 */
+    grid-template-columns:
+      minmax(108px, 0.85fr)
+      minmax(120px, 1fr)
+      minmax(96px, 0.7fr)
+      minmax(48px, 0.32fr)
+      clamp(20px, 1.2vw, 30px)
+      minmax(64px, 0.5fr)
+      minmax(64px, 0.5fr)
+      minmax(64px, 0.5fr)
+      minmax(64px, 0.5fr)
+      clamp(20px, 1.2vw, 30px)
+      minmax(72px, 0.55fr)
+      minmax(72px, 0.55fr)
+      clamp(20px, 1.2vw, 30px)
+      minmax(64px, 0.5fr)
+      minmax(68px, 0.52fr)
+      minmax(64px, 0.5fr);
+    column-gap: 3px;
+  }
+
+  .signal-table-row {
+    /* 行竖向 padding 10 → 14：让默认 12 条/页在 1220 容器内有更舒展的视觉密度，
+       配合 max-height:920 把 signal-workbench-main 立起来贴满 1080 视口底部。 */
+    padding: 14px 12px;
+  }
+
+  .signal-table-row > span > strong {
+    font-size: 12.5px;
+    line-height: 17px;
+  }
+
+  .signal-table-row > span > small {
+    font-size: 10.5px;
+    line-height: 13px;
+    min-height: 13px;
+  }
+
+  /* flex-shrink: 0 防止 .signal-table (flex: 1 1 auto) 占满 max-height 时，
+     翻页器被压缩到 0 高度"看不见"；min-height 兜底 antd Pagination 内部高度。 */
+  .signal-table-pagination {
+    padding: 8px 12px 10px;
+    flex-shrink: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+
+/* —— 信号页统一样式卡片 —————————————————————————— */
+.signal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  overflow: hidden;
+}
+.signal-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.signal-card-header > strong {
+  font-size: 13px;
+  color: var(--ink-1);
+  line-height: 18px;
+}
+.signal-card-header > small {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  line-height: 16px;
+}
+
+/* —— 累计收益曲线 ———————————————————————————————— */
+.signal-equity-chart-body {
+  padding: 4px 8px 0;
+}
+
+/* 累计盈亏/收益率 ECharts 容器固定 560px 高，宽度由父容器 100% 撑满。
+   原 inline style.height/width = 560 / 100% 提到此处。 */
+.signal-equity-chart-echarts {
+  height: 560px;
+  width: 100%;
+}
+.signal-equity-card-header {
+  align-items: flex-start;
+  gap: 14px;
+}
+.signal-equity-card-header > div:first-child {
+  min-width: 0;
+}
+.signal-equity-card-header > div:first-child > small {
+  display: block;
+  margin-top: 3px;
+}
+.signal-equity-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(76px, 1fr));
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.signal-equity-kpi {
+  min-width: 78px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 7px;
+  background: var(--bg-soft);
+}
+.signal-equity-kpi strong,
+.signal-equity-kpi small {
+  display: block;
+}
+.signal-equity-kpi strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 17px;
+}
+.signal-equity-kpi small {
+  margin-top: 1px;
+  color: var(--ink-4);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.signal-equity-kpi.is-up strong { color: var(--up); }
+.signal-equity-kpi.is-down strong { color: var(--down); }
+.signal-equity-chart-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 4px;
+}
+.signal-equity-chart-actions button {
+  padding: 4px 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-3);
+  font-size: 11px;
+  cursor: pointer;
+}
+.signal-equity-chart-actions button.is-active {
+  border-color: var(--chart-up);
+  background: var(--chart-fill-up-soft);
+  color: var(--up);
+  font-weight: 600;
+}
+.signal-equity-chart-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+.signal-equity-heatmap-note {
+  margin-left: auto;
+  color: var(--ink-4);
+  font-size: 10.5px;
+  line-height: 16px;
+}
+.signal-equity-chart-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--ink-4);
+  font-size: 13px;
+}
+
+/* —— 成交记录 ————————————————————————————————— */
+.signal-trade-records-wrap {
+  padding: 0;
+}
+.signal-trade-records-status {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--ink-4);
+  font-size: 13px;
+}
+.signal-trade-records-actions {
+  margin-top: 12px;
+}
+.signal-trade-records {
+  display: grid;
+  grid-template-columns: 1.8fr 0.6fr 1fr 1fr 0.8fr;
+  gap: 0;
+}
+.signal-trade-records-row {
+  display: contents;
+}
+.signal-trade-records-row > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-soft);
+  align-self: stretch;
+  justify-content: center;
+}
+.signal-trade-records-row > span > strong {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--ink-1);
+  font-weight: 600;
+}
+.signal-trade-records-row > span > small {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-4);
+}
+.signal-trade-records-row.is-header > span {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  font-weight: 500;
+  padding: 8px 12px;
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--line);
+}
+.signal-trade-records-row > span.value-up {
+  color: var(--up);
+}
+.signal-trade-records-row > span.value-down {
+  color: var(--down);
+}
+.signal-trade-records-pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px;
+}
+.signal-trade-records-inline-error {
+  padding: 10px 12px 0;
+  color: var(--danger);
+  font-size: 12px;
+}

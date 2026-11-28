@@ -1,0 +1,295 @@
+{
+  "baseline_frontend": "3015: baa892de 共享样式 + 已独立验证的报告点击修复",
+  "current_frontend": "3014: a99f1158 共享页头生产构建，当前前端源码无后续业务改动",
+  "fixture": "registerWorkbenchMocks；相同1280x720视口；每页预热一次后采样5次；录制video及trace；串行运行，无其他QA浏览器或性能测量并行",
+  "cases": {
+    "3015/": {
+      "samples": [
+        {
+          "navigation_commit_ms": 57,
+          "assertion_complete_ms": 215,
+          "geometry_visible_ms": 127.9,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 57,
+          "assertion_complete_ms": 148,
+          "geometry_visible_ms": 127.5,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 48,
+          "assertion_complete_ms": 140,
+          "geometry_visible_ms": 101.2,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 51,
+          "assertion_complete_ms": 134,
+          "geometry_visible_ms": 114.2,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 213,
+          "assertion_complete_ms": 321,
+          "geometry_visible_ms": 305,
+          "long_tasks": []
+        }
+      ],
+      "assertion_median_ms": 148,
+      "geometry_visible_median_ms": 127.5
+    },
+    "3015/signals": {
+      "samples": [
+        {
+          "navigation_commit_ms": 44,
+          "assertion_complete_ms": 491,
+          "geometry_visible_ms": 394.9,
+          "long_tasks": [
+            {
+              "start": 538.6999999880791,
+              "duration": 53
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 58,
+          "assertion_complete_ms": 277,
+          "geometry_visible_ms": 223.6,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 67,
+          "assertion_complete_ms": 574,
+          "geometry_visible_ms": 438.5,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 46,
+          "assertion_complete_ms": 275,
+          "geometry_visible_ms": 150.4,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 88,
+          "assertion_complete_ms": 500,
+          "geometry_visible_ms": 443.5,
+          "long_tasks": []
+        }
+      ],
+      "assertion_median_ms": 491,
+      "geometry_visible_median_ms": 394.9
+    },
+    "3015/market-data": {
+      "samples": [
+        {
+          "navigation_commit_ms": 271,
+          "assertion_complete_ms": 740,
+          "geometry_visible_ms": 497.3,
+          "long_tasks": [
+            {
+              "start": 276.5,
+              "duration": 171
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 63,
+          "assertion_complete_ms": 633,
+          "geometry_visible_ms": 351.9,
+          "long_tasks": [
+            {
+              "start": 361.19999998807907,
+              "duration": 194
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 60,
+          "assertion_complete_ms": 648,
+          "geometry_visible_ms": 355.8,
+          "long_tasks": [
+            {
+              "start": 376.69999998807907,
+              "duration": 191
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 70,
+          "assertion_complete_ms": 719,
+          "geometry_visible_ms": 395.7,
+          "long_tasks": [
+            {
+              "start": 400.5999999642372,
+              "duration": 233
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 53,
+          "assertion_complete_ms": 601,
+          "geometry_visible_ms": 329,
+          "long_tasks": [
+            {
+              "start": 326.89999997615814,
+              "duration": 187
+            }
+          ]
+        }
+      ],
+      "assertion_median_ms": 648,
+      "geometry_visible_median_ms": 355.8
+    },
+    "3014/": {
+      "samples": [
+        {
+          "navigation_commit_ms": 53,
+          "assertion_complete_ms": 136,
+          "geometry_visible_ms": 93.3,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 88,
+          "assertion_complete_ms": 288,
+          "geometry_visible_ms": 153,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 54,
+          "assertion_complete_ms": 162,
+          "geometry_visible_ms": 98.1,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 61,
+          "assertion_complete_ms": 153,
+          "geometry_visible_ms": 148.6,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 56,
+          "assertion_complete_ms": 143,
+          "geometry_visible_ms": 120.4,
+          "long_tasks": []
+        }
+      ],
+      "assertion_median_ms": 153,
+      "geometry_visible_median_ms": 120.4
+    },
+    "3014/signals": {
+      "samples": [
+        {
+          "navigation_commit_ms": 65,
+          "assertion_complete_ms": 552,
+          "geometry_visible_ms": 422.9,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 105,
+          "assertion_complete_ms": 330,
+          "geometry_visible_ms": 293.7,
+          "long_tasks": [
+            {
+              "start": 116.30000001192093,
+              "duration": 76
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 55,
+          "assertion_complete_ms": 547,
+          "geometry_visible_ms": 471.9,
+          "long_tasks": []
+        },
+        {
+          "navigation_commit_ms": 113,
+          "assertion_complete_ms": 368,
+          "geometry_visible_ms": 347.5,
+          "long_tasks": [
+            {
+              "start": 105.10000002384186,
+              "duration": 59
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 70,
+          "assertion_complete_ms": 498,
+          "geometry_visible_ms": 427.9,
+          "long_tasks": []
+        }
+      ],
+      "assertion_median_ms": 498,
+      "geometry_visible_median_ms": 422.9
+    },
+    "3014/market-data": {
+      "samples": [
+        {
+          "navigation_commit_ms": 237,
+          "assertion_complete_ms": 718,
+          "geometry_visible_ms": 497.3,
+          "long_tasks": [
+            {
+              "start": 487,
+              "duration": 146
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 45,
+          "assertion_complete_ms": 586,
+          "geometry_visible_ms": 352.4,
+          "long_tasks": [
+            {
+              "start": 341,
+              "duration": 159
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 49,
+          "assertion_complete_ms": 578,
+          "geometry_visible_ms": 328.8,
+          "long_tasks": [
+            {
+              "start": 320.5,
+              "duration": 174
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 50,
+          "assertion_complete_ms": 672,
+          "geometry_visible_ms": 366.6,
+          "long_tasks": [
+            {
+              "start": 368.2999999523163,
+              "duration": 209
+            }
+          ]
+        },
+        {
+          "navigation_commit_ms": 46,
+          "assertion_complete_ms": 629,
+          "geometry_visible_ms": 381.6,
+          "long_tasks": [
+            {
+              "start": 360.30000001192093,
+              "duration": 172
+            }
+          ]
+        }
+      ],
+      "assertion_median_ms": 629,
+      "geometry_visible_median_ms": 366.6
+    }
+  },
+  "interpretation": "rAF检查目标元素的尺寸与visibility，只记录DOM几何可见；不证明内容完成绘制或可交互。断言完成时间与该时间的差包含轮询、后续主线程任务及采集开销，尚未分离，不能据此替换或放宽500ms预算，也不能宣称共享CSS造成或解决超时。行情页存在长任务，尚未函数级归因。",
+  "raw_artifacts_directory": ".run/site-refactor/",
+  "raw_files": [
+    "startup-profiles.json",
+    "profile-3015.zip",
+    "profile-3014.zip"
+  ]
+}

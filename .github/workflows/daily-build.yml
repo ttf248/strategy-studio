@@ -1,0 +1,205 @@
+name: Daily Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "构建日期，格式 YYYYMMDD；留空则使用 Asia/Shanghai 当天"
+        required: false
+        type: string
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Prepare daily build metadata
+    runs-on: ubuntu-latest
+    outputs:
+      build_date: ${{ steps.metadata.outputs.build_date }}
+      daily_tag: ${{ steps.metadata.outputs.daily_tag }}
+      base_ref: ${{ steps.metadata.outputs.base_ref }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: metadata
+        name: Resolve build date and base ref
+        shell: bash
+        env:
+          REQUESTED_DATE: ${{ github.event.inputs.date }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${REQUESTED_DATE:-}" ]]; then
+            build_date="$REQUESTED_DATE"
+          else
+            build_date="$(TZ=Asia/Shanghai date +%Y%m%d)"
+          fi
+          if [[ ! "$build_date" =~ ^[0-9]{8}$ ]]; then
+            echo "daily build date must use YYYYMMDD format: $build_date" >&2
+            exit 1
+          fi
+
+          daily_tag="daily-$build_date"
+          if git rev-parse "$daily_tag^{}" >/dev/null 2>&1; then
+            base_ref="$daily_tag^{}"
+          else
+            base_ref="$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' HEAD 2>/dev/null || true)"
+            if [[ -z "$base_ref" ]]; then
+              base_ref="$(git rev-list --max-parents=0 HEAD | tail -n 1)"
+            fi
+          fi
+
+          echo "build_date=$build_date" >> "$GITHUB_OUTPUT"
+          echo "daily_tag=$daily_tag" >> "$GITHUB_OUTPUT"
+          echo "base_ref=$base_ref" >> "$GITHUB_OUTPUT"
+          echo "daily build version: $build_date"
+          echo "daily build tag: $daily_tag"
+          echo "release notes base: $base_ref"
+
+  release-notes:
+    name: Generate daily build notes
+    runs-on: ubuntu-latest
+    needs:
+      - prepare
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Generate analyzed daily notes
+        shell: bash
+        env:
+          BUILD_DATE: ${{ needs.prepare.outputs.build_date }}
+          DAILY_TAG: ${{ needs.prepare.outputs.daily_tag }}
+          BASE_REF: ${{ needs.prepare.outputs.base_ref }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python tools/generate_release_notes.py \
+            --tag "$BUILD_DATE" \
+            --base "$BASE_REF" \
+            --target "$GITHUB_SHA" \
+            --output dist/release-notes.body.md
+          {
+            echo "# Strategy Studio Daily $BUILD_DATE"
+            echo
+            echo "- 构建版本：$BUILD_DATE"
+            echo "- 日期标签：\`$DAILY_TAG\`"
+            echo "- 源提交：\`$GITHUB_SHA\`"
+            echo "- GitHub Actions：\`$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT\`"
+            echo "- 同一天重复构建会移动 \`$DAILY_TAG\` 到最新提交，并覆盖该 Release 的资产。"
+            echo
+            tail -n +2 dist/release-notes.body.md
+          } > dist/release-notes.md
+      - name: Write build manifest
+        shell: bash
+        env:
+          BUILD_DATE: ${{ needs.prepare.outputs.build_date }}
+          DAILY_TAG: ${{ needs.prepare.outputs.daily_tag }}
+          BASE_REF: ${{ needs.prepare.outputs.base_ref }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          payload = {
+              "build_type": "daily",
+              "build_version": os.environ["BUILD_DATE"],
+              "tag": os.environ["DAILY_TAG"],
+              "base_ref": os.environ["BASE_REF"],
+              "commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "repository": os.environ["GITHUB_REPOSITORY"],
+          }
+          pathlib.Path("dist/daily-build-manifest.json").write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+      - name: Upload daily metadata
+        uses: actions/upload-artifact@v6
+        with:
+          name: daily-metadata
+          path: |
+            dist/release-notes.md
+            dist/daily-build-manifest.json
+          if-no-files-found: error
+          retention-days: 14
+
+  build-release:
+    name: Build and verify Windows portable ZIP
+    runs-on: windows-2022
+    timeout-minutes: 40
+    needs:
+      - prepare
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/windows-portable
+
+  publish:
+    name: Publish daily GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    needs:
+      - prepare
+      - release-notes
+      - build-release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_DATE: ${{ needs.prepare.outputs.build_date }}
+      DAILY_TAG: ${{ needs.prepare.outputs.daily_tag }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Download daily artifacts
+        shell: bash
+        run: gh run download "$GITHUB_RUN_ID" --dir release-assets
+      - name: Move daily tag to current commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f "$DAILY_TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$DAILY_TAG" --force
+      - name: Create or update daily Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          notes_file="release-assets/daily-metadata/release-notes.md"
+          package="release-assets/strategy-studio-windows-x64/strategy-studio-windows-x64.zip"
+          manifest="release-assets/daily-metadata/daily-build-manifest.json"
+          if [[ ! -s "$notes_file" ]]; then
+            echo "daily release notes not found: $notes_file" >&2
+            exit 1
+          fi
+          if [[ ! -s "$package" || ! -s "$manifest" ]]; then
+            echo "Windows ZIP or daily manifest is missing" >&2
+            exit 1
+          fi
+          assets=("$package" "$manifest")
+
+          title="Strategy Studio Daily $BUILD_DATE"
+          if gh release view "$DAILY_TAG" >/dev/null 2>&1; then
+            gh release edit "$DAILY_TAG" --title "$title" --notes-file "$notes_file" --prerelease
+            gh release upload "$DAILY_TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$DAILY_TAG" "${assets[@]}" \
+              --verify-tag \
+              --title "$title" \
+              --notes-file "$notes_file" \
+              --prerelease
+          fi

@@ -1,0 +1,174 @@
+version: 1
+
+# 用途：对每个合约池成员执行滚动窗口信号回测，并输出池级静态 HTML 研究报告。
+#
+# 文字版流程图（每个 tasks 项依次执行；网络 / 内存 / 数据库 / 文件边界）：
+# [DB：读取 symbol_pool 成员] -> [download: true：按行情水位补 Yahoo K 线并写 DB]
+#   -> [DB：读取池内 K 线、信号事件；内存：预加载为标的 × 时间序列]
+#   -> [内存：按 years_total / window_years / step_years 生成窗口]
+#   -> [内存：逐标的 × 窗口执行交易模拟与基准，汇总池级统计/曲线/明细]
+#   -> [文件：仅将 HTML 报告写到 export.path]
+#
+# download 阶段会更新业务 K 线/派生产物；回测阶段不写报告库。force_download: false
+# 时复用当日行情水位；CLI 不保留 task_runs / task_run_items、BacktestJob、
+# BacktestReport 或 StrategyExperiment。
+
+market_data_runtime:
+  # 合约池滚动回测默认只需要日 K。可选值：1d、15m、1m。
+  download_intervals:
+    - 1d
+
+  # 日线留空表示尽量拉取可用全量，满足最近十年滚动五年窗口。
+  period_by_interval:
+    1d: ""
+
+  derivative:
+    # EMA 交叉信号依赖 EMA 指标；如果换成其它信号，需要同步补充依赖指标。
+    indicator_keys:
+      - ema
+
+    # 当前模板默认测试 ema_cross_20_100。
+    # 可选值：
+    #   ema_cross_20_100, macd_cross_12_26_9, rsi_reversal_14,
+    #   bollinger_reversion_20_2, donchian_breakout_20,
+    #   volume_breakout_20, composite_daily_signal
+    signal_keys:
+      - ema_cross_20_100
+
+    # 信号闭环段默认只计算做多方向：买入状态开始、卖出状态结束。
+    # 如需同时落库做空/避险段，改为 true。
+    include_short_segments: false
+
+tasks:
+  # 上证 50 成分股：逐个成分股回测，不回测指数本身。
+  - kind: symbol_pool_signal_backtest
+    name: 上证50成分股 EMA 交叉滚动五年回测
+    symbol_pool: sse_50
+    interval: 1d
+    signal_key: ema_cross_20_100
+    signal_parameters:
+      fast_span: 20
+      slow_span: 100
+    # 未填写 entry_event_types / exit_event_types 时使用信号默认买卖事件：
+    # golden_cross 入场、death_cross 出场。显式写 [] 才表示不交易的空仓基线。
+    years_total: 10
+    window_years: 5
+    step_years: 1
+    download: true
+    force_download: false
+    execution_profile: realistic
+    benchmark: buy_hold
+    # 报告里自动跑的对照基准 key 列表；可选项：buy_hold / dca_weekly / dca_monthly。
+    # 缺省 = 全部 3 组；写 benchmarks: [buy_hold] 只跑买持；
+    # 写 benchmarks: none 完全关闭。
+    benchmarks:
+      - buy_hold
+      - dca_weekly
+      - dca_monthly
+    jobs: 1
+
+    # ---- 执行口径（均可选，不填时取 execution_profile 对应默认值） ----
+    # 仓位管理模型。默认 full = 信号触发时一次性买入，信号出场时一次性卖出。
+    #   full      — 每笔买入 = 现金 × max_position_ratio / 价格
+    #   fixed_fractional — 每笔风险 = 总资金 × risk_per_trade_pct，止损距离 =
+    #                      entry_price × stop_loss_pct，倒算股数
+    #   atr_based — 基于 ATR 波动率倒算股数
+    #   kelly_fraction — 分数凯利公式
+    position_sizing_kind: full
+    # 每笔交易风险占初始总资金的比例（%），仅 fixed_fractional / atr_based 生效。
+    # risk_per_trade_pct: 2.0
+    # 止损线（入场价 × 该比例触发平仓；在 fixed_fractional 下同时决定每笔仓位大小）
+    stop_loss_pct: 20.0
+    # --------------------------------------------------------
+
+    export:
+      format: html
+      path: outputs/cli-reports/pools
+
+  # 沪深 300 成分股：逐个成分股回测，不回测指数本身。
+  - kind: symbol_pool_signal_backtest
+    name: 沪深300成分股 EMA 交叉滚动五年回测
+    symbol_pool: csi_300
+    interval: 1d
+    signal_key: ema_cross_20_100
+    signal_parameters:
+      fast_span: 20
+      slow_span: 100
+    # 未填写 entry_event_types / exit_event_types 时使用信号默认买卖事件。
+    years_total: 10
+    window_years: 5
+    step_years: 1
+    download: true
+    force_download: false
+    execution_profile: realistic
+    benchmark: buy_hold
+    # 报告里自动跑的对照基准 key 列表；可选项：buy_hold / dca_weekly / dca_monthly。
+    # 缺省 = 全部 3 组；写 benchmarks: [buy_hold] 只跑买持；
+    # 写 benchmarks: none 完全关闭。
+    benchmarks:
+      - buy_hold
+      - dca_weekly
+      - dca_monthly
+    jobs: 1
+
+    # ---- 执行口径（均可选，不填时取 execution_profile 对应默认值） ----
+    # 仓位管理模型。默认 full = 信号触发时一次性买入，信号出场时一次性卖出。
+    #   full      — 每笔买入 = 现金 × max_position_ratio / 价格
+    #   fixed_fractional — 每笔风险 = 总资金 × risk_per_trade_pct，止损距离 =
+    #                      entry_price × stop_loss_pct，倒算股数
+    #   atr_based — 基于 ATR 波动率倒算股数
+    #   kelly_fraction — 分数凯利公式
+    position_sizing_kind: full
+    # 每笔交易风险占初始总资金的比例（%），仅 fixed_fractional / atr_based 生效。
+    # risk_per_trade_pct: 2.0
+    # 止损线（入场价 × 该比例触发平仓；在 fixed_fractional 下同时决定每笔仓位大小）
+    stop_loss_pct: 20.0
+    # --------------------------------------------------------
+
+    export:
+      format: html
+      path: outputs/cli-reports/pools
+
+  # 恒生科技成分股：逐个成分股回测，不回测指数本身。
+  - kind: symbol_pool_signal_backtest
+    name: 恒生科技成分股 EMA 交叉滚动五年回测
+    symbol_pool: hstech
+    interval: 1d
+    signal_key: ema_cross_20_100
+    signal_parameters:
+      fast_span: 20
+      slow_span: 100
+    # 未填写 entry_event_types / exit_event_types 时使用信号默认买卖事件。
+    years_total: 10
+    window_years: 5
+    step_years: 1
+    download: true
+    force_download: false
+    execution_profile: realistic
+    benchmark: buy_hold
+    # 报告里自动跑的对照基准 key 列表；可选项：buy_hold / dca_weekly / dca_monthly。
+    # 缺省 = 全部 3 组；写 benchmarks: [buy_hold] 只跑买持；
+    # 写 benchmarks: none 完全关闭。
+    benchmarks:
+      - buy_hold
+      - dca_weekly
+      - dca_monthly
+    jobs: 1
+
+    # ---- 执行口径（均可选，不填时取 execution_profile 对应默认值） ----
+    # 仓位管理模型。默认 full = 信号触发时一次性买入，信号出场时一次性卖出。
+    #   full      — 每笔买入 = 现金 × max_position_ratio / 价格
+    #   fixed_fractional — 每笔风险 = 总资金 × risk_per_trade_pct，止损距离 =
+    #                      entry_price × stop_loss_pct，倒算股数
+    #   atr_based — 基于 ATR 波动率倒算股数
+    #   kelly_fraction — 分数凯利公式
+    position_sizing_kind: full
+    # 每笔交易风险占初始总资金的比例（%），仅 fixed_fractional / atr_based 生效。
+    # risk_per_trade_pct: 2.0
+    # 止损线（入场价 × 该比例触发平仓；在 fixed_fractional 下同时决定每笔仓位大小）
+    stop_loss_pct: 20.0
+    # --------------------------------------------------------
+
+    export:
+      format: html
+      path: outputs/cli-reports/pools

@@ -1,0 +1,52 @@
+version: 1
+
+# 用途：下载并更新单个沪深 300 ETF（510300.SS）的日 K，计算 ema_cross_20_100；不回测、不导出报告。
+#
+# 文字版流程图（网络 / 内存 / 数据库边界）：
+# [CLI 合并本模板与公共运行时 market_data_runtime]
+#   -> [DB：查询 510300.SS 的 1d 行情处理水位与已落库 K 线]
+#   -> [若当日水位未命中：网络 Yahoo 下载日 K -> 内存 DataFrame]
+#   -> [DB 事务：upsert instrument / alias / raw series / MarketDataBar
+#              -> 写入 1d 行情处理水位 -> commit]
+#   -> [DB：读取该合约已落库的完整 1d K 线]
+#   -> [内存：计算 EMA 指标与 ema_cross_20_100 的信号点、金叉/死叉事件和做多闭环段]
+#   -> [DB：批量 upsert 指标、信号点、事件和闭环段；持久化分片分别 commit]
+#   -> [控制台：输出下载、跳过、水位命中和派生计算结果]
+#
+# 水位在原始 K 线成功落库的同一事务中更新，早于指标和信号持久化。派生阶段失败时，
+# 同日重跑会跳过 Yahoo 下载、从 DB 读取 K 线重算；force: true 才会忽略水位重新下载。
+# CLI 只写业务行情与派生产物，不写 task_runs / task_run_items、回测记录或报告文件。
+
+market_data_runtime:
+  # 单合约 EMA 信号只需要日 K；可选值：1d、15m、1m。
+  download_intervals:
+    - 1d
+
+  # 日线留空表示尽量拉取 Yahoo 可提供的完整历史，用于 EMA100 预热。
+  period_by_interval:
+    1d: ""
+
+  derivative:
+    # ema_cross_20_100 依赖 EMA20 / EMA100，因此只预计算 EMA 指标族。
+    indicator_keys:
+      - ema
+
+    # 仅计算普通 EMA20/EMA100 金叉死叉信号，不启用回测任务。
+    signal_keys:
+      - ema_cross_20_100
+
+    # 默认只写入做多闭环段；改为 true 可同时写入做空 / 避险段。
+    include_short_segments: false
+
+tasks:
+  # instrument_pipeline 按上方 runtime 下载 K 线，并在 K 线入库后自动计算派生产物。
+  - kind: instrument_pipeline
+    name: 下载并计算沪深300指数ETF EMA交叉信号
+    symbol: 510300.SS
+    # false：当日 1d 原始行情水位命中时不再请求 Yahoo，但仍从 DB 重算派生结果。
+    # true：忽略水位，强制重新下载并落库后再计算。
+    force: false
+  - kind: instrument_pipeline
+    name: 金山云
+    symbol: 510300.SS
+    force: false

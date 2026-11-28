@@ -1,0 +1,54 @@
+# 性能测试用临时配置：恒生科技 30 只，默认跳过 K 线下载，覆盖阶段 2 的全量计算基线
+# 用法: python strategy_studio_cli.py --config config/cli-hstech-market-signal-perf-test.yaml
+#
+# 文字版流程图（网络 / 内存 / 数据库边界）：
+# [DB：解析 hstech 成员、按有界分片读取已有日 K] -> [内存：构造 pandas K 线帧]
+#   -> [内存：compute_workers 并发计算 EMA、信号点/事件/闭环段]
+#   -> [DB：按持久化分片批量 upsert 指标、信号、闭环，每个分片独立 commit]
+#   -> [控制台：输出 DB 预加载、内存计算、分片写库耗时]
+#
+# skip_download_stage=true：不请求 Yahoo、不更新行情水位；前提是池内已有足够日 K。
+# 本模板只用于阶段 2 性能回归，不用于验收日线安全增量、公司行动处理或补齐缺失 K 线。
+
+version: 1
+
+execution:
+  # 只在手动切回阶段 1 下载测试时生效；skip_download_stage=true 时不会用到。
+  max_processes: 8
+  # 阶段 2 标的级线程并发；用于压测指标 / 信号 / 闭环的内存计算与写库。
+  compute_workers: 12
+  # 与通用市场信号流水线保持一致，便于读取基线进度与资源信息。
+  progress_interval_seconds: 15
+  console_display: compact
+  derivative_memory_limit_mb: auto
+  derivative_batch_symbols: auto
+  # 默认直接进入阶段 2，方便稳定复现派生性能瓶颈。
+  skip_download_stage: true
+  # 性能基线需要真实执行计算与写库；关闭后可测新鲜度命中的轻量重跑。
+  force_derivative_recalculation: true
+  # 保持 false：输入未变时仍执行全量计算，保留闭环段 ID 并检查读模型覆盖后复用。
+  # 需要修复或迁移读模型时再设为 true。
+  force_read_model_rebuild: false
+
+market_data_runtime:
+  download_intervals:
+    - 1d
+
+  period_by_interval:
+    1d: ""
+
+  derivative:
+    indicator_keys:
+      - ema
+    signal_keys:
+      - ema_cross_20_100
+    include_short_segments: false
+
+tasks:
+  - kind: market_signal_pipeline
+    name: 性能测试-恒生科技30只
+    symbol_pool: hstech
+    interval: all
+    signal_keys:
+      - ema_cross_20_100
+    force_download: false

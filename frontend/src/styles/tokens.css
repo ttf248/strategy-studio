@@ -1,0 +1,52 @@
+/* 颜色由 lib/theme.ts 统一定义并随主题输出；此处只维护共享布局与排版。 */
+:root {
+  /* —— 圆角（更现代、卡片感强） ————————————————— */
+  --r-1: 8px;
+  --r-2: 12px;
+  --r-3: 16px;
+  --r-4: 20px;
+  --radius-pill: 999px;
+
+  /* —— 间距 8 档 —————————————————————————————— */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+
+  /* —— 文字尺度 ————————————————————————————— */
+  --text-display: 32px;
+  --text-h2:      20px;
+  --text-h3:      16px;
+  --text-body:    14px;
+  --text-body-sm: 13px;
+  --text-meta:    12px;
+  --text-caption: 11.5px;
+
+  /* —— 节奏 ——————————————————————————————————— */
+  --topbar-h:        56px;
+  --topbar-status-h: 36px;
+
+  /* —— 字体 ——————————————————————————————————— */
+  --font-sans: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", Consolas, monospace;
+  /* v3 重构 · 提交 10：去除 Cormorant Garamond Google Font 引入，
+     wordmark 改用系统中文字体（Source Han Serif SC / Songti SC），
+     减少首屏 FCP 与外部字体依赖。 */
+  --font-brand-serif: "Source Han Serif SC", "Songti SC", "Noto Serif SC", "Cormorant Garamond", "Times New Roman", serif;
+
+  --text-h4: 14px;
+  --grad-card-brand: linear-gradient(180deg, var(--brand-tint-2), var(--bg-surface));
+  --grad-card-accent: linear-gradient(180deg, var(--accent-soft), var(--bg-surface));
+  --grad-card-success: linear-gradient(180deg, var(--success-soft), var(--bg-surface));
+  --grad-card-warning: linear-gradient(180deg, var(--warning-soft), var(--bg-surface));
+  --grad-card-danger: linear-gradient(180deg, var(--danger-soft), var(--bg-surface));
+  --grad-verdict-band: linear-gradient(180deg, var(--success-tint-alpha), var(--bg-surface) 132px);
+  --grad-meter-success: linear-gradient(90deg, var(--success), var(--success-soft));
+  --grad-meter-warning: linear-gradient(90deg, var(--warning), var(--warning-soft));
+  --grad-meter-danger: linear-gradient(90deg, var(--danger), var(--danger-soft));
+}
+::selection { background: var(--brand-tint-3); color: var(--ink-1); }

@@ -1,0 +1,2202 @@
+{
+  "date": "2026-10-25",
+  "baseline_commit": "28d6d534",
+  "page": "/market-data/kline?benchmark_symbol=510300.SS&symbol=510300.SS&interval=1d&signal_key=ema_cross_20_100",
+  "runtime": {
+    "node": "22.16.0",
+    "chromium": "148.0.7778.96",
+    "python": "3.13.5",
+    "os": "Windows",
+    "build": "Next.js webpack production"
+  },
+  "fixture_hash": "4b611c9392f4a690b05165dfd0821ca26b3e170ef504cbe5028e388841f04dc3",
+  "price_bars": {
+    "testid": "kline-primary-chart",
+    "source": "history",
+    "barCount": "3499",
+    "futureCount": "0",
+    "lastDate": "2026-10-21"
+  },
+  "source": {
+    "frontend_files": 176,
+    "baseline_tree_sha256": "40a58a14f6fea8d402747ab658c775dc9c2a4bc38e8eb1cd7434e034aaad6f17",
+    "current_tree_sha256": "c575b27ae9995caf9463ad041a7df544d7683a613ef972be1890e3329cbdc5e7",
+    "production_tree_sha256": "c575b27ae9995caf9463ad041a7df544d7683a613ef972be1890e3329cbdc5e7",
+    "production_source_matches_worktree": true,
+    "backend_files": {
+      "strategy_studio/domains/strategies/smart_dca.py": "e6353c703d577e0354e4439cd0cd212257e10b215d31a3474d18792e9cb3349e",
+      "strategy_studio/domains/strategies/dca_cashflows.py": "d560f071eda5a44255bde95ccbff46638566b86cd0f4cd3c8ca8aef4bf5bb8ba"
+    }
+  },
+  "tests": {
+    "frontend_before": 102,
+    "frontend_after": 107,
+    "backend_before": 300,
+    "backend_after": 309,
+    "backend_subtests": 16,
+    "browser_before": 70,
+    "browser_after": 71,
+    "typecheck": true,
+    "eslint_changed_files": true,
+    "production_build_before": true,
+    "production_build_after": true
+  },
+  "backend": {
+    "end_date": "2026-10-21",
+    "samples": 3,
+    "cases": 71,
+    "exact_matches": 71,
+    "sql_differences": [
+      "segments:003816.SZ:start_year"
+    ],
+    "timings": [
+      {
+        "case": "context:510300.SS",
+        "before_ms": [
+          204.839,
+          11.401,
+          10.389
+        ],
+        "after_ms": [
+          218.566,
+          10.38,
+          10.052
+        ],
+        "before_median_ms": 11.401,
+        "after_median_ms": 10.38,
+        "reduction_pct": 8.96,
+        "before_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "after_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "bars:510300.SS",
+        "before_ms": [
+          38.989,
+          123.736,
+          29.704
+        ],
+        "after_ms": [
+          37.609,
+          121.429,
+          29.172
+        ],
+        "before_median_ms": 38.989,
+        "after_median_ms": 37.609,
+        "reduction_pct": 3.54,
+        "before_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "after_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "signals:510300.SS",
+        "before_ms": [
+          78.985,
+          65.027,
+          65.486
+        ],
+        "after_ms": [
+          73.433,
+          63.485,
+          63.58
+        ],
+        "before_median_ms": 65.486,
+        "after_median_ms": 63.58,
+        "reduction_pct": 2.91,
+        "before_sql_count": [
+          5,
+          5,
+          5
+        ],
+        "after_sql_count": [
+          5,
+          5,
+          5
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "indicators:510300.SS",
+        "before_ms": [
+          61.993,
+          59.898,
+          59.399
+        ],
+        "after_ms": [
+          61.401,
+          56.888,
+          56.581
+        ],
+        "before_median_ms": 59.898,
+        "after_median_ms": 56.888,
+        "reduction_pct": 5.03,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "segments:510300.SS:start_year",
+        "before_ms": [
+          888.332,
+          4.758,
+          3.911
+        ],
+        "after_ms": [
+          831.625,
+          4.622,
+          3.551
+        ],
+        "before_median_ms": 4.758,
+        "after_median_ms": 4.622,
+        "reduction_pct": 2.86,
+        "before_sql_count": [
+          11,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          11,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "segments:510300.SS:start_date",
+        "before_ms": [
+          29.058,
+          4.776,
+          3.828
+        ],
+        "after_ms": [
+          25.808,
+          3.824,
+          4.082
+        ],
+        "before_median_ms": 4.776,
+        "after_median_ms": 4.082,
+        "reduction_pct": 14.53,
+        "before_sql_count": [
+          10,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          10,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:510300.SS:2026-04-21",
+        "before_ms": [
+          5.079,
+          3.409,
+          4.324
+        ],
+        "after_ms": [
+          4.93,
+          4.588,
+          6.97
+        ],
+        "before_median_ms": 4.324,
+        "after_median_ms": 4.93,
+        "reduction_pct": -14.01,
+        "before_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "after_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:2026-04-21",
+        "before_ms": [
+          28.624,
+          25.632,
+          24.023
+        ],
+        "after_ms": [
+          22.447,
+          16.741,
+          16.678
+        ],
+        "before_median_ms": 25.632,
+        "after_median_ms": 16.741,
+        "reduction_pct": 34.69,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:510300.SS:2025-10-21",
+        "before_ms": [
+          4.236,
+          3.461,
+          3.77
+        ],
+        "after_ms": [
+          5.876,
+          3.781,
+          3.466
+        ],
+        "before_median_ms": 3.77,
+        "after_median_ms": 3.781,
+        "reduction_pct": -0.29,
+        "before_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "after_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:2025-10-21",
+        "before_ms": [
+          40.926,
+          41.297,
+          51.996
+        ],
+        "after_ms": [
+          26.009,
+          25.422,
+          25.255
+        ],
+        "before_median_ms": 41.297,
+        "after_median_ms": 25.422,
+        "reduction_pct": 38.44,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:510300.SS:2023-10-21",
+        "before_ms": [
+          5.069,
+          3.643,
+          3.458
+        ],
+        "after_ms": [
+          4.032,
+          3.085,
+          3.046
+        ],
+        "before_median_ms": 3.643,
+        "after_median_ms": 3.085,
+        "reduction_pct": 15.32,
+        "before_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "after_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:2023-10-21",
+        "before_ms": [
+          108.165,
+          116.054,
+          107.104
+        ],
+        "after_ms": [
+          60.399,
+          60.953,
+          60.793
+        ],
+        "before_median_ms": 108.165,
+        "after_median_ms": 60.793,
+        "reduction_pct": 43.8,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:510300.SS:2016-10-21",
+        "before_ms": [
+          4.281,
+          3.157,
+          3.257
+        ],
+        "after_ms": [
+          4.435,
+          3.807,
+          3.543
+        ],
+        "before_median_ms": 3.257,
+        "after_median_ms": 3.807,
+        "reduction_pct": -16.89,
+        "before_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "after_sql_count": [
+          3,
+          3,
+          3
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:2016-10-21",
+        "before_ms": [
+          341.079,
+          341.774,
+          371.993
+        ],
+        "after_ms": [
+          189.096,
+          190.38,
+          188.205
+        ],
+        "before_median_ms": 341.774,
+        "after_median_ms": 189.096,
+        "reduction_pct": 44.67,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:pool",
+        "before_ms": [
+          78.103,
+          81.011,
+          78.087
+        ],
+        "after_ms": [
+          66.641,
+          67.106,
+          66.484
+        ],
+        "before_median_ms": 78.103,
+        "after_median_ms": 66.641,
+        "reduction_pct": 14.68,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:combined",
+        "before_ms": [
+          108.61,
+          108.083,
+          107.936
+        ],
+        "after_ms": [
+          75.761,
+          76.698,
+          75.683
+        ],
+        "before_median_ms": 108.083,
+        "after_median_ms": 75.761,
+        "reduction_pct": 29.9,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:bounded",
+        "before_ms": [
+          109.03,
+          110.273,
+          110.8
+        ],
+        "after_ms": [
+          77.217,
+          76.932,
+          77.507
+        ],
+        "before_median_ms": 110.273,
+        "after_median_ms": 77.217,
+        "reduction_pct": 29.98,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:monthly",
+        "before_ms": [
+          47.84,
+          47.4,
+          47.863
+        ],
+        "after_ms": [
+          41.538,
+          42.163,
+          43.471
+        ],
+        "before_median_ms": 47.84,
+        "after_median_ms": 42.163,
+        "reduction_pct": 11.87,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:510300.SS:custom",
+        "before_ms": [
+          104.991,
+          115.449,
+          105.636
+        ],
+        "after_ms": [
+          76.239,
+          77.308,
+          75.516
+        ],
+        "before_median_ms": 105.636,
+        "after_median_ms": 76.239,
+        "reduction_pct": 27.83,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:510300.SS:fixed",
+        "before_ms": [
+          41.138,
+          41.947,
+          40.558
+        ],
+        "after_ms": [
+          36.67,
+          37.02,
+          35.878
+        ],
+        "before_median_ms": 41.138,
+        "after_median_ms": 36.67,
+        "reduction_pct": 10.86,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:510300.SS:alipay",
+        "before_ms": [
+          82.239,
+          82.62,
+          84.699
+        ],
+        "after_ms": [
+          61.8,
+          61.792,
+          69.956
+        ],
+        "before_median_ms": 82.62,
+        "after_median_ms": 61.8,
+        "reduction_pct": 25.2,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:510300.SS:alipay_change",
+        "before_ms": [
+          68.844,
+          68.217,
+          72.541
+        ],
+        "after_ms": [
+          49.258,
+          48.49,
+          49.55
+        ],
+        "before_median_ms": 68.844,
+        "after_median_ms": 49.258,
+        "reduction_pct": 28.45,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:510300.SS:danjuan",
+        "before_ms": [
+          67.414,
+          67.884,
+          67.084
+        ],
+        "after_ms": [
+          47.971,
+          47.181,
+          47.275
+        ],
+        "before_median_ms": 67.414,
+        "after_median_ms": 47.275,
+        "reduction_pct": 29.87,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "context:003816.SZ",
+        "before_ms": [
+          10.774,
+          10.541,
+          9.732
+        ],
+        "after_ms": [
+          14.651,
+          10.628,
+          11.222
+        ],
+        "before_median_ms": 10.541,
+        "after_median_ms": 11.222,
+        "reduction_pct": -6.46,
+        "before_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "after_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "bars:003816.SZ",
+        "before_ms": [
+          18.691,
+          15.831,
+          16.41
+        ],
+        "after_ms": [
+          17.526,
+          17.734,
+          16.565
+        ],
+        "before_median_ms": 16.41,
+        "after_median_ms": 17.526,
+        "reduction_pct": -6.8,
+        "before_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "after_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "signals:003816.SZ",
+        "before_ms": [
+          35.824,
+          36.117,
+          35.198
+        ],
+        "after_ms": [
+          38.72,
+          36.95,
+          38.252
+        ],
+        "before_median_ms": 35.824,
+        "after_median_ms": 38.252,
+        "reduction_pct": -6.78,
+        "before_sql_count": [
+          5,
+          5,
+          5
+        ],
+        "after_sql_count": [
+          5,
+          5,
+          5
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "indicators:003816.SZ",
+        "before_ms": [
+          35.646,
+          29.833,
+          31.254
+        ],
+        "after_ms": [
+          32.19,
+          31.671,
+          31.773
+        ],
+        "before_median_ms": 31.254,
+        "after_median_ms": 31.773,
+        "reduction_pct": -1.66,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "segments:003816.SZ:start_year",
+        "before_ms": [
+          798.649,
+          4.51,
+          3.398
+        ],
+        "after_ms": [
+          45.306,
+          4.231,
+          3.36
+        ],
+        "before_median_ms": 4.51,
+        "after_median_ms": 4.231,
+        "reduction_pct": 6.19,
+        "before_sql_count": [
+          11,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          10,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "segments:003816.SZ:start_date",
+        "before_ms": [
+          29.733,
+          3.827,
+          3.238
+        ],
+        "after_ms": [
+          28.942,
+          3.629,
+          3.371
+        ],
+        "before_median_ms": 3.827,
+        "after_median_ms": 3.629,
+        "reduction_pct": 5.17,
+        "before_sql_count": [
+          10,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          10,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:003816.SZ:2026-04-21",
+        "before_ms": [
+          7.115,
+          7.275,
+          7.24
+        ],
+        "after_ms": [
+          7.216,
+          5.957,
+          7.136
+        ],
+        "before_median_ms": 7.24,
+        "after_median_ms": 7.136,
+        "reduction_pct": 1.44,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:2026-04-21",
+        "before_ms": [
+          28.441,
+          27.507,
+          31.942
+        ],
+        "after_ms": [
+          28.677,
+          24.03,
+          20.475
+        ],
+        "before_median_ms": 28.441,
+        "after_median_ms": 24.03,
+        "reduction_pct": 15.51,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:003816.SZ:2025-10-21",
+        "before_ms": [
+          8.128,
+          7.467,
+          7.062
+        ],
+        "after_ms": [
+          9.677,
+          6.902,
+          6.836
+        ],
+        "before_median_ms": 7.467,
+        "after_median_ms": 6.902,
+        "reduction_pct": 7.57,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:2025-10-21",
+        "before_ms": [
+          45.578,
+          45.072,
+          43.876
+        ],
+        "after_ms": [
+          29.633,
+          28.391,
+          27.536
+        ],
+        "before_median_ms": 45.072,
+        "after_median_ms": 28.391,
+        "reduction_pct": 37.01,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:003816.SZ:2023-10-21",
+        "before_ms": [
+          8.073,
+          6.597,
+          6.107
+        ],
+        "after_ms": [
+          9.012,
+          6.693,
+          6.601
+        ],
+        "before_median_ms": 6.597,
+        "after_median_ms": 6.693,
+        "reduction_pct": -1.46,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:2023-10-21",
+        "before_ms": [
+          129.484,
+          138.503,
+          127.082
+        ],
+        "after_ms": [
+          65.582,
+          63.656,
+          64.362
+        ],
+        "before_median_ms": 129.484,
+        "after_median_ms": 64.362,
+        "reduction_pct": 50.29,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:003816.SZ:2016-10-21",
+        "before_ms": [
+          8.177,
+          7.625,
+          8.112
+        ],
+        "after_ms": [
+          8.261,
+          6.246,
+          6.84
+        ],
+        "before_median_ms": 8.112,
+        "after_median_ms": 6.84,
+        "reduction_pct": 15.68,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:2016-10-21",
+        "before_ms": [
+          291.966,
+          275.74,
+          291.248
+        ],
+        "after_ms": [
+          148.837,
+          148.033,
+          151.738
+        ],
+        "before_median_ms": 291.248,
+        "after_median_ms": 148.837,
+        "reduction_pct": 48.9,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:pool",
+        "before_ms": [
+          81.564,
+          82.071,
+          80.855
+        ],
+        "after_ms": [
+          69.563,
+          68.549,
+          67.915
+        ],
+        "before_median_ms": 81.564,
+        "after_median_ms": 68.549,
+        "reduction_pct": 15.96,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:combined",
+        "before_ms": [
+          111.441,
+          113.437,
+          112.184
+        ],
+        "after_ms": [
+          79.161,
+          78.46,
+          93.69
+        ],
+        "before_median_ms": 112.184,
+        "after_median_ms": 79.161,
+        "reduction_pct": 29.44,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:bounded",
+        "before_ms": [
+          112.733,
+          112.837,
+          111.32
+        ],
+        "after_ms": [
+          81.998,
+          79.486,
+          78.651
+        ],
+        "before_median_ms": 112.733,
+        "after_median_ms": 79.486,
+        "reduction_pct": 29.49,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:monthly",
+        "before_ms": [
+          49.229,
+          52.511,
+          54.903
+        ],
+        "after_ms": [
+          44.901,
+          44.924,
+          44.341
+        ],
+        "before_median_ms": 52.511,
+        "after_median_ms": 44.901,
+        "reduction_pct": 14.49,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:003816.SZ:custom",
+        "before_ms": [
+          106.602,
+          105.126,
+          103.858
+        ],
+        "after_ms": [
+          76.63,
+          80.509,
+          78.24
+        ],
+        "before_median_ms": 105.126,
+        "after_median_ms": 78.24,
+        "reduction_pct": 25.58,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:003816.SZ:fixed",
+        "before_ms": [
+          44.224,
+          44.297,
+          45.426
+        ],
+        "after_ms": [
+          42.532,
+          39.67,
+          38.68
+        ],
+        "before_median_ms": 44.297,
+        "after_median_ms": 39.67,
+        "reduction_pct": 10.45,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:003816.SZ:alipay",
+        "before_ms": [
+          86.813,
+          86.87,
+          87.729
+        ],
+        "after_ms": [
+          63.851,
+          66.482,
+          63.475
+        ],
+        "before_median_ms": 86.87,
+        "after_median_ms": 63.851,
+        "reduction_pct": 26.5,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:003816.SZ:alipay_change",
+        "before_ms": [
+          71.78,
+          77.36,
+          78.929
+        ],
+        "after_ms": [
+          50.402,
+          51.229,
+          50.688
+        ],
+        "before_median_ms": 77.36,
+        "after_median_ms": 50.688,
+        "reduction_pct": 34.48,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:003816.SZ:danjuan",
+        "before_ms": [
+          75.316,
+          73.397,
+          70.0
+        ],
+        "after_ms": [
+          52.65,
+          49.914,
+          67.754
+        ],
+        "before_median_ms": 73.397,
+        "after_median_ms": 52.65,
+        "reduction_pct": 28.27,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "context:1810.HK",
+        "before_ms": [
+          14.5,
+          10.129,
+          12.66
+        ],
+        "after_ms": [
+          12.283,
+          10.282,
+          9.952
+        ],
+        "before_median_ms": 12.66,
+        "after_median_ms": 10.282,
+        "reduction_pct": 18.78,
+        "before_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "after_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "bars:1810.HK",
+        "before_ms": [
+          19.386,
+          18.77,
+          18.878
+        ],
+        "after_ms": [
+          18.694,
+          18.514,
+          19.362
+        ],
+        "before_median_ms": 18.878,
+        "after_median_ms": 18.694,
+        "reduction_pct": 0.97,
+        "before_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "after_sql_count": [
+          2,
+          2,
+          2
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "signals:1810.HK",
+        "before_ms": [
+          41.281,
+          40.641,
+          39.759
+        ],
+        "after_ms": [
+          41.028,
+          40.573,
+          41.787
+        ],
+        "before_median_ms": 40.641,
+        "after_median_ms": 41.028,
+        "reduction_pct": -0.95,
+        "before_sql_count": [
+          5,
+          5,
+          5
+        ],
+        "after_sql_count": [
+          5,
+          5,
+          5
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "indicators:1810.HK",
+        "before_ms": [
+          39.444,
+          36.071,
+          36.315
+        ],
+        "after_ms": [
+          140.308,
+          35.12,
+          36.196
+        ],
+        "before_median_ms": 36.315,
+        "after_median_ms": 36.196,
+        "reduction_pct": 0.33,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "segments:1810.HK:start_year",
+        "before_ms": [
+          697.239,
+          3.937,
+          3.26
+        ],
+        "after_ms": [
+          762.924,
+          4.442,
+          3.745
+        ],
+        "before_median_ms": 3.937,
+        "after_median_ms": 4.442,
+        "reduction_pct": -12.83,
+        "before_sql_count": [
+          11,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          11,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "segments:1810.HK:start_date",
+        "before_ms": [
+          14.015,
+          3.75,
+          3.466
+        ],
+        "after_ms": [
+          13.574,
+          3.444,
+          3.28
+        ],
+        "before_median_ms": 3.75,
+        "after_median_ms": 3.444,
+        "reduction_pct": 8.16,
+        "before_sql_count": [
+          7,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          7,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:1810.HK:2026-04-21",
+        "before_ms": [
+          8.092,
+          6.335,
+          7.203
+        ],
+        "after_ms": [
+          8.256,
+          6.277,
+          6.099
+        ],
+        "before_median_ms": 7.203,
+        "after_median_ms": 6.277,
+        "reduction_pct": 12.86,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:2026-04-21",
+        "before_ms": [
+          2062.171,
+          27.985,
+          27.794
+        ],
+        "after_ms": [
+          1969.982,
+          19.252,
+          18.988
+        ],
+        "before_median_ms": 27.985,
+        "after_median_ms": 19.252,
+        "reduction_pct": 31.21,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:1810.HK:2025-10-21",
+        "before_ms": [
+          8.376,
+          6.466,
+          6.979
+        ],
+        "after_ms": [
+          7.552,
+          6.777,
+          6.633
+        ],
+        "before_median_ms": 6.979,
+        "after_median_ms": 6.777,
+        "reduction_pct": 2.89,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:2025-10-21",
+        "before_ms": [
+          46.014,
+          45.553,
+          44.4
+        ],
+        "after_ms": [
+          28.911,
+          28.592,
+          28.948
+        ],
+        "before_median_ms": 45.553,
+        "after_median_ms": 28.911,
+        "reduction_pct": 36.53,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:1810.HK:2023-10-21",
+        "before_ms": [
+          7.658,
+          6.687,
+          6.575
+        ],
+        "after_ms": [
+          8.141,
+          6.519,
+          6.47
+        ],
+        "before_median_ms": 6.687,
+        "after_median_ms": 6.519,
+        "reduction_pct": 2.51,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:2023-10-21",
+        "before_ms": [
+          120.338,
+          117.444,
+          111.204
+        ],
+        "after_ms": [
+          63.489,
+          62.771,
+          64.027
+        ],
+        "before_median_ms": 117.444,
+        "after_median_ms": 63.489,
+        "reduction_pct": 45.94,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "period:1810.HK:2016-10-21",
+        "before_ms": [
+          7.566,
+          6.692,
+          6.71
+        ],
+        "after_ms": [
+          7.513,
+          6.244,
+          6.185
+        ],
+        "before_median_ms": 6.71,
+        "after_median_ms": 6.244,
+        "reduction_pct": 6.94,
+        "before_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "after_sql_count": [
+          6,
+          6,
+          6
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:2016-10-21",
+        "before_ms": [
+          298.312,
+          412.394,
+          311.177
+        ],
+        "after_ms": [
+          169.759,
+          170.039,
+          168.203
+        ],
+        "before_median_ms": 311.177,
+        "after_median_ms": 169.759,
+        "reduction_pct": 45.45,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:pool",
+        "before_ms": [
+          89.988,
+          80.647,
+          84.539
+        ],
+        "after_ms": [
+          64.323,
+          66.254,
+          64.232
+        ],
+        "before_median_ms": 84.539,
+        "after_median_ms": 64.323,
+        "reduction_pct": 23.91,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:combined",
+        "before_ms": [
+          112.481,
+          114.834,
+          111.768
+        ],
+        "after_ms": [
+          79.011,
+          77.391,
+          77.528
+        ],
+        "before_median_ms": 112.481,
+        "after_median_ms": 77.528,
+        "reduction_pct": 31.07,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:bounded",
+        "before_ms": [
+          121.527,
+          117.399,
+          114.239
+        ],
+        "after_ms": [
+          78.69,
+          79.674,
+          78.595
+        ],
+        "before_median_ms": 117.399,
+        "after_median_ms": 78.69,
+        "reduction_pct": 32.97,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:monthly",
+        "before_ms": [
+          51.516,
+          51.672,
+          49.991
+        ],
+        "after_ms": [
+          45.015,
+          44.759,
+          44.77
+        ],
+        "before_median_ms": 51.516,
+        "after_median_ms": 44.77,
+        "reduction_pct": 13.09,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca:1810.HK:custom",
+        "before_ms": [
+          98.353,
+          100.56,
+          100.65
+        ],
+        "after_ms": [
+          71.671,
+          75.184,
+          68.624
+        ],
+        "before_median_ms": 100.56,
+        "after_median_ms": 71.671,
+        "reduction_pct": 28.73,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:1810.HK:fixed",
+        "before_ms": [
+          44.143,
+          43.858,
+          44.647
+        ],
+        "after_ms": [
+          38.897,
+          39.206,
+          39.796
+        ],
+        "before_median_ms": 44.143,
+        "after_median_ms": 39.206,
+        "reduction_pct": 11.18,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:1810.HK:alipay",
+        "before_ms": [
+          86.208,
+          86.347,
+          86.876
+        ],
+        "after_ms": [
+          64.222,
+          64.953,
+          64.242
+        ],
+        "before_median_ms": 86.347,
+        "after_median_ms": 64.242,
+        "reduction_pct": 25.6,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:1810.HK:alipay_change",
+        "before_ms": [
+          72.148,
+          71.722,
+          73.025
+        ],
+        "after_ms": [
+          51.124,
+          50.108,
+          49.995
+        ],
+        "before_median_ms": 72.148,
+        "after_median_ms": 50.108,
+        "reduction_pct": 30.55,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "details:1810.HK:danjuan",
+        "before_ms": [
+          71.981,
+          70.13,
+          71.03
+        ],
+        "after_ms": [
+          50.15,
+          49.128,
+          49.479
+        ],
+        "before_median_ms": 71.03,
+        "after_median_ms": 49.479,
+        "reduction_pct": 30.34,
+        "before_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "after_sql_count": [
+          7,
+          7,
+          7
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca-edge:2026-10-21",
+        "before_ms": [
+          7.589,
+          6.399,
+          7.542
+        ],
+        "after_ms": [
+          7.519,
+          6.844,
+          6.861
+        ],
+        "before_median_ms": 7.542,
+        "after_median_ms": 6.861,
+        "reduction_pct": 9.03,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      },
+      {
+        "case": "dca-edge:2099-01-01",
+        "before_ms": [
+          6.492,
+          7.933,
+          5.942
+        ],
+        "after_ms": [
+          9.215,
+          6.077,
+          6.492
+        ],
+        "before_median_ms": 6.492,
+        "after_median_ms": 6.492,
+        "reduction_pct": 0.0,
+        "before_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "after_sql_count": [
+          4,
+          4,
+          4
+        ],
+        "exact_result_match": true
+      }
+    ]
+  },
+  "browser": {
+    "samples": 3,
+    "moves": 120,
+    "zoom_clicks": 16,
+    "before_medians": {
+      "readyMs": 1745.8318000000002,
+      "interactionMs": 6705.1512999999995,
+      "scriptMs": 3184.641,
+      "taskMs": 5295.401,
+      "retainedHeapBytes": 23935612
+    },
+    "after_medians": {
+      "readyMs": 1702.4999000000025,
+      "interactionMs": 6512.927299999996,
+      "scriptMs": 2696.79,
+      "taskMs": 4651.853,
+      "retainedHeapBytes": 25217800
+    },
+    "reductions_pct": {
+      "readyMs": 2.48,
+      "interactionMs": 2.87,
+      "scriptMs": 15.32,
+      "taskMs": 12.15,
+      "retainedHeapBytes": -5.36
+    },
+    "before_samples": [
+      {
+        "readyMs": 1745.8318000000002,
+        "interactionMs": 6705.1512999999995,
+        "scriptMs": 3184.508,
+        "taskMs": 5295.401,
+        "retainedHeapBytes": 23778116
+      },
+      {
+        "readyMs": 1790.6311999999998,
+        "interactionMs": 6734.9143,
+        "scriptMs": 3214.442,
+        "taskMs": 5254.236,
+        "retainedHeapBytes": 23935612
+      },
+      {
+        "readyMs": 1681.1618999999992,
+        "interactionMs": 6671.087700000004,
+        "scriptMs": 3184.641,
+        "taskMs": 5354.634,
+        "retainedHeapBytes": 23954880
+      }
+    ],
+    "after_samples": [
+      {
+        "readyMs": 1788.8402999999998,
+        "interactionMs": 6566.5294,
+        "scriptMs": 2716.063,
+        "taskMs": 4703.133999999999,
+        "retainedHeapBytes": 25217800
+      },
+      {
+        "readyMs": 1702.4999000000025,
+        "interactionMs": 6470.426599999999,
+        "scriptMs": 2696.79,
+        "taskMs": 4651.853,
+        "retainedHeapBytes": 25210580
+      },
+      {
+        "readyMs": 1672.2730999999985,
+        "interactionMs": 6512.927299999996,
+        "scriptMs": 2663.08,
+        "taskMs": 4650.235000000001,
+        "retainedHeapBytes": 25340496
+      }
+    ],
+    "requests_before": [
+      24,
+      24,
+      24
+    ],
+    "requests_after": [
+      24,
+      24,
+      24
+    ],
+    "state_differences": [],
+    "errors": [
+      [],
+      [],
+      []
+    ]
+  },
+  "visual": {
+    "screenshots": 18,
+    "channel_tolerance": 8,
+    "failures": 0,
+    "results": {
+      "0-decade.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 2
+      },
+      "0-details.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "0-initial.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 5
+      },
+      "0-mobile.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 390000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "0-trend.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 8
+      },
+      "0-year.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 4
+      },
+      "1-decade.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "1-details.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "1-initial.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 5
+      },
+      "1-mobile.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 390000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "1-trend.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "1-year.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 4
+      },
+      "2-decade.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "2-details.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "2-initial.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 5
+      },
+      "2-mobile.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 390000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "2-trend.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 8
+      },
+      "2-year.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 4
+      }
+    }
+  },
+  "limitations": [
+    "浏览器固定响应隔离后端耗时；稳定检查耗时包含工具防抖等待，不等于真实首屏指标。",
+    "GC 后常驻内存增加来自源数据生命周期内的索引，未引入跨请求结果缓存。",
+    "现有后端入口未启用代码热重载，运行中的后端需重启后采用新实现。"
+  ],
+  "implementation_commits": {
+    "backend": "76cbf8c8",
+    "frontend": "4a17c217"
+  }
+}
