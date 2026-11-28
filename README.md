@@ -2,7 +2,7 @@
 
 Strategy Studio 是一款面向个人与团队量化研究的本地策略研究平台，采用 **CLI 任务编排 + Web 研究工作台** 双模式设计。系统以 PostgreSQL 作为统一事实库，覆盖行情同步与复权校准、23 种技术指标与 12 种日线信号派生、多算法智能定投与滚动胜率研究，以及单标的和多标的滚动回测与报告复盘。
 
-[Windows 绿色版下载](https://github.com/ttf248/strategy_studio-public/releases/latest) · [快速开始](#quick-start) · [运行第一个任务](#run-your-first-task) · [文档导航](doc/00-文档导航.md) · [参与贡献](CONTRIBUTING.md) · [版本历史](doc/release-notes/README.md)
+[Windows 绿色版下载](https://github.com/ttf248/strategy-studio/releases/latest) · [快速开始](#quick-start) · [运行第一个任务](#run-your-first-task) · [文档导航](doc/00-文档导航.md) · [参与贡献](CONTRIBUTING.md) · [版本历史](doc/release-notes/README.md)
 
 ## 核心页面演示
 
@@ -48,7 +48,7 @@ Strategy Studio 是一款面向个人与团队量化研究的本地策略研究�
 
 适合 Windows 10/11 x64 用户，无需预先安装 Python、Node.js 或 PostgreSQL：
 
-1. 前往 [GitHub 最新正式发布页](https://github.com/ttf248/strategy_studio-public/releases/latest) 下载 `strategy-studio-windows-x64.zip`。
+1. 前往 [GitHub 最新正式发布页](https://github.com/ttf248/strategy-studio/releases/latest) 下载 `strategy-studio-windows-x64.zip`。
 2. 将压缩包完整解压到具备写入权限的本地目录。
 3. 双击运行 `Start-Strategy-Studio.bat`。首次启动会自动初始化本地 PostgreSQL、执行数据库迁移、写入内置策略模板与研究池，并在就绪后打开浏览器进入 `/signals`。按 `Ctrl+C` 可安全停止全部服务。
 
@@ -62,8 +62,8 @@ Strategy Studio 是一款面向个人与团队量化研究的本地策略研究�
 在 PowerShell 中克隆仓库并初始化虚拟环境：
 
 ```powershell
-git clone https://github.com/ttf248/strategy_studio-public.git strategy_studio
-Set-Location strategy_studio
+git clone https://github.com/ttf248/strategy-studio.git
+Set-Location strategy-studio
 
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1

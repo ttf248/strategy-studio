@@ -6,7 +6,7 @@ Strategy Studio Windows 绿色版面向 **Windows 10 / 11 x64** 用户，将应�
 
 ## 安装与首次启动
 
-1. 前往 [GitHub 最新正式发布页](https://github.com/ttf248/strategy_studio-public/releases/latest) 下载 `strategy-studio-windows-x64.zip`。
+1. 前往 [GitHub 最新正式发布页](https://github.com/ttf248/strategy-studio/releases/latest) 下载 `strategy-studio-windows-x64.zip`。
 2. 将压缩包**完整解压**到本地具备读写权限的目录（支持包含中文或空格的路径；若目录含非 ASCII 字符，启动器会自动通过 `subst` 映射临时驱动器别名以兼容 PostgreSQL，退出时自动解除）。
 3. 进入解压后的 `Strategy Studio` 目录，双击运行 `Start-Strategy-Studio.bat`。
 

@@ -1,6 +1,6 @@
 # 版本历史与发布流程
 
-本目录归档 Strategy Studio 各版本的中文说明。公开版本从 v0.5.0 起发布，Windows 绿色版附件可在 [GitHub Releases](https://github.com/ttf248/strategy_studio-public/releases) 获取。
+本目录归档 Strategy Studio 各版本的中文说明。公开版本从 v0.5.0 起发布，Windows 绿色版附件可在 [GitHub Releases](https://github.com/ttf248/strategy-studio/releases) 获取。
 
 ## 已发布版本
 
