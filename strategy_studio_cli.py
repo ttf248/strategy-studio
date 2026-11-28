@@ -27,8 +27,8 @@ def _is_runtime_config_path(config_path: str | None) -> bool:
     return bool(config_path and Path(config_path).name.startswith("strategy-studio"))
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Strategy Studio CLI 入口。默认直接执行任务 YAML。")
+def parse_args(argv: list[str] | None = None, *, prog: str | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog=prog, description="Strategy Studio CLI 入口。默认直接执行任务 YAML。")
     parser.add_argument(
         "--action",
         default="run",
@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
         help="执行动作；默认 run。",
     )
     parser.add_argument("--config", help="任务 YAML 路径；当 action=schedule 时可改为调度 YAML 路径")
-    parser.add_argument("--base-config", help="公共运行时配置路径；默认优先读取 config/strategy-studio.local.yaml")
+    parser.add_argument("--base-config", help="指定公共运行时配置 YAML")
     parser.add_argument("--once", action="store_true", help="仅供 action=schedule 使用：只检查当前分钟并退出")
     args = parser.parse_args(argv)
 
@@ -50,14 +50,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.base_config:
             raise ValueError(f"action={args.action} 不要同时提供 --config 和 --base-config。")
         args.base_config = args.config
+    if args.action in {"run", "validate", "dry-run"} and not args.config:
+        raise ValueError(f"action={args.action} 必须提供 --config <任务 YAML>。")
+    return args
 
+
+def run_action(args: argparse.Namespace) -> int:
     configure_logging()
     runtime_config = load_and_activate_default_runtime_config(args.base_config)
     cli_config = runtime_config.cli
 
     if args.action in {"validate", "dry-run", "run"}:
-        if not args.config:
-            raise ValueError(f"action={args.action} 必须提供 --config <任务 YAML>。")
         task_args = argparse.Namespace(
             config=args.config,
             max_processes=None,
@@ -98,6 +101,10 @@ def main(argv: list[str] | None = None) -> int:
         "--action 仅支持 validate / dry-run / run / schedule / init-db / check-db / check-runtime，"
         f"收到 {args.action!r}。"
     )
+
+
+def main(argv: list[str] | None = None) -> int:
+    return run_action(parse_args(argv))
 
 
 if __name__ == "__main__":

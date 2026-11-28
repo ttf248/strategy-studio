@@ -7,9 +7,6 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
-
-from strategy_studio_cli import main as cli_main
 
 
 def is_cli_task_template(path: Path) -> bool:
@@ -44,6 +41,9 @@ def main(argv: list[str] | None = None) -> int:
         )
     if not templates:
         raise RuntimeError("未找到 CLI 模板。")
+
+    sys.path.insert(0, str(PROJECT_ROOT))
+    from strategy_studio_cli import main as cli_main
 
     base_config = Path(args.base_config)
     resolved_base_config = base_config if base_config.is_absolute() else (PROJECT_ROOT / base_config).resolve()

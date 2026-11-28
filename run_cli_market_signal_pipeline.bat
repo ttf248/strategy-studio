@@ -1,6 +1,9 @@
 @echo off
 setlocal
 
+set "CONFIG_FILE=%~dp0config\cli-market-signal-pipeline.example.yaml"
+if exist "%~dp0Strategy-Studio-CLI.bat" goto :portable_cli
+
 cd /d "%~dp0"
 
 rem Respect an explicit interpreter or an externally activated environment first.
@@ -31,7 +34,6 @@ if defined PROJECT_PYTHON (
 
 :python_selected
 set "CLI_SCRIPT=%~dp0strategy_studio_cli.py"
-set "CONFIG_FILE=%~dp0config\cli-market-signal-pipeline.example.yaml"
 
 if not exist "%CLI_SCRIPT%" (
     echo Error: CLI script was not found:
@@ -48,7 +50,7 @@ if not exist "%CONFIG_FILE%" (
 echo Running Strategy Studio CLI...
 echo Scope: all enabled pools, including Global Indices (global_indices).
 echo.
-"%PYTHON_EXE%" "%CLI_SCRIPT%" --config "%CONFIG_FILE%"
+"%PYTHON_EXE%" "%CLI_SCRIPT%" --config "%CONFIG_FILE%" %*
 set "EXIT_CODE=%ERRORLEVEL%"
 
 echo.
@@ -63,3 +65,7 @@ exit /b %EXIT_CODE%
 :ambiguous_python
 echo Multiple project Python environments were found. Set PYTHON_EXE to choose one.
 exit /b 1
+
+:portable_cli
+call "%~dp0Strategy-Studio-CLI.bat" --config "%CONFIG_FILE%" %*
+exit /b %ERRORLEVEL%

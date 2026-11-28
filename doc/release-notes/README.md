@@ -6,6 +6,7 @@
 
 | 版本 | 重点变化 |
 | --- | --- |
+| [v0.5.1](v0.5.1.md) | Windows 绿色版加入独立 CLI、日常行情流水线 BAT、任务与调度模板 |
 | [v0.5.0](v0.5.0.md) | 首个正式 Windows x64 一键启动绿色版 ZIP、股票池定投、K 线基准对比与定投工作区、README 核心页面动图演示 |
 | [v0.4.0](v0.4.0.md) | 行情派生与水位性能优化、K 线全屏与多信号研究增强、中港新能源汽车产业链研究池 |
 | [v0.3.0](v0.3.0.md) | 声明式 YAML 任务编排、合约池滚动回测、多进程任务池与外部 PostgreSQL 配置体系 |
@@ -38,6 +39,6 @@
    - 可在公开仓库的 Actions 中重新运行失败任务，也可手动指定现有公开标签重建。设为预发布需要手动选中对应选项。
 5. **下载正式附件本地验收**
    - 核对 GitHub Release 页面状态、标题、标签、正文与附件列表。
-   - 下载该版本的 `strategy-studio-windows-x64.zip` 到本地临时目录完整解压，执行启动、页面、内置模板与停止退出验收，并记录结果。
+   - 下载该版本的 `strategy-studio-windows-x64.zip`，用同版源码的 `tools/verify_windows_portable.py` 解压到临时目录，验收包内 CLI、任务和调度模板、页面及停止退出，并记录结果。
 
 > 如需发布每日预览包，可手动运行 [Daily Build](../../.github/workflows/daily-build.yml)，工作流将按 `Asia/Shanghai` 日期生成或更新 `daily-YYYYMMDD` 预发布版本并附带 `daily-build-manifest.json`。

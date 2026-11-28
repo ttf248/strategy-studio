@@ -11,6 +11,15 @@
       "args": ["tests/基础与仓库契约/test_pipeline_launcher.py", "-q"]
     },
     {
+      "name": "Windows 绿色版：验收 CLI 与工作台",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/verify_windows_portable.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["dist/strategy-studio-windows-x64.zip", "--unicode-path"]
+    },
+    {
       "name": "蛋卷定投：网页快照与本地行情核对",
       "type": "debugpy",
       "request": "launch",

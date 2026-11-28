@@ -18,6 +18,10 @@ import psutil
 from strategy_studio.core.runtime_config import RuntimeConfig
 
 
+class LaunchAlreadyRunning(ValueError):
+    """Another process owns the requested launcher lock."""
+
+
 @contextmanager
 def launch_lock(path: Path):
     """防止并发启动修改同一份运行配置；进程退出时系统自动释放。"""
@@ -34,7 +38,7 @@ def launch_lock(path: Path):
                 import fcntl
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
-            raise ValueError("This service launcher is already running.") from exc
+            raise LaunchAlreadyRunning("This service launcher is already running.") from exc
         try:
             yield
         finally:

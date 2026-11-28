@@ -52,7 +52,9 @@ Strategy Studio 是一款面向个人与团队量化研究的本地策略研究�
 2. 将压缩包完整解压到具备写入权限的本地目录。
 3. 双击运行 `Start-Strategy-Studio.bat`。首次启动会自动初始化本地 PostgreSQL、执行数据库迁移、写入内置策略模板与研究池，并在就绪后打开浏览器进入 `/signals`。按 `Ctrl+C` 可安全停止全部服务。
 
-> 首次启动可完全离线完成。内置策略模板与研究池可直接浏览，历史行情需连接数据源下载或导入后开展研究。升级备份、诊断命令及包内 CLI 用法见 [Windows 绿色版](doc/Windows绿色版.md)。
+可直接在绿色版目录执行 CLI，无需先打开工作台。运行 `.\Strategy-Studio-CLI.bat --help` 查看通用入口，运行 `.\run_cli_market_signal_pipeline.bat` 执行每日行情与信号任务。包内的 `config/` 和 `deploy/config/` 包含任务、运行与调度模板。
+
+> 首次启动可完全离线完成。内置策略模板与研究池可直接浏览，历史行情需连接数据源下载或导入后开展研究。升级备份、CLI 示例及数据库生命周期见 [Windows 绿色版](doc/Windows绿色版.md)。
 
 ### 方式二：从源码运行
 

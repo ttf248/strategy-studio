@@ -38,6 +38,7 @@ def test_windows_artifact_is_verified_before_upload():
     verification = next(step for step in steps if "tools/verify_windows_portable.py" in step.get("run", ""))
     upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
     assert ARCHIVE in verification["run"]
+    assert "--unicode-path" in verification["run"]
     assert steps.index(verification) < steps.index(upload)
     assert upload["with"]["path"] == ARCHIVE
     assert upload["with"]["if-no-files-found"] == "error"

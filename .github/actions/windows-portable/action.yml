@@ -26,9 +26,9 @@ runs:
     - name: Bundle Windows runtimes and app
       shell: pwsh
       run: python tools/build_windows_portable.py
-    - name: Smoke test the extracted ZIP
+    - name: Verify packaged CLI and web launchers
       shell: pwsh
-      run: python tools/verify_windows_portable.py dist/strategy-studio-windows-x64.zip
+      run: python tools/verify_windows_portable.py dist/strategy-studio-windows-x64.zip --unicode-path
     - uses: actions/upload-artifact@v6
       with:
         name: strategy-studio-windows-x64

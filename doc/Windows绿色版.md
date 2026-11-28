@@ -29,19 +29,34 @@ Strategy Studio Windows 绿色版面向 **Windows 10 / 11 x64** 用户，将应�
 | 路径 / 命令 | 说明 |
 | --- | --- |
 | `Start-Strategy-Studio.bat` | 一键启动脚本，拉起随包 PostgreSQL、后端与前端 |
-| `Start-Strategy-Studio.bat --verify` | 自检验收模式：启动全部服务、验证指标计算、静态资源、模板与策略接口后自动退出 |
+| `Start-Strategy-Studio.bat --verify` | 验证指标计算、静态资源、模板、策略接口及 CLI 数据库诊断后自动退出 |
+| `Strategy-Studio-CLI.bat` | CLI 通用入口，支持任务执行、校验、预览、调度、数据库初始化及诊断 |
+| `run_cli_market_signal_pipeline.bat` | 使用包内日常行情与信号任务模板，适合 Windows 任务计划程序 |
 | `.run/portable/` | 本地 PostgreSQL 数据目录（`postgresql/`）、密码文件（`postgresql-password`）、数据库日志（`postgresql.log`）与动态运行配置（`runtime.yaml`） |
 | `.run/production/` | 后端日志（`backend.log`）与前端日志（`frontend.log`） |
 | `runtime/` | 随包内嵌的 `python/`、`node/` 与 `postgresql/` 运行时 |
-| `config/` | 内置 CLI 任务 YAML 样例 |
+| `config/` | CLI 任务与公共运行配置模板，以及 `config/README.md` 模板索引 |
+| `deploy/config/` | 调度和服务器运行配置样例 |
+| `samples/` | CSV 导入样例所需的输入文件 |
 
 ### 在绿色版中运行 CLI 任务
 
-绿色版启动运行期间（PostgreSQL 处于启动状态且 `.run/portable/runtime.yaml` 已写入当前端口），可在解压目录下直接调用随包 Python 执行 CLI 任务：
+在解压后的 `Strategy Studio` 目录打开 PowerShell：
 
 ```powershell
-.\runtime\python\python.exe strategy_studio_cli.py --base-config .run/portable/runtime.yaml --config config/cli-single-instrument-signal.example.yaml
+.\Strategy-Studio-CLI.bat --help
+.\Strategy-Studio-CLI.bat --action validate --config config/cli-single-instrument-signal.example.yaml
+.\Strategy-Studio-CLI.bat --config config/cli-symbol-pool-csv-import.example.yaml
+.\run_cli_market_signal_pipeline.bat --action dry-run
+.\run_cli_market_signal_pipeline.bat
+.\Strategy-Studio-CLI.bat --action schedule
 ```
+
+任务执行、调度、数据库初始化和诊断默认使用包内 PostgreSQL。工作台已启动时，CLI 直接连接同一数据库，请保持工作台运行直至任务结束。独立运行时，CLI 会启动并初始化 PostgreSQL，在退出时关闭它。同一目录一次运行一个独立的数据库任务或调度器。`Ctrl+C` 可停止常驻调度。
+
+`--help`、`validate` 和 `dry-run` 无需启动数据库。`--action schedule` 默认读取 `deploy/config/schedules.example.yaml`，也可用 `--config` 指定自己的调度文件。需要连接自管数据库时，通过通用入口传入 `--base-config <运行配置>`。
+
+日常流水线默认更新全部已启用合约池的行情，需要连接 Yahoo 数据源。Windows 任务计划程序可直接调用解压目录中的 `run_cli_market_signal_pipeline.bat`，退出码由 CLI 返回。
 
 ## 数据备份与版本升级
 
@@ -72,5 +87,7 @@ python tools/verify_windows_portable.py dist/strategy-studio-windows-x64.zip
 python tools/verify_windows_portable.py dist/strategy-studio-windows-x64.zip --unicode-path
 ```
 
-- `tools/verify_windows_portable.py` 会将 ZIP 解压到临时目录，清除宿主机的 `PYTHON*`/`NODE_*`/`PG*`/`VIRTUAL_ENV*`/`PATH` 及代理变量，调用随包 `Start-Strategy-Studio.bat --verify` 完成端到端验收，并断言退出后 `postmaster.pid` 已清理。
-- GitHub Actions 中的 `CI`、`Daily Build` 与 `Release` 均复用 `.github/actions/windows-portable` 完成构建与验收，且全部采用手工触发；正式发布验收流程见 [维护者发布流程](release-notes/README.md#维护者发布流程)。
+VS Code 的 `Windows 绿色版：验收 CLI 与工作台` 入口可直接验收 `dist/strategy-studio-windows-x64.zip`。
+
+- `tools/verify_windows_portable.py` 会检查 ZIP 内模板和入口完整性，在只有 Windows 系统路径的环境中实际校验任务模板、预览日常流水线、离线导入样例合约池、执行一次调度检查和工作台自检，并确认退出后 PostgreSQL 已停止。
+- GitHub Actions 的 `CI`、`Daily Build` 与 `Release` 复用 `.github/actions/windows-portable` 在含中文和空格的路径验收同一 ZIP 后上传。正式发布验收流程见 [维护者发布流程](release-notes/README.md#维护者发布流程)。

@@ -37,19 +37,27 @@ def download(url: str, expected: str, cache: Path) -> Path:
     return archive
 
 
-def copy_app(stage: Path) -> None:
+def tracked_files(*paths: str) -> list[str]:
     tracked = subprocess.check_output([
-        "git", "ls-files", "-z", "--", "strategy_studio", "alembic", "alembic.ini",
-        "config", "strategy_studio_cli.py", "strategy_studio_server.py", "deploy/config", "samples/symbol-pool-quotes.csv",
+        "git", "ls-files", "-z", "--", *paths,
     ], cwd=ROOT)
-    for name in filter(None, tracked.decode("utf-8").split("\0")):
+    return list(filter(None, tracked.decode("utf-8").split("\0")))
+
+
+def copy_app(stage: Path) -> None:
+    for name in tracked_files(
+        "strategy_studio", "alembic", "alembic.ini", "strategy_studio_cli.py", "strategy_studio_server.py",
+        "config", "deploy/config", "samples",
+    ):
         target = stage / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, target)
     (stage / "tools").mkdir()
-    for name in ("service_processes.py", "start_production.py", "start_windows_portable.py"):
+    for name in ("service_processes.py", "start_production.py", "start_windows_portable.py", "run_windows_portable_cli.py"):
         shutil.copy2(ROOT / "tools" / name, stage / "tools" / name)
-    shutil.copy2(ROOT / "deploy/windows/Start-Strategy-Studio.bat", stage)
+    for name in ("Start-Strategy-Studio.bat", "Strategy-Studio-CLI.bat"):
+        shutil.copy2(ROOT / "deploy/windows" / name, stage)
+    shutil.copy2(ROOT / "run_cli_market_signal_pipeline.bat", stage)
     shutil.copy2(ROOT / "doc/Windows绿色版.md", stage / "使用说明.md")
     next_build = ROOT / "frontend/.next"
     next_target = stage / "frontend/.next"
