@@ -1,0 +1,145 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要发布的已有 Git tag，例如 v0.2.0"
+        required: true
+        type: string
+      prerelease:
+        description: "是否标记为预发布"
+        required: false
+        default: false
+        type: boolean
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  TAG_NAME: ${{ inputs.tag || github.ref_name }}
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Validate release tag
+    if: "!github.event.deleted"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ env.TAG_NAME }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Check tag and project version
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import pathlib
+          import re
+          import tomllib
+
+          tag = os.environ["TAG_NAME"]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              raise SystemExit(f"release tag must use vMAJOR.MINOR.PATCH format: {tag}")
+
+          pyproject = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))
+          expected = f"v{pyproject['project']['version']}"
+          if tag != expected:
+              raise SystemExit(f"release tag {tag} does not match pyproject version {expected}")
+          print(f"release tag validated: {tag}")
+          PY
+
+  release-notes:
+    name: Generate release notes
+    runs-on: ubuntu-latest
+    needs:
+      - preflight
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ env.TAG_NAME }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Generate analyzed release notes
+        run: python tools/generate_release_notes.py --tag "$TAG_NAME" --target "$TAG_NAME" --output dist/release-notes.md
+      - name: Upload release notes
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-notes
+          path: dist/release-notes.md
+          if-no-files-found: error
+          retention-days: 14
+
+  build-release:
+    name: Build and verify Windows portable ZIP
+    runs-on: windows-2022
+    timeout-minutes: 40
+    needs:
+      - preflight
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ env.TAG_NAME }}
+      - uses: ./.github/actions/windows-portable
+
+  publish:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    needs:
+      - release-notes
+      - build-release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PRERELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+    steps:
+      - name: Download release artifacts
+        shell: bash
+        run: gh run download "$GITHUB_RUN_ID" --dir release-assets
+      - name: Create or update GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          notes_file="release-assets/release-notes/release-notes.md"
+          package="release-assets/strategy-studio-windows-x64/strategy-studio-windows-x64.zip"
+          if [[ ! -s "$notes_file" ]]; then
+            echo "release notes not found: $notes_file" >&2
+            exit 1
+          fi
+          if [[ ! -s "$package" ]]; then
+            echo "Windows ZIP is missing: $package" >&2
+            exit 1
+          fi
+          assets=("$package")
+
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release edit "$TAG_NAME" \
+              --title "Strategy Studio $TAG_NAME" \
+              --notes-file "$notes_file" \
+              --prerelease="$PRERELEASE"
+            gh release upload "$TAG_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$TAG_NAME" "${assets[@]}" \
+              --verify-tag \
+              --title "Strategy Studio $TAG_NAME" \
+              --notes-file "$notes_file" \
+              --prerelease="$PRERELEASE"
+          fi

@@ -1,0 +1,300 @@
+import type { PoolMetric, PoolMode, PoolRow, PoolStrategy } from "./dca-pools";
+import { HISTORY_EXTRA_METRICS, ROLLING_EXTRA_METRICS } from "./dca-pool-extra-metrics";
+import { formatNumber, formatPercent, formatQuantity } from "../components/market-data/dca-format";
+import { rollingDuration } from "./dca-rolling";
+
+export const HISTORY_METRICS = {
+  ...HISTORY_EXTRA_METRICS,
+  return_pct: ["累计收益率", "percent"], xirr_pct: ["资金加权年化", "percent"], profit: ["期末盈亏", "amount"],
+  max_drawdown: ["最大净值回撤", "percent"], invested_amount: ["累计投入", "amount"],
+  supplemental_contributions: ["额外补资", "amount"], final_value: ["期末总资产", "amount"],
+  highest_return: ["最高收益率", "percent"], lowest_return: ["最低收益率", "percent"],
+  profit_time_pct: ["盈利时间占比", "percent"], buy_count: ["买入次数", "count"],
+  longest_loss_days: ["最长连亏", "days"], max_loss_pct: ["最大本金亏损", "percent"],
+} as const;
+export const ROLLING_METRICS = {
+  ...ROLLING_EXTRA_METRICS,
+  sample_count: ["有效窗口数", "count"], win_rate_pct: ["历史到期胜率", "percent"],
+  win_count: ["盈利样本", "count"], flat_count: ["持平样本", "count"], loss_count: ["亏损样本", "count"],
+  median_return_pct: ["收益率中位数", "percent"], p10_return_pct: ["P10 收益率", "percent"], p90_return_pct: ["P90 收益率", "percent"],
+  best_return_pct: ["最好收益率", "percent"], worst_return_pct: ["最差收益率", "percent"],
+  first_90_months: ["历史首次达到 90% 期限", "duration"], first_all_win_months: ["历史首次全盈利期限", "duration"],
+  sustained_all_win_months: ["历史持续全盈利起始期限", "duration"],
+  unrecovered_rate_pct: ["曾亏损窗口到期未回本比例", "percent"],
+} as const;
+export const POOL_METRICS = { ...HISTORY_METRICS, ...ROLLING_METRICS };
+const SELF_COMPARISONS: PoolMetric[] = ["excess_return_pp", "excess_profit", "net_contribution_vs_fixed",
+  "paired_outperform_rate_pct", "paired_median_return_gap_pp", "paired_sample_count"];
+export function poolMetricKeys(mode: PoolMode, strategy: PoolStrategy): PoolMetric[] {
+  return (Object.keys(mode === "history" ? HISTORY_METRICS : ROLLING_METRICS) as PoolMetric[])
+    .filter(key => strategy !== "fixed" || !SELF_COMPARISONS.includes(key));
+}
+
+/** 指标说明分三段：meaning 用大白话讲是什么，reading 讲怎么看好坏，note 讲容易踩的坑。 */
+export type PoolMetricHint = { meaning: string; reading: string; note?: string };
+/** 非指标类排序项的说明；指标项统一使用 POOL_METRIC_HINTS。 */
+const SORT_OPTION_HINTS: Record<"symbol" | "data_start_date" | "status", PoolMetricHint> = {
+  symbol: { meaning: "按标的代码的字符顺序排列，和股票名称无关。", reading: "不反映好坏，主要用来让列表顺序固定、方便查找。" },
+  data_start_date: { meaning: "这只标的实际有行情的第一天。定投只能从有行情的日子开始算。", reading: "日期越早，说明历史数据越长。",
+    note: "如果晚于所选起始日，说明它的历史不够长，区间没有完整覆盖，和别的标的比较时要留意。" },
+  status: { meaning: "这只标的在这次计算里的处理结果。", reading: "看结果找「已完成」，排查问题找「数据不足」和「失败」。",
+    note: "排序顺序：待计算、计算中、已完成、数据不足、失败、已取消。" },
+};
+/** 每个指标都必须有说明，供列表悬停提示、列头提示和完整指标面板共用。 */
+export const POOL_METRIC_HINTS: Record<PoolMetric, PoolMetricHint> = {
+  return_pct: { meaning: "到期末，账户里的总资产比累计投入的本金多出（或少了）百分之多少。算法是（期末总资产 − 累计投入本金）÷ 累计投入本金。",
+    reading: "越高越好。0% 是不赚不亏，负数表示本金亏了。",
+    note: "只讲结果，不讲过程。投入时间越长、行情越好，这个数天然越高，所以不同区间的标的不能直接比。" },
+  xirr_pct: { meaning: "把每一笔投入的时间和金额都算进去，折算成「平均每年赚多少」。定投是分批投钱的，这个指标考虑了每笔钱在里面待了多久。",
+    reading: "越高越好，可以直接和存款、理财的年化收益比较。",
+    note: "受投入节奏影响很大：同样一段行情，钱越集中在低点投进去，算出来越高。所以不能单独拿它给标的或策略打分。" },
+  profit: { meaning: "到期末，账户总资产减去累计投入的本金，就是实打实赚（或亏）了多少钱。",
+    reading: "越多越好。正数是赚，负数是亏。",
+    note: "按原币计算，没有做汇率换算，不同币种之间不能直接比金额。" },
+  invested_amount: { meaning: "从定投开始到期末，一共往账户里放了多少钱，包括每期固定投入和临时追加的补资。",
+    reading: "本身不分好坏，用来看收益率是在多大一笔本金上取得的。",
+    note: "投入越多，期末盈亏的金额通常越大，要和累计收益率一起看。" },
+  base_contributions: { meaning: "按定投计划每期投入的钱合计，不含临时追加的补资。",
+    reading: "和「额外补资」对比，就能看出多少本金是计划内的、多少钱是临时加进去的。" },
+  supplemental_contributions: { meaning: "定投计划之外临时追加的钱，比如某期多投了一笔。",
+    reading: "补资多，说明策略在下跌时加仓更积极。",
+    note: "这部分已经算在「累计投入」里，不要重复相加。" },
+  final_value: { meaning: "到期末，账户里一共有多少钱，等于股票市值加上还没买股票的现金。",
+    reading: "越多越好。和「累计投入」一比，就知道是赚是亏。" },
+  market_value: { meaning: "期末手里持有的股票，按最后一天收盘价算，值多少钱。",
+    reading: "要结合现金余额一起看。市值高，说明大部分资金已经买成了股票。" },
+  cash_balance: { meaning: "期末账户里还没买成股票的现金，包括卖出、股息和因各种原因没成交的钱。",
+    reading: "现金多说明资金利用率低，但也是留给下一次买入的弹药。",
+    note: "持仓市值 + 现金余额 = 期末总资产。" },
+  purchase_amount: { meaning: "实际成交的买入金额合计，包括用股息再买的那部分。",
+    reading: "本身不分好坏，用来看有多少资金真正买成了股票。" },
+  fees: { meaning: "模拟交易中付出的佣金等费用合计。",
+    reading: "越少越好，费用会直接吃掉一部分收益。",
+    note: "费用是按任务参数模拟的。显示 0 表示这次模拟没有计入交易成本，实际交易仍然有成本。" },
+  dividend_income: { meaning: "持有股票期间收到的现金分红合计。",
+    reading: "越多越好，说明这只标的会分红。",
+    note: "如果任务开启了股息再投入，这笔钱已经用来买了股票，不再留在现金里。" },
+  units: { meaning: "期末手里持有多少股（份）。",
+    reading: "要结合股价看。股数多不代表仓位重，要看持仓市值和当前仓位。" },
+  position_pct: { meaning: "期末总资产里有多少比例已经买成了股票，其余是现金。100% 表示满仓。",
+    reading: "越接近 100%，资金利用率越高；太低说明有不少现金闲置。" },
+  average_cost: { meaning: "手里这些股票，平均每股花了多少钱买进来（买入金额加费用，再除以持股数）。",
+    reading: "低于当前股价说明持仓是浮盈的，高于则是浮亏。",
+    note: "这是当前这批持仓的成本。定投过程中，成本会被后来的买入不断摊平或抬高。" },
+  break_even_price: { meaning: "假设现在把手里的股票全部卖掉，股价要涨到多少，账户总资产才刚好等于累计投入的本金（不赚不亏）。",
+    reading: "当前股价低于它说明还在亏损，高于它说明已经回本。",
+    note: "已经考虑了期末还留着的现金。" },
+  highest_return: { meaning: "从定投开始到期末，账户累计收益率曾经达到的最高值。",
+    reading: "越高说明期间出现过更好的卖出时点。",
+    note: "只是「曾经到过」，不代表最后拿到手。对应时点的盈亏金额和日期在「完整指标」里看。" },
+  lowest_return: { meaning: "从定投开始到期末，账户累计收益率曾经跌到的最低值。",
+    reading: "越低说明期间浮亏最深，持有的过程越难受。",
+    note: "对应时点的盈亏金额和日期在「完整指标」里看。" },
+  return_retreat_pp: { meaning: "期末收益率比期间最高收益率回落了多少个百分点。比如最高到过 30%，期末只有 18%，回落就是 12 个百分点。",
+    reading: "越小越好。越大说明赚到的钱又回吐了越多。",
+    note: "0 表示期末就是期间最高点。" },
+  profit_time_pct: { meaning: "从第一笔投入到期末，账户处于「浮盈」状态的天数占总天数的比例。",
+    reading: "越高越好，说明大部分时间拿着是赚钱的，体验更稳。",
+    note: "按自然日统计，周末和节假日沿用前一交易日的状态。它不等于最终一定赚钱。" },
+  buy_count: { meaning: "定投计划里实际成交的买入次数。",
+    reading: "要结合投入金额看。次数少，可能是因为资金或交易规则卡住了一部分。" },
+  skip_count: { meaning: "定投计划里到了扣款日却没买成的次数，常见原因是钱不够，或买不到最小成交单位。",
+    reading: "越多说明被卡住的情况越多，实际投入会比计划少。" },
+  contribution_count: { meaning: "往账户里放钱的次数，包括每期固定投入和临时追加的补资。",
+    reading: "和「买入次数」不一定相同，差额来自补资和没成交的情况。" },
+  twrr_annualized_pct: { meaning: "把资金进出的影响剔除掉，只看「投资组合本身」每年涨跌多少。普通收益率会被投入节奏干扰，这个指标不受干扰。",
+    reading: "越高越好。和「资金加权年化」对比，可以看出是策略本身好，还是只是投得巧。",
+    note: "不受投入金额和投入时点影响，适合用来比较不同标的。" },
+  excess_return_pp: { meaning: "同样的区间和投入规则下，智能策略比「每期固定投」的常规定投多赚（或少赚）了多少个百分点。",
+    reading: "正数表示跑赢常规定投，负数表示跑输，越大越好。",
+    note: "只有当前对比策略不是常规定投时才有这一项。" },
+  excess_profit: { meaning: "智能策略比常规定投多赚（或少赚）了多少钱。",
+    reading: "正数表示多赚，负数表示少赚。",
+    note: "按原币计算。它只比金额，没有考虑两边的投入本金可能不一样。" },
+  net_contribution_vs_fixed: { meaning: "智能策略比常规定投多投（或少投）了多少钱。",
+    reading: "正数表示多投入了资金。多投不一定是坏事，要结合「较常规收益差」一起看。",
+    note: "只有当前对比策略不是常规定投时才有这一项。" },
+  max_drawdown: { meaning: "剔除追加本金的影响后，账户从最高点跌到最低点，最多跌了多少。衡量「最难受的时候有多难受」。",
+    reading: "越小越好。10% 表示从最高点最多跌去一成。",
+    note: "这是「净值」的回撤，和「最大本金亏损」不同：净值回撤可能发生在本金仍然盈利的时候。" },
+  max_loss_pct: { meaning: "账户总资产比当时已投入的本金，最多亏了百分之多少。",
+    reading: "越小越好。0 表示从未出现过本金浮亏。",
+    note: "亏损比例是相对当时累计投入的本金算的。投入越多，同样的亏损金额算出来的比例越小。" },
+  max_loss_amount: { meaning: "账户总资产低于已投入本金的最大金额，也就是历史上账面最多亏过多少钱。",
+    reading: "越少越好。要结合投入本金看：绝对金额大，不一定代表亏损比例高。" },
+  longest_loss_days: { meaning: "账户连续处于本金亏损状态的最长一段时间，按自然日算。",
+    reading: "越短越好。时间越长，说明被套牢的体验越久。",
+    note: "这是「连续」亏损的最长一段，不是所有亏损天数加起来。" },
+  current_loss_days: { meaning: "到期末这一刻，账户已经连续亏损了多少天。如果已经回本，这里是 0。",
+    reading: "0 最好。大于 0 说明期末仍然被套着。" },
+  first_recovery_days: { meaning: "从第一次出现本金亏损，到第一次重新回本，中间隔了多少天。",
+    reading: "越短越好，说明亏了之后修复得快。",
+    note: "如果从未亏损，或者亏了之后到期末还没回本，这里会显示状态而不是天数。" },
+  funding_days: { meaning: "从第一笔投入到期末，一共占用了多少天，按自然日算。",
+    reading: "本身不分好坏。天数越长，同样的收益折算成的年化就越低。" },
+  average_invested_amount: { meaning: "整个期间平均每天有多少本金在账户里。算法是每天的累计投入乘以占用天数，再求平均。",
+    reading: "越低说明用更少的资金撑起了同样的收益，资金效率高。",
+    note: "要结合收益一起看。占资少但收益也少，没有意义。" },
+  max_single_contribution: { meaning: "单次往账户里放钱，最多的一次是多少钱。",
+    reading: "越大说明资金压力越集中，需要确认自己的现金流能不能承受。" },
+  max_monthly_contribution: { meaning: "投入最多的那个月，一共投了多少钱。",
+    reading: "同样用来评估资金压力。远高于常规月投入，说明当月有补资。" },
+  annualized_volatility_pct: { meaning: "净值每天涨跌的幅度，折算成一年大概波动多少。波动越大，账户里的数字跳得越厉害。",
+    reading: "越低越稳。25% 表示一年里上下波动 25% 左右是常态。",
+    note: "波动本身不分好坏，低波动也可能意味着低收益，要和收益一起看。" },
+  downside_volatility_pct: { meaning: "只统计下跌日的波动幅度，再折算成一年。它回答「跌起来有多凶」。",
+    reading: "越低越好。比年化波动率更能反映亏损风险。" },
+  sharpe_ratio: { meaning: "每多承受一份波动，能换来多少超额收益。简单说，就是衡量「收益和波动相比，值不值」。",
+    reading: "越高越好。大于 1 算不错，小于 0 说明还不如把钱放着拿无风险收益。",
+    note: "按任务保存的无风险利率计算（当前 Rf = {rf}%）。不同任务之间比较，要先确认 Rf 是否一致。" },
+  sortino_ratio: { meaning: "和夏普比率思路一样，但只把「下跌的波动」算作风险，上涨的波动不算。",
+    reading: "越高越好。大于 1 算不错。",
+    note: "按任务保存的无风险利率计算（当前 Rf = {rf}%）。" },
+  calmar_ratio: { meaning: "一年赚多少，除以历史上最多跌多少。衡量「收益是不是拿大回撤换来的」。",
+    reading: "越高越好。大于 1 表示年化收益超过了最大回撤。",
+    note: "遇到极端行情，最大回撤会很大，这个数会被压得很低，甚至变成负数。" },
+  ulcer_index: { meaning: "把「跌得深」和「跌得久」合在一起，衡量持有过程有多煎熬。数值是每天回撤幅度的均方根。",
+    reading: "越低越好。0 表示从未回撤过。",
+    note: "它不关心最后赚了多少，只看过程痛不痛。" },
+  var_95_pct: { meaning: "在正常情况下，单日亏损大概不会超过这个数。也就是有 95% 的把握，一天最多亏这么多。",
+    reading: "越小越好。2% 表示 95% 的交易日里，单日亏损不超过 2%。",
+    note: "用历史日收益估算，样本少时误差大。它只覆盖 95% 的日子，剩下 5% 的极端日子可能亏得更多，要看「日 CVaR」。" },
+  cvar_95_pct: { meaning: "最惨的那 5% 交易日，平均一天亏多少。它衡量「真出事了有多惨」。",
+    reading: "越小越好。它一定大于或等于日 VaR。",
+    note: "和日 VaR 搭配看：VaR 说「通常最多亏多少」，CVaR 说「极端情况下平均亏多少」。" },
+  sample_count: { meaning: "在历史上一共模拟了多少个「从某天开始定投、持有 N 个月」的完整窗口。",
+    reading: "越多结论越可靠。太少时，胜率之类的统计容易失真。",
+    note: "这些窗口的起投日是挨着的、彼此重叠，不等于做了这么多次独立试验。" },
+  eligible_count: { meaning: "历史上有多少个日期可以作为起投点，并且能持满所选期限。",
+    reading: "和「有效窗口数」对比，差额就是「不可计算」的部分。" },
+  unavailable_count: { meaning: "候选起点里，因为到期前没有实际买入而算不出结果的数量。",
+    reading: "越少越好。多的话说明大量窗口因为资金或交易规则没有成交。" },
+  win_rate_pct: { meaning: "所有有效窗口里，到期时赚钱的比例。",
+    reading: "越高越好。60% 表示 10 次里有 6 次到期赚钱。",
+    note: "只是对历史的统计。窗口互相重叠，不代表未来有同样的赚钱概率。" },
+  win_count: { meaning: "到期时赚钱的窗口有多少个。",
+    reading: "配合「历史到期胜率」和「有效窗口数」一起看。" },
+  flat_count: { meaning: "到期时刚好不赚不亏的窗口有多少个。",
+    reading: "通常很少。数量多，说明这只标的的涨跌幅度很小。" },
+  loss_count: { meaning: "到期时亏钱的窗口有多少个。",
+    reading: "越少越好，配合「历史到期胜率」一起看。" },
+  median_return_pct: { meaning: "把所有窗口的到期收益率从低到高排，正中间那个是多少。",
+    reading: "越高越好。中位数比平均数更不受极端值影响。",
+    note: "比「历史到期胜率」更能反映「一般能赚多少」。" },
+  p10_return_pct: { meaning: "把所有窗口的到期收益率从低到高排，排在第 10% 位置的那个值。大约只有一成窗口比它更差。",
+    reading: "越高越好。它代表「运气差的时候大概赚多少」。",
+    note: "这不是最坏情况。最差的那个看「最差收益率」。" },
+  p90_return_pct: { meaning: "排在第 90% 位置的那个值。大约只有一成窗口比它更好。",
+    reading: "越高越好。它代表「运气好的时候能赚多少」。",
+    note: "这不是最好情况。最好的那个看「最好收益率」。" },
+  best_return_pct: { meaning: "所有窗口里，到期收益率最高的那一个。",
+    reading: "越高说明历史上出现过很好的结果。",
+    note: "这是最幸运的一次，不代表一般水平，也不代表下次还能遇到。" },
+  worst_return_pct: { meaning: "所有窗口里，到期收益率最低的那一个。",
+    reading: "越高（越不低）越好。它代表「最倒霉的时候会亏多少」。",
+    note: "用它来评估最坏情况，别只看胜率和最好收益率。" },
+  profit_p50: { meaning: "所有窗口到期盈亏金额的中位数，也就是「一般能赚多少钱」。",
+    reading: "越多越好，要结合投入本金看。",
+    note: "按原币计算，没有做汇率换算。" },
+  first_90_months: { meaning: "从短到长试不同的持有期限，第一次让胜率达到 90% 的持有月数。",
+    reading: "越短越好，说明不用等很久就能大概率赚钱。",
+    note: "只描述已经发生过的历史。没观察到或没保存时会显示提示，不等于未来保证。" },
+  first_all_win_months: { meaning: "第一次让所有有效窗口都赚钱的持有月数。",
+    reading: "越短越好。",
+    note: "只描述已经观察到的历史。没观察到或没保存时，不代表未来保证。" },
+  sustained_all_win_months: { meaning: "从这个持有月数开始，往后所有更长的期限也都是全盈利。",
+    reading: "越短越好，比「历史首次全盈利期限」更稳。",
+    note: "只描述已经观察到的历史，不代表未来保证。" },
+  paired_outperform_rate_pct: { meaning: "在和常规定投同一天起投的窗口里，智能策略到期收益更高的比例。",
+    reading: "越高越好。超过 50% 说明多数时候比常规定投强。",
+    note: "只有当前对比策略不是常规定投时才有这一项。" },
+  paired_median_return_gap_pp: { meaning: "每个窗口里，把智能策略和常规定投的收益相减，中位数是多少个百分点。",
+    reading: "越大越好。正数表示一般能跑赢常规定投多少。",
+    note: "只有当前对比策略不是常规定投时才有这一项。" },
+  paired_sample_count: { meaning: "智能策略和常规定投都有效、能一一对比的窗口有多少个。",
+    reading: "越多，「跑赢常规」这类结论越可靠。" },
+  drawdown_p50: { meaning: "各窗口最大回撤的中位数，也就是「一般最难受的时候跌多少」。",
+    reading: "越小越好。" },
+  drawdown_p90: { meaning: "各窗口的最大回撤里，排在第 90% 位置的那个。大约一成窗口比它跌得更深。",
+    reading: "越小越好，用来评估「运气差时的回撤」。",
+    note: "这不是最大可能回撤。最极端的那个看「最大净值回撤」。" },
+  drawdown_maximum: { meaning: "所有窗口里，回撤最深的那一个。",
+    reading: "越小越好，代表历史上最极端的情况。" },
+  loss_days_p50: { meaning: "各窗口「最长连续本金亏损天数」的中位数。",
+    reading: "越短越好，代表一般会被套多久。" },
+  loss_days_p90: { meaning: "各窗口最长连亏天数里，排在第 90% 位置的那个。大约一成窗口比它更久。",
+    reading: "越短越好，代表运气差时会被套多久。" },
+  unrecovered_rate_pct: { meaning: "在持有期间曾经亏过本的窗口里，到期时仍然亏着的比例。",
+    reading: "越低越好。",
+    note: "分母只算「曾经亏过」的窗口，不是全部窗口，所以它不等于到期亏损率。" },
+  mean_profit_time_pct: { meaning: "各窗口「处于浮盈状态的时间占比」的平均值。",
+    reading: "越高越好，说明持有过程中大部分时间是赚的。",
+    note: "它不等于到期胜率：过程一直浮盈，到期也可能亏。" },
+  recovery_rate_pct: { meaning: "在持有期间亏过本的窗口里，在所选期限内重新回本的比例。",
+    reading: "越高越好。100% 表示历史上亏过的都能在期限内涨回来。",
+    note: "分母只算亏过本的窗口。历史表现不代表未来。" },
+  recovery_p50_days: { meaning: "已经回本的窗口里，从亏本到回本花的天数的中位数。",
+    reading: "越短越好，代表一般要等多久才能解套。",
+    note: "只统计已经回本的窗口，还没回本的不算在内。" },
+  recovery_p90_days: { meaning: "已经回本的窗口里，回本天数排在第 90% 位置的那个。",
+    reading: "越短越好，代表运气差时要等多久。",
+    note: "只统计已经回本的窗口，还没回本的不算在内。" },
+  volatility_p50: { meaning: "各窗口年化波动率的中位数。",
+    reading: "越低越稳，要和收益一起看。" },
+  downside_volatility_p50: { meaning: "各窗口年化下行波动率的中位数，只统计下跌日的波动。",
+    reading: "越低越好。" },
+  sharpe_p50: { meaning: "各窗口夏普比率的中位数，代表一般水平下「收益和波动相比值不值」。",
+    reading: "越高越好，大于 1 算不错。",
+    note: "按任务保存的无风险利率计算（当前 Rf = {rf}%）。" },
+  sortino_p50: { meaning: "各窗口索提诺比率的中位数，只把下跌波动算作风险。",
+    reading: "越高越好。",
+    note: "按任务保存的无风险利率计算（当前 Rf = {rf}%）。" },
+  calmar_p50: { meaning: "各窗口卡玛比率的中位数，也就是「年化收益 ÷ 最大回撤」的一般水平。",
+    reading: "越高越好。" },
+  ulcer_p50: { meaning: "各窗口溃疡指数的中位数，衡量持有过程一般有多煎熬。",
+    reading: "越低越好。" },
+};
+export function poolMetricHint(key: PoolMetric, riskFreeRatePct = 0): PoolMetricHint {
+  const fill = (text: string) => text.replace("{rf}", String(riskFreeRatePct));
+  const hint = POOL_METRIC_HINTS[key];
+  return { meaning: fill(hint.meaning), reading: fill(hint.reading), ...(hint.note ? { note: fill(hint.note) } : {}) };
+}
+export const poolSortOptions = (mode: PoolMode, strategy: PoolStrategy, riskFreeRatePct = 0) => [
+  { value: "symbol" as const, label: "标的代码", hint: SORT_OPTION_HINTS.symbol },
+  { value: "data_start_date" as const, label: "历史起始日期", hint: SORT_OPTION_HINTS.data_start_date },
+  { value: "status" as const, label: "状态", hint: SORT_OPTION_HINTS.status },
+  ...poolMetricKeys(mode, strategy).map(value => ({ value, label: POOL_METRICS[value][0], hint: poolMetricHint(value, riskFreeRatePct) })),
+];
+export function poolMetricText(row: PoolRow, key: PoolMetric): string {
+  const value = row[key];
+  if (value == null) {
+    if (key === "first_recovery_days" && row.has_loss != null) return row.has_loss ? "尚未回本" : "未发生亏损";
+    if (key === "xirr_pct") return row.xirr_reason ? "不可计算" : "未保存";
+    if (POOL_METRICS[key][1] === "duration") return "未观察到或未保存";
+    return "未保存";
+  }
+  const kind = POOL_METRICS[key][1];
+  return kind === "percent" ? formatPercent(value) : kind === "pp" ? `${formatNumber(value)} pp`
+    : kind === "quantity" ? formatQuantity(value) : kind === "duration" ? rollingDuration(value)
+      : kind === "days" ? `${Number(value.toFixed(2)).toLocaleString("zh-CN")} 天`
+        : kind === "count" ? value.toLocaleString("zh-CN") : formatNumber(value);
+}
+export function poolMetricGroup(key: PoolMetric): string {
+  if ([
+    "max_drawdown", "max_loss_amount", "max_loss_pct", "longest_loss_days", "current_loss_days", "first_recovery_days",
+    "annualized_volatility_pct", "downside_volatility_pct", "sharpe_ratio", "sortino_ratio", "calmar_ratio", "ulcer_index", "var_95_pct", "cvar_95_pct",
+    "drawdown_p50", "drawdown_p90", "drawdown_maximum", "loss_days_p50", "loss_days_p90", "unrecovered_rate_pct",
+    "recovery_rate_pct", "recovery_p50_days", "recovery_p90_days",
+    "volatility_p50", "downside_volatility_p50", "sharpe_p50", "sortino_p50", "calmar_p50", "ulcer_p50",
+  ].includes(key)) return "风险与回本";
+  if (["buy_count", "contribution_count", "skip_count", "fees", "units", "average_cost", "break_even_price", "position_pct"].includes(key)) return "持仓与执行";
+  if (["invested_amount", "final_value", "supplemental_contributions", "base_contributions", "net_contribution_vs_fixed", "max_single_contribution", "max_monthly_contribution", "market_value", "cash_balance", "purchase_amount", "average_invested_amount", "funding_days"].includes(key)) return "资金与资产";
+  if (key in ROLLING_METRICS) return "历史窗口与分布";
+  return "收益表现";
+}
+
+/** 合成一段纯文本，供原生 title 属性和完整指标面板使用。 */
+export function formatPoolMetricHint(key: PoolMetric, riskFreeRatePct = 0): string {
+  const hint = poolMetricHint(key, riskFreeRatePct);
+  return [hint.meaning, `怎么看：${hint.reading}`, hint.note && `注意：${hint.note}`].filter(Boolean).join(" ");
+}

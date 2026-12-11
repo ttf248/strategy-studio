@@ -1,0 +1,4 @@
+interface:
+  display_name: "信号段归因分析"
+  short_description: "结合胜率、K线、沪深300、财报与新闻逐段复盘信号盈亏原因"
+  default_prompt: "使用 $analyze-signal-segments 分析指定合约和信号的胜率及逐段盈亏原因，并输出带来源引用的 Markdown 报告。"

@@ -1,0 +1,1574 @@
+{
+  "baselineCommit": "2653d2144f8363a6c4d5a5410ddac4b3f7c991c0",
+  "scope": "Only replace backtest coverage totals inside market overview with one database aggregate; same active/source/Yahoo/unique-candidate selection, zero and negative bars retained, no adjustment filter, original Python interval sorting.",
+  "sourceProof": {
+    "onlyProductFile": "strategy_studio/persistence/repositories/market_data.py",
+    "allOtherRepositoryFunctionsAstEqual": true,
+    "referenceHelperAstMatchesBaseline": true,
+    "referenceHelperSha256": "7366bbf9996885adca3551b3e83d9e5bdf4e3893269dc80603949d6baf6f87bb",
+    "frontendProductSourceUnchanged": true,
+    "noSchemaCacheTtlCliOrDependencyChange": true
+  },
+  "isolated": {
+    "before": {
+      "engine": "SQLite memory",
+      "timing": "query + complete serialization + session close; native wall clock; no tracemalloc or ORM load observer inside timing",
+      "limitations": "not PostgreSQL query plan, production latency, P95, cache hit or CLI pipeline speedup",
+      "cases": {
+        "empty": {
+          "fixture": {
+            "symbols": 0,
+            "rows": 0,
+            "ambiguous": false
+          },
+          "elapsed_ms": [
+            89.75729998201132,
+            0.7585000130347908,
+            0.48889999743551016,
+            0.3755000070668757,
+            0.3717999788932502
+          ],
+          "median_ms": 0.48889999743551016,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 0,
+            "pythonPeakBytes": 17715
+          },
+          "statements": [
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind",
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind"
+          ],
+          "response_bytes": 8,
+          "result": [
+            0,
+            0,
+            []
+          ]
+        },
+        "typical": {
+          "fixture": {
+            "symbols": 30,
+            "rows": 111,
+            "ambiguous": false
+          },
+          "elapsed_ms": [
+            5.6022999924607575,
+            2.3936000070534647,
+            2.1526000346057117,
+            2.016000042203814,
+            1.9966999534517527
+          ],
+          "median_ms": 2.1526000346057117,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 96,
+            "pythonPeakBytes": 289530
+          },
+          "statements": [
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind",
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind"
+          ],
+          "response_bytes": 126,
+          "result": [
+            30,
+            1314000,
+            [
+              {
+                "interval": "15m",
+                "bar_count": 384000
+              },
+              {
+                "interval": "1d",
+                "bar_count": 465000
+              },
+              {
+                "interval": "1m",
+                "bar_count": 465000
+              }
+            ]
+          ]
+        },
+        "large": {
+          "fixture": {
+            "symbols": 5000,
+            "rows": 18145,
+            "ambiguous": false
+          },
+          "elapsed_ms": [
+            437.74750002194196,
+            476.0512000066228,
+            490.454500017222,
+            424.6699999785051,
+            366.4238999481313
+          ],
+          "median_ms": 437.74750002194196,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 16000,
+            "pythonPeakBytes": 52575674
+          },
+          "statements": [
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind",
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind"
+          ],
+          "response_bytes": 147,
+          "result": [
+            5000,
+            35009000000,
+            [
+              {
+                "interval": "15m",
+                "bar_count": 10004000000
+              },
+              {
+                "interval": "1d",
+                "bar_count": 12502500000
+              },
+              {
+                "interval": "1m",
+                "bar_count": 12502500000
+              }
+            ]
+          ]
+        },
+        "ambiguous": {
+          "fixture": {
+            "symbols": 1000,
+            "rows": 6429,
+            "ambiguous": true
+          },
+          "elapsed_ms": [
+            111.2800000119023,
+            119.9557000072673,
+            119.16379997273907,
+            155.4125999682583,
+            117.03229998238385
+          ],
+          "median_ms": 119.16379997273907,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 6000,
+            "pythonPeakBytes": 19234198
+          },
+          "statements": [
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind",
+            "SELECT market_data_coverage_summaries.id, market_data_coverage_summaries.summary_key, market_data_coverage_summaries.source_kind, market_data_coverage_summaries.instrument_id, market_data_coverage_summaries.provider_id, market_data_coverage_summaries.series_id, market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.instrument_name, market_data_coverage_summaries.instrument_exchange, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind, market_data_coverage_summaries.bar_count, market_data_coverage_summaries.first_bar_time, market_data_coverage_summaries.last_bar_time, market_data_coverage_summaries.last_ingested_at, market_data_coverage_summaries.is_active, market_data_coverage_summaries.updated_at \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? ORDER BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval, market_data_coverage_summaries.provider_key, market_data_coverage_summaries.adjustment_kind"
+          ],
+          "response_bytes": 8,
+          "result": [
+            0,
+            0,
+            []
+          ]
+        }
+      }
+    },
+    "after": {
+      "engine": "SQLite memory",
+      "timing": "query + complete serialization + session close; native wall clock; no tracemalloc or ORM load observer inside timing",
+      "limitations": "not PostgreSQL query plan, production latency, P95, cache hit or CLI pipeline speedup",
+      "cases": {
+        "empty": {
+          "fixture": {
+            "symbols": 0,
+            "rows": 0,
+            "ambiguous": false
+          },
+          "elapsed_ms": [
+            73.66619998356327,
+            1.1047999723814428,
+            0.7056000176817179,
+            0.6730000022798777,
+            0.6924000335857272
+          ],
+          "median_ms": 0.7056000176817179,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 0,
+            "pythonPeakBytes": 29968
+          },
+          "statements": [
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval",
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval"
+          ],
+          "response_bytes": 8,
+          "result": [
+            0,
+            0,
+            []
+          ]
+        },
+        "typical": {
+          "fixture": {
+            "symbols": 30,
+            "rows": 111,
+            "ambiguous": false
+          },
+          "elapsed_ms": [
+            2.076299977488816,
+            0.8094999939203262,
+            0.7708999910391867,
+            1.2544000055640936,
+            0.866799964569509
+          ],
+          "median_ms": 0.866799964569509,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 0,
+            "pythonPeakBytes": 28560
+          },
+          "statements": [
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval",
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval"
+          ],
+          "response_bytes": 126,
+          "result": [
+            30,
+            1314000,
+            [
+              {
+                "interval": "15m",
+                "bar_count": 384000
+              },
+              {
+                "interval": "1d",
+                "bar_count": 465000
+              },
+              {
+                "interval": "1m",
+                "bar_count": 465000
+              }
+            ]
+          ]
+        },
+        "large": {
+          "fixture": {
+            "symbols": 5000,
+            "rows": 18145,
+            "ambiguous": false
+          },
+          "elapsed_ms": [
+            22.350400045979768,
+            20.23130003362894,
+            21.66710002347827,
+            21.769499988295138,
+            21.609999996144325
+          ],
+          "median_ms": 21.66710002347827,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 0,
+            "pythonPeakBytes": 29016
+          },
+          "statements": [
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval",
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval"
+          ],
+          "response_bytes": 147,
+          "result": [
+            5000,
+            35009000000,
+            [
+              {
+                "interval": "15m",
+                "bar_count": 10004000000
+              },
+              {
+                "interval": "1d",
+                "bar_count": 12502500000
+              },
+              {
+                "interval": "1m",
+                "bar_count": 12502500000
+              }
+            ]
+          ]
+        },
+        "ambiguous": {
+          "fixture": {
+            "symbols": 1000,
+            "rows": 6429,
+            "ambiguous": true
+          },
+          "elapsed_ms": [
+            8.437199983745813,
+            6.198899995069951,
+            5.570999986957759,
+            5.8868000051006675,
+            5.223900021519512
+          ],
+          "median_ms": 5.8868000051006675,
+          "sql_counts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagnosticOutsideTiming": {
+            "ormObjects": 0,
+            "pythonPeakBytes": 28992
+          },
+          "statements": [
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval",
+            "WITH eligible_backtest_coverages AS \n(SELECT market_data_coverage_summaries.instrument_symbol AS instrument_symbol, market_data_coverage_summaries.interval AS interval, max(market_data_coverage_summaries.bar_count) AS bar_count \nFROM market_data_coverage_summaries \nWHERE market_data_coverage_summaries.source_kind = ? AND market_data_coverage_summaries.is_active IS 1 AND market_data_coverage_summaries.provider_key = ? GROUP BY market_data_coverage_summaries.instrument_symbol, market_data_coverage_summaries.interval \nHAVING count(*) = ?)\n SELECT eligible_backtest_coverages.interval, sum(eligible_backtest_coverages.bar_count) AS bar_count, (SELECT count(distinct(eligible_backtest_coverages.instrument_symbol)) AS count_1 \nFROM eligible_backtest_coverages) AS symbol_count \nFROM eligible_backtest_coverages GROUP BY eligible_backtest_coverages.interval"
+          ],
+          "response_bytes": 8,
+          "result": [
+            0,
+            0,
+            []
+          ]
+        }
+      }
+    },
+    "completeResultsEqual": true,
+    "note": "statements contains last timed query and separate diagnostic query; sql_counts records only each timed run; SQLite memory is not the production query planner or FK write validation"
+  },
+  "postgresql": {
+    "engine": "PostgreSQL real database; same REPEATABLE READ + READ ONLY transaction",
+    "coverageRows": 10327,
+    "timings": {
+      "before": {
+        "samplesMs": [
+          407.3091000318527,
+          310.348300030455,
+          505.3790000383742,
+          270.8163000061177,
+          424.02030003722757
+        ],
+        "medianMs": 407.3091000318527,
+        "result": [
+          8612,
+          38093523,
+          [
+            {
+              "interval": "15m",
+              "bar_count": 1227527
+            },
+            {
+              "interval": "1d",
+              "bar_count": 34998326
+            },
+            {
+              "interval": "1m",
+              "bar_count": 1867670
+            }
+          ]
+        ]
+      },
+      "after": {
+        "samplesMs": [
+          43.12329995445907,
+          39.864899998065084,
+          35.54499999154359,
+          38.69479999411851,
+          37.13929996592924
+        ],
+        "medianMs": 38.69479999411851,
+        "result": [
+          8612,
+          38093523,
+          [
+            {
+              "interval": "15m",
+              "bar_count": 1227527
+            },
+            {
+              "interval": "1d",
+              "bar_count": 34998326
+            },
+            {
+              "interval": "1m",
+              "bar_count": 1867670
+            }
+          ]
+        ]
+      },
+      "after-recheck": {
+        "samplesMs": [
+          36.76360001554713,
+          37.00020001269877,
+          36.01009998237714,
+          36.24250000575557,
+          37.999400054104626
+        ],
+        "medianMs": 36.76360001554713,
+        "result": [
+          8612,
+          38093523,
+          [
+            {
+              "interval": "15m",
+              "bar_count": 1227527
+            },
+            {
+              "interval": "1d",
+              "bar_count": 34998326
+            },
+            {
+              "interval": "1m",
+              "bar_count": 1867670
+            }
+          ]
+        ]
+      },
+      "before-recheck": {
+        "samplesMs": [
+          420.13320000842214,
+          387.3382000019774,
+          511.8430000147782,
+          283.52880000602454,
+          447.01800000621006
+        ],
+        "medianMs": 420.13320000842214,
+        "result": [
+          8612,
+          38093523,
+          [
+            {
+              "interval": "15m",
+              "bar_count": 1227527
+            },
+            {
+              "interval": "1d",
+              "bar_count": 34998326
+            },
+            {
+              "interval": "1m",
+              "bar_count": 1867670
+            }
+          ]
+        ]
+      }
+    },
+    "clock": "2026-10-26T01:01:41.315315+00:00",
+    "runtimeReconcile": "bypassed maintenance writes only",
+    "macro": "read existing catalog directly; bypassed ensure + commit; same real macro summary for both",
+    "responses": {
+      "overview": {
+        "equal": true,
+        "bytes": 2170,
+        "sha256": "29bc492143dd119e8c73aec6c8d173961e31ab16f2228bd315bb8fa7234db7fc"
+      },
+      "repositoryPage": {
+        "equal": true,
+        "bytes": 248449,
+        "sha256": "e106690f74b5ff9a1078a9a5ba2c38cf850bc68db6ad41b7fa8ee97d56bf73c9"
+      },
+      "servicePage": {
+        "equal": true,
+        "bytes": 4019090,
+        "sha256": "fe25b316b441d58df034f14905c650bf38e8f4572244f67a02f54a921606c4bb"
+      },
+      "compact": {
+        "equal": true,
+        "bytes": 512806,
+        "sha256": "5a17ec57432a9c01d5981404d573222052927f362958f9b693a19e59d47231e0"
+      },
+      "full": {
+        "equal": true,
+        "bytes": 651855,
+        "sha256": "98c90e0b3ad500ce3102cfa32d46f7288f321e61f2072eadb251969701b86c10"
+      },
+      "shell": {
+        "equal": true,
+        "bytes": 44809,
+        "sha256": "f6a98b194b84acc4c6e78acca4d13a93c53f8f56836378b6ca238815c9d1dce8"
+      }
+    },
+    "originalHelperSha256": "7366bbf9996885adca3551b3e83d9e5bdf4e3893269dc80603949d6baf6f87bb"
+  },
+  "layout": {
+    "frontend": "unchanged 2653d214 source; existing production build pR1uploq5prsOc9ZqjNyr at 3026",
+    "method": "real before/after six-payload snapshot replay; other APIs fixed fixtures; unknown API fails closed; no business DB writes; Date fixed to transaction clock with native timers; 1600/390 x1000; four market modes, two backtest modes, home and dashboard; fonts and native Segmented transitions settled",
+    "states": {
+      "1600-/market-data": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "a24a1c3351a4bd3933db1c794edf95a19e8e49097a217913d2e84130be676a3c"
+          },
+          "single": {
+            "equal": true,
+            "sha256": "3a5cc201a4e811e53135c17ee0c1b5c868dd00f3c55bad0379d55002ad834b39"
+          },
+          "market": {
+            "equal": true,
+            "sha256": "04db884829e94539be81452d956d014b9e38bc1b2061066e44ee1b06d6f4de24"
+          },
+          "macro": {
+            "equal": true,
+            "sha256": "d263d00ed2587b8dd3d91f55a306ebb85f639705dbd624db821db7f805d30be5"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/market-data/coverages": [
+            {
+              "status": 200,
+              "bytes": 3512513,
+              "sha256": "b081ba7ce62daa20d49c2f7b1e9027e17762c155c701359d1a667c697db19d9d"
+            }
+          ],
+          "GET /api/market-data/market-tickers?market=US&interval=1d&lookback=20&page=1&page_size=10": [
+            {
+              "status": 200,
+              "bytes": 52,
+              "sha256": "8125fdd89181fb63e0025fda8151ad74f162551a192477fafc42027a1474035c"
+            }
+          ],
+          "GET /api/market-data/market-universe/freshness?market=all": [
+            {
+              "status": 200,
+              "bytes": 444,
+              "sha256": "102652b8364a5e5a94ffc3dfd7359bbfeaaee60fc3f169e573ca479513f4feaf"
+            }
+          ],
+          "GET /api/market-data/page-summary": [
+            {
+              "status": 200,
+              "bytes": 3742747,
+              "sha256": "8503a4c73f1337961744d6289560d1f65e639fc6f734e8a0fa55d1839ae691ab"
+            }
+          ],
+          "GET /api/market-data/sync-options": [
+            {
+              "status": 200,
+              "bytes": 1163,
+              "sha256": "8110b3b3e1c96ea6d29b424435d1d5b77ff65c55fd0559b492428da2e4e7fd2d"
+            }
+          ],
+          "GET /api/symbol-pools/nasdaq_100": [
+            {
+              "status": 200,
+              "bytes": 776,
+              "sha256": "b207ed496a4cb6a47ff20ccb635628385293d7651f89d7ea4047bbfb26826a8b"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/market-data/page-summary": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/market-data/sync-options": 1,
+            "GET /api/market-data/market-tickers?market=US&interval=1d&lookback=20&page=1&page_size=10": 1,
+            "GET /api/symbol-pools/nasdaq_100": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1
+          },
+          "after": {
+            "GET /api/market-data/page-summary": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/market-data/sync-options": 1,
+            "GET /api/market-data/market-tickers?market=US&interval=1d&lookback=20&page=1&page_size=10": 1,
+            "GET /api/symbol-pools/nasdaq_100": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "single": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "market": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "macro": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_"
+            ]
+          },
+          "after": {
+            "default": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "single": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "market": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "macro": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "1600-/backtests": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "2534b0ad10c32a2d4e8c5d3431b6f11eef2cbca26997befffa880ce357df23e9"
+          },
+          "batch": {
+            "equal": true,
+            "sha256": "33454a38e236b8b45539ac9d4a49f7d6d3da53f779cbd01cd3d890ea43c3b976"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/backtests/summary": [
+            {
+              "status": 200,
+              "bytes": 545,
+              "sha256": "24bad8b88e0604bc4505c2bee55ee295503458572fafba8fb6f9f35801982db4"
+            }
+          ],
+          "GET /api/backtests?limit=100": [
+            {
+              "status": 200,
+              "bytes": 1668,
+              "sha256": "05bc51cc693d1e243c287df22e3b919d96d85a7eb1113d1fb7f6e73af389df71"
+            }
+          ],
+          "GET /api/market-data/coverages": [
+            {
+              "status": 200,
+              "bytes": 3512513,
+              "sha256": "b081ba7ce62daa20d49c2f7b1e9027e17762c155c701359d1a667c697db19d9d"
+            }
+          ],
+          "GET /api/market-data/market-universe/freshness?market=all": [
+            {
+              "status": 200,
+              "bytes": 444,
+              "sha256": "102652b8364a5e5a94ffc3dfd7359bbfeaaee60fc3f169e573ca479513f4feaf"
+            }
+          ],
+          "GET /api/market-data/market-universe?market=HK&limit=200": [
+            {
+              "status": 200,
+              "bytes": 149,
+              "sha256": "79d4cb61db019cad3f71ed9a2f8480c98a1f87820dba001de9b905309629faa9"
+            }
+          ],
+          "GET /api/market-data/overview": [
+            {
+              "status": 200,
+              "bytes": 2076,
+              "sha256": "36f600681a4419a5d51a4bff9556a0211c165428935f7798cb096c103fb340b5"
+            }
+          ],
+          "GET /api/market-data/signals/catalog": [
+            {
+              "status": 200,
+              "bytes": 556,
+              "sha256": "e0780add97bd7baf68799698ca4bc9804f038586d01846ca83edc9ec116b18f1"
+            }
+          ],
+          "GET /api/strategies/capabilities": [
+            {
+              "status": 200,
+              "bytes": 1667,
+              "sha256": "eccf85e806370c470be5f9c771d099502bfefdf93d5ec20246b38a9fc8baf4c4"
+            }
+          ],
+          "GET /api/symbol-pools": [
+            {
+              "status": 200,
+              "bytes": 435,
+              "sha256": "74fe903e945b96a77473d2efc3fc11de1b35c94529c15f42354a3d7dc2a5d249"
+            }
+          ],
+          "GET /api/templates?active_only=true": [
+            {
+              "status": 200,
+              "bytes": 12651,
+              "sha256": "38638dec314c8a7cc0417a9f2068af0613600a5c427580018ea4524fe844cd63"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/market-data/overview": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/templates?active_only=true": 1,
+            "GET /api/strategies/capabilities": 1,
+            "GET /api/market-data/signals/catalog": 1,
+            "GET /api/backtests?limit=100": 1,
+            "GET /api/backtests/summary": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1,
+            "GET /api/symbol-pools": 1,
+            "GET /api/market-data/market-universe?market=HK&limit=200": 1
+          },
+          "after": {
+            "GET /api/market-data/overview": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/templates?active_only=true": 1,
+            "GET /api/strategies/capabilities": 1,
+            "GET /api/market-data/signals/catalog": 1,
+            "GET /api/backtests?limit=100": 1,
+            "GET /api/backtests/summary": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1,
+            "GET /api/symbol-pools": 1,
+            "GET /api/market-data/market-universe?market=HK&limit=200": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "batch": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "after": {
+            "default": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "batch": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "equal": true
+        }
+      },
+      "1600-/": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "323b3e3aefc7f515013042e0ba8661024b3397045f63f4b62e52136dadd8ac85"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+            {
+              "status": 200,
+              "bytes": 42313,
+              "sha256": "a435ad6f8013736babbbacd3a10fcbbee5d44a11fc52120bab58bdfcfd871e97"
+            }
+          ],
+          "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+            {
+              "status": 200,
+              "bytes": 528,
+              "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+            }
+          ],
+          "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+            {
+              "status": 200,
+              "bytes": 456096,
+              "sha256": "988cf4ca4250cb5743888c0577ed6791866aedce94ba69cf89250ea89dd8376a"
+            }
+          ],
+          "POST /api/principal/portfolio/snapshot": [
+            {
+              "status": 200,
+              "bytes": 328,
+              "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          },
+          "after": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              null
+            ]
+          },
+          "after": {
+            "default": [
+              null
+            ]
+          },
+          "equal": true
+        }
+      },
+      "1600-/dashboard": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "323b3e3aefc7f515013042e0ba8661024b3397045f63f4b62e52136dadd8ac85"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+            {
+              "status": 200,
+              "bytes": 42313,
+              "sha256": "a435ad6f8013736babbbacd3a10fcbbee5d44a11fc52120bab58bdfcfd871e97"
+            }
+          ],
+          "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+            {
+              "status": 200,
+              "bytes": 528,
+              "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+            }
+          ],
+          "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+            {
+              "status": 200,
+              "bytes": 456096,
+              "sha256": "988cf4ca4250cb5743888c0577ed6791866aedce94ba69cf89250ea89dd8376a"
+            }
+          ],
+          "POST /api/principal/portfolio/snapshot": [
+            {
+              "status": 200,
+              "bytes": 328,
+              "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          },
+          "after": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              null
+            ]
+          },
+          "after": {
+            "default": [
+              null
+            ]
+          },
+          "equal": true
+        }
+      },
+      "390-/market-data": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "50199f3bb84680806e8a84e5053e925647abc844b04692ec6c81681ced964746"
+          },
+          "single": {
+            "equal": true,
+            "sha256": "1028ff7877aff4fe6fcb81db6eaca4fb0c39bdea95016471b58da8d8adcde3c5"
+          },
+          "market": {
+            "equal": true,
+            "sha256": "9871710d7c5ebdba45d1e0d62ab1c78cdcf7a2f24cd220dad85abeab38bff2e5"
+          },
+          "macro": {
+            "equal": true,
+            "sha256": "7381dee458f54747123702469e9335cb6a2096f4854053519c2a336b4bb8e56b"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/market-data/coverages": [
+            {
+              "status": 200,
+              "bytes": 3512513,
+              "sha256": "b081ba7ce62daa20d49c2f7b1e9027e17762c155c701359d1a667c697db19d9d"
+            }
+          ],
+          "GET /api/market-data/market-tickers?market=US&interval=1d&lookback=20&page=1&page_size=10": [
+            {
+              "status": 200,
+              "bytes": 52,
+              "sha256": "8125fdd89181fb63e0025fda8151ad74f162551a192477fafc42027a1474035c"
+            }
+          ],
+          "GET /api/market-data/market-universe/freshness?market=all": [
+            {
+              "status": 200,
+              "bytes": 444,
+              "sha256": "102652b8364a5e5a94ffc3dfd7359bbfeaaee60fc3f169e573ca479513f4feaf"
+            }
+          ],
+          "GET /api/market-data/page-summary": [
+            {
+              "status": 200,
+              "bytes": 3742747,
+              "sha256": "8503a4c73f1337961744d6289560d1f65e639fc6f734e8a0fa55d1839ae691ab"
+            }
+          ],
+          "GET /api/market-data/sync-options": [
+            {
+              "status": 200,
+              "bytes": 1163,
+              "sha256": "8110b3b3e1c96ea6d29b424435d1d5b77ff65c55fd0559b492428da2e4e7fd2d"
+            }
+          ],
+          "GET /api/symbol-pools/nasdaq_100": [
+            {
+              "status": 200,
+              "bytes": 776,
+              "sha256": "b207ed496a4cb6a47ff20ccb635628385293d7651f89d7ea4047bbfb26826a8b"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/market-data/page-summary": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/market-data/sync-options": 1,
+            "GET /api/market-data/market-tickers?market=US&interval=1d&lookback=20&page=1&page_size=10": 1,
+            "GET /api/symbol-pools/nasdaq_100": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1
+          },
+          "after": {
+            "GET /api/market-data/page-summary": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/market-data/sync-options": 1,
+            "GET /api/market-data/market-tickers?market=US&interval=1d&lookback=20&page=1&page_size=10": 1,
+            "GET /api/symbol-pools/nasdaq_100": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "single": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "market": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "macro": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_"
+            ]
+          },
+          "after": {
+            "default": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "single": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "market": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              null
+            ],
+            "macro": [
+              "_r_0_",
+              "_r_0_",
+              "_r_0_",
+              "_r_0_"
+            ]
+          },
+          "equal": true
+        }
+      },
+      "390-/backtests": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "49ad67301e87e2e13169225362a40eccebfb7d81da91eab795e41da16a8e4183"
+          },
+          "batch": {
+            "equal": true,
+            "sha256": "97d772ba903554153839280538537c9bf0310aa0aafddff6ef6a5c76ebe852a6"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/backtests/summary": [
+            {
+              "status": 200,
+              "bytes": 545,
+              "sha256": "24bad8b88e0604bc4505c2bee55ee295503458572fafba8fb6f9f35801982db4"
+            }
+          ],
+          "GET /api/backtests?limit=100": [
+            {
+              "status": 200,
+              "bytes": 1668,
+              "sha256": "05bc51cc693d1e243c287df22e3b919d96d85a7eb1113d1fb7f6e73af389df71"
+            }
+          ],
+          "GET /api/market-data/coverages": [
+            {
+              "status": 200,
+              "bytes": 3512513,
+              "sha256": "b081ba7ce62daa20d49c2f7b1e9027e17762c155c701359d1a667c697db19d9d"
+            }
+          ],
+          "GET /api/market-data/market-universe/freshness?market=all": [
+            {
+              "status": 200,
+              "bytes": 444,
+              "sha256": "102652b8364a5e5a94ffc3dfd7359bbfeaaee60fc3f169e573ca479513f4feaf"
+            }
+          ],
+          "GET /api/market-data/market-universe?market=HK&limit=200": [
+            {
+              "status": 200,
+              "bytes": 149,
+              "sha256": "79d4cb61db019cad3f71ed9a2f8480c98a1f87820dba001de9b905309629faa9"
+            }
+          ],
+          "GET /api/market-data/overview": [
+            {
+              "status": 200,
+              "bytes": 2076,
+              "sha256": "36f600681a4419a5d51a4bff9556a0211c165428935f7798cb096c103fb340b5"
+            }
+          ],
+          "GET /api/market-data/signals/catalog": [
+            {
+              "status": 200,
+              "bytes": 556,
+              "sha256": "e0780add97bd7baf68799698ca4bc9804f038586d01846ca83edc9ec116b18f1"
+            }
+          ],
+          "GET /api/strategies/capabilities": [
+            {
+              "status": 200,
+              "bytes": 1667,
+              "sha256": "eccf85e806370c470be5f9c771d099502bfefdf93d5ec20246b38a9fc8baf4c4"
+            }
+          ],
+          "GET /api/symbol-pools": [
+            {
+              "status": 200,
+              "bytes": 435,
+              "sha256": "74fe903e945b96a77473d2efc3fc11de1b35c94529c15f42354a3d7dc2a5d249"
+            }
+          ],
+          "GET /api/templates?active_only=true": [
+            {
+              "status": 200,
+              "bytes": 12651,
+              "sha256": "38638dec314c8a7cc0417a9f2068af0613600a5c427580018ea4524fe844cd63"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/market-data/overview": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/templates?active_only=true": 1,
+            "GET /api/strategies/capabilities": 1,
+            "GET /api/market-data/signals/catalog": 1,
+            "GET /api/backtests?limit=100": 1,
+            "GET /api/backtests/summary": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1,
+            "GET /api/symbol-pools": 1,
+            "GET /api/market-data/market-universe?market=HK&limit=200": 1
+          },
+          "after": {
+            "GET /api/market-data/overview": 1,
+            "GET /api/market-data/coverages": 1,
+            "GET /api/templates?active_only=true": 1,
+            "GET /api/strategies/capabilities": 1,
+            "GET /api/market-data/signals/catalog": 1,
+            "GET /api/backtests?limit=100": 1,
+            "GET /api/backtests/summary": 1,
+            "GET /api/market-data/market-universe/freshness?market=all": 1,
+            "GET /api/symbol-pools": 1,
+            "GET /api/market-data/market-universe?market=HK&limit=200": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "batch": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "after": {
+            "default": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "batch": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "equal": true
+        }
+      },
+      "390-/": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "dcf9f63e1c66659eabef156b4710e608769354f2f94acd5c5278d539358b3fdc"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+            {
+              "status": 200,
+              "bytes": 42313,
+              "sha256": "a435ad6f8013736babbbacd3a10fcbbee5d44a11fc52120bab58bdfcfd871e97"
+            }
+          ],
+          "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+            {
+              "status": 200,
+              "bytes": 528,
+              "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+            }
+          ],
+          "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+            {
+              "status": 200,
+              "bytes": 456096,
+              "sha256": "988cf4ca4250cb5743888c0577ed6791866aedce94ba69cf89250ea89dd8376a"
+            }
+          ],
+          "POST /api/principal/portfolio/snapshot": [
+            {
+              "status": 200,
+              "bytes": 328,
+              "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          },
+          "after": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              null
+            ]
+          },
+          "after": {
+            "default": [
+              null
+            ]
+          },
+          "equal": true
+        }
+      },
+      "390-/dashboard": {
+        "modeStates": {
+          "default": {
+            "equal": true,
+            "sha256": "dcf9f63e1c66659eabef156b4710e608769354f2f94acd5c5278d539358b3fdc"
+          }
+        },
+        "completeApiSignatures": {
+          "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": [
+            {
+              "status": 200,
+              "bytes": 42313,
+              "sha256": "a435ad6f8013736babbbacd3a10fcbbee5d44a11fc52120bab58bdfcfd871e97"
+            }
+          ],
+          "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": [
+            {
+              "status": 200,
+              "bytes": 528,
+              "sha256": "b21a22e8336d7ddf1b994a4b84a790f229d16cc7d647c9691d5a38ce69c011f7"
+            }
+          ],
+          "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": [
+            {
+              "status": 200,
+              "bytes": 456096,
+              "sha256": "988cf4ca4250cb5743888c0577ed6791866aedce94ba69cf89250ea89dd8376a"
+            }
+          ],
+          "POST /api/principal/portfolio/snapshot": [
+            {
+              "status": 200,
+              "bytes": 328,
+              "sha256": "b49fef23d752250cb9baa10ce3ddcb14985a70f5616b827e8bf0650ef939b5f7"
+            }
+          ]
+        },
+        "requestCounts": {
+          "before": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          },
+          "after": {
+            "GET /api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true": 1,
+            "GET /api/signals/recent-buys?days=20&sort_by=direction_return_pct&sort_order=desc&signal_key=ema_cross_20_100": 1,
+            "GET /api/dashboard/snapshot?job_limit=12&report_limit=12": 1,
+            "POST /api/principal/portfolio/snapshot": 1
+          }
+        },
+        "inputNames": {
+          "before": {
+            "default": [
+              null
+            ]
+          },
+          "after": {
+            "default": [
+              null
+            ]
+          },
+          "equal": true
+        }
+      }
+    },
+    "images": {
+      "1600-backtests-batch.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1798400,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-backtests-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 3625600,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-dashboard-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1670400,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-home-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1670400,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-market-data-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 3556800,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-market-data-macro.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 3475200,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-market-data-market.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 3556800,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "1600-market-data-single.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 3467200,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-backtests-batch.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 710580,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-backtests-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1629030,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-dashboard-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 758550,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-home-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 758550,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-market-data-default.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1563120,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-market-data-macro.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1505010,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-market-data-market.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1531920,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      },
+      "390-market-data-single.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1513980,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0,
+        "fileIdentical": true
+      }
+    },
+    "masks": false,
+    "fileIdentical": 16,
+    "maxChannelDelta": 0
+  },
+  "tests": {
+    "newBefore": {
+      "passed": 14,
+      "failed": 2,
+      "log": "coverage-totals-tests-before.log"
+    },
+    "newAfter": {
+      "passed": 16,
+      "failed": 0,
+      "log": "coverage-totals-tests-after.log"
+    },
+    "relatedBackend": {
+      "passed": 199,
+      "failed": 0,
+      "log": "coverage-totals-related.log",
+      "subtestsPassed": 16
+    },
+    "frontendSmokePassed": 29,
+    "frontendUnitPassed": 140,
+    "nodeSyntax": true,
+    "jsonSyntax": true,
+    "gitDiffCheck": true
+  },
+  "corrections": [
+    "Two pre-existing FakeSession cases now mock the aggregate boundary instead of the full-detail reader; existing output assertions retained; actual SQL tested independently.",
+    "Initial browser sampler used exact tab name despite its description; changed to existing partial accessible-name locator, then reran both complete capture sets; initial failure retained."
+  ],
+  "limits": [
+    "No full-site 500ms acceptance claim; previous recorded gate instability remains.",
+    "Timing is aggregate + serialization + session close, not whole HTTP/page latency or P95; real DB still running user workers.",
+    "Real complete snapshot comparison bypassed runtime reconciliation writes and macro ensure/commit; existing macro catalog and original macro summary used for both sides.",
+    "Full coverage serialization and roughly 4MB service page summary remain; full details reader is unchanged.",
+    "User 3000/8000 services were not restarted; updated backend code takes effect on next normal restart.",
+    "User requested stopping after this function; remaining site modules are paused."
+  ]
+}

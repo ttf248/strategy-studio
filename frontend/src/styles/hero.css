@@ -1,0 +1,336 @@
+/* =========================================================
+   hero.css · 页面 Hero 体系
+   所有页面顶部品牌区统一为 page-hero + wb-hero-* + page-hero-pill
+   H1 字号统一为 --text-display (32px)
+   ========================================================= */
+
+/* —— Page Hero · 主区 + 右侧边栏（可选） —————————— */
+
+.page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+  gap: var(--s-3);
+  align-items: stretch;
+  padding: var(--s-4) 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+/* 无右侧边栏时 PageHero 占满整行 */
+.page-hero--no-side {
+  grid-template-columns: 1fr;
+}
+
+/* Dashboard 紧凑变体 */
+.page-hero.is-dashboard {
+  padding: 14px 20px 12px;
+  gap: 10px;
+}
+
+.page-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.page-hero-main-supplement {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.page-hero-actions {
+  margin-top: auto;
+}
+
+/* 紧凑按钮组：把次要入口压成 30px 高的图标按钮 */
+.page-hero-actions--compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-hero-actions--compact .ant-btn {
+  height: 30px;
+  padding: 0 11px;
+  font-size: var(--text-body-sm);
+  font-weight: 650;
+}
+
+.page-hero-actions--compact .ant-btn.ant-btn-icon-only {
+  width: 30px;
+  padding: 0;
+}
+
+/* —— Hero Copy 文字骨架 ————————————————————————— */
+
+.wb-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.wb-kicker {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wb-page-title {
+  margin: 0;
+  color: var(--ink-4);
+  font-size: var(--text-meta);
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wb-hero-statement {
+  color: var(--ink-1);
+  font-size: var(--text-display);
+  line-height: 40px;
+  font-weight: 760;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+.wb-hero-copy p {
+  margin: 0;
+  color: var(--ink-3);
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* 稳定副标题 */
+.wb-hero-copy p.wb-hero-subtitle {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 600;
+  max-width: 620px;
+}
+
+/* 动态 meta 行 */
+.wb-hero-copy p.wb-hero-meta {
+  color: var(--ink-3);
+  font-size: var(--text-body-sm);
+  line-height: 19px;
+  max-width: 560px;
+}
+
+/* —— Meta Pills 行 ——————————————————————————————— */
+
+.page-hero-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.page-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+  line-height: 16px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.page-hero-pill strong {
+  color: var(--ink-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-hero-pill.is-accent {
+  background: var(--brand-soft);
+  border-color: var(--brand-border-soft);
+  color: var(--brand-ink);
+}
+
+.page-hero-pill.is-accent strong { color: var(--brand-ink); }
+
+.page-hero-pill .anticon { font-size: 12px; }
+
+/* —— Meta Pills 分组分隔线 ————————————————————————————
+   在视觉上把多个 pill 切成几组（例：任务状态 / 数据底盘 / 最近终态），
+   比图标差异更易被扫读，但只占 1px 不会破坏暖米系节奏。 */
+.page-hero-pills-divider {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  align-self: center;
+  background: var(--line-soft);
+  margin: 0 2px;
+}
+
+/* —— Page Hero Side Card · 右侧边栏卡 ——————————— */
+
+.page-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.page-hero-side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 100%;
+  padding: 14px 16px;
+  border-radius: var(--r-4);
+  border: 1px solid var(--brand-border-soft);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+/* 把 .page-hero-side-card 从 column 翻成 row：用于顶栏下方的横向状态条
+   （如 platform 页的"运维状态总览"）。原写法是 section 上挂 inline 样式
+   覆写 flexDirection / flexWrap / alignItems / gap，跨文件复用时需要复制
+   一遍，提到 .is-row 修饰类里更易维护。 */
+.page-hero-side-card.is-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* is-row 容器内"固定宽度"子元素：不 grow/shrink，只用自然尺寸。
+   用于 head、pills 这类只占内容宽度的元素；避免在父容器拉宽时被强行拉伸。 */
+.page-hero-side-card.is-row > .is-fixed,
+.page-hero-side-card.is-row > .page-hero-side-head,
+.page-hero-side-card.is-row > .pf-hero-pills {
+  flex: 0 0 auto;
+}
+
+/* is-row 容器内的 metrics 块：flex grow 撑满剩余空间，最小 280px；
+   行列间距 4/16，区别于父容器的 12/20 默认 gap。 */
+.page-hero-side-card.is-row .is-row-metrics {
+  flex: 1 1 280px;
+  min-width: 280px;
+  gap: 4px 16px;
+}
+
+.page-hero-side-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.page-hero-side-head strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 720;
+}
+
+.page-hero-side-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.page-hero-side-copy span,
+.page-hero-side-copy p,
+.page-hero-side-head span {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.page-hero-side-copy strong {
+  color: var(--ink-1);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 720;
+}
+
+.page-hero-side-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.page-hero-side-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 9px;
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+}
+
+.page-hero-side-metrics span {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.page-hero-side-metrics strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 720;
+}
+
+.page-hero-side-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.page-hero-side-link {
+  color: var(--brand-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  text-decoration: none;
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  transition: background 140ms ease;
+}
+
+.page-hero-side-link:hover { background: var(--brand-tint-3); }
+
+/* 页头断点属于共享组件，直接打开与客户端跨页导航使用相同布局。 */
+@media (max-width: 1279px) {
+  .page-hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 780px) {
+  .page-hero,
+  .page-hero-side-metrics {
+    grid-template-columns: 1fr;
+  }
+}

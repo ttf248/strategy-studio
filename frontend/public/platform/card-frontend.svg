@@ -1,0 +1,26 @@
+<!--
+  Lucide "globe" icon (MIT License) — 用于"前端状态" KPI 卡片头图标。
+  联网下载来源：https://github.com/lucide-icons/lucide/blob/main/icons/globe.svg
+  设计稿 ui/运行维护.png 中"前端状态"图标是带经纬线的地球（圆 + 中央经线 + 赤道 + 两侧经线弧），
+  替换之前的 device-desktop 显示器，更贴近设计稿像素。
+  原始图标用 currentColor，作为 <img> 加载时不继承外层 CSS，
+  这里把 stroke 硬编码为品牌色 #2f6b57，与其他 KPI 卡 SVG 保持一致。
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="28"
+  height="28"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#2f6b57"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M3 12h18" />
+  <path d="M12 3a14 14 0 0 1 0 18" />
+  <path d="M12 3a14 14 0 0 0 0 18" />
+</svg>

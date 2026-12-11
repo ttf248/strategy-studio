@@ -1,0 +1,37 @@
+{
+    "python.testing.pytestArgs": [
+        "."
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "terminal.integrated.defaultProfile.windows": "PowerShell -NoProfile",
+    "terminal.integrated.automationProfile.windows": {
+        "source": "PowerShell",
+        "args": [
+            "-NoProfile"
+        ]
+    },
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/.venv/**": true,
+        "**/frontend/.next/**": true,
+        "**/frontend/node_modules/**": true,
+        "**/outputs/**": true,
+        "**/reports/**": true,
+        "**/strategy_studio/logs/**": true,
+        "**/data/**": true,
+        "**/dist/**": true
+    },
+    "search.exclude": {
+        "**/.venv/**": true,
+        "**/frontend/.next/**": true,
+        "**/frontend/node_modules/**": true,
+        "**/outputs/**": true,
+        "**/reports/**": true,
+        "**/strategy_studio/logs/**": true,
+        "**/data/**": true,
+        "**/dist/**": true
+    },
+    "typescript.tsserver.experimental.enableProjectDiagnostics": false
+}

@@ -1,0 +1,2025 @@
+{
+  "production_source_commit": "76ec517d",
+  "collector_sha256": "c0d216d351774bf9989e2202cfbdcb5c03538df11b80b95729ed7d4fc1281b36",
+  "production_frontend": "3016 / frontend-preset-after; 176 source files verified",
+  "default_run": {
+    "recording": "原trace与video retain-on-failure",
+    "routes": [
+      {
+        "path": "/",
+        "elapsedSamples": [
+          203,
+          112,
+          132
+        ],
+        "medianElapsedMs": 132,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          }
+        ]
+      },
+      {
+        "path": "/dashboard",
+        "elapsedSamples": [
+          145,
+          231,
+          480
+        ],
+        "medianElapsedMs": 231,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/workbench/snapshot?coverage_limit=1&job_limit=12&report_limit=12&template_limit=1&compact=true",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 25,
+                "startedAt": 1792942641013
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/workbench/snapshot": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 25
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/signals",
+        "elapsedSamples": [
+          176,
+          488,
+          536
+        ],
+        "medianElapsedMs": 488,
+        "budgetMs": 500,
+        "apiBudget": 3,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/signals/segments/options",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 30,
+                "startedAt": 1792942642521
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/signals/segments/options": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 30
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/market-data",
+        "elapsedSamples": [
+          562,
+          507,
+          400
+        ],
+        "medianElapsedMs": 507,
+        "budgetMs": 500,
+        "apiBudget": 2,
+        "apiSamples": [
+          {
+            "requests": [
+              {
+                "path": "/api/market-data/page-summary",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 19,
+                "startedAt": 1792942643052
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/market-data/page-summary": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 19
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/market-data/page-summary",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 22,
+                "startedAt": 1792942643638
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/market-data/page-summary": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 22
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/market-data/page-summary",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 22,
+                "startedAt": 1792942644300
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/market-data/page-summary": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 22
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/backtests",
+        "elapsedSamples": [
+          610,
+          544,
+          573
+        ],
+        "medianElapsedMs": 573,
+        "budgetMs": 500,
+        "apiBudget": 2,
+        "apiSamples": [
+          {
+            "requests": [
+              {
+                "path": "/api/market-data/overview",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 35,
+                "startedAt": 1792942645205
+              },
+              {
+                "path": "/api/market-data/coverages",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 35,
+                "startedAt": 1792942645205
+              }
+            ],
+            "totalCount": 2,
+            "slowCount": 0,
+            "byPath": {
+              "/api/market-data/overview": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 35
+              },
+              "/api/market-data/coverages": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 35
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/market-data/overview",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 52,
+                "startedAt": 1792942645941
+              },
+              {
+                "path": "/api/market-data/coverages",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 52,
+                "startedAt": 1792942645941
+              }
+            ],
+            "totalCount": 2,
+            "slowCount": 0,
+            "byPath": {
+              "/api/market-data/overview": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 52
+              },
+              "/api/market-data/coverages": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 52
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/market-data/overview",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 40,
+                "startedAt": 1792942646653
+              },
+              {
+                "path": "/api/market-data/coverages",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 39,
+                "startedAt": 1792942646654
+              }
+            ],
+            "totalCount": 2,
+            "slowCount": 0,
+            "byPath": {
+              "/api/market-data/overview": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 40
+              },
+              "/api/market-data/coverages": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 39
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/experiments",
+        "elapsedSamples": [
+          140,
+          179,
+          576
+        ],
+        "medianElapsedMs": 179,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/experiments?limit=50",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 35,
+                "startedAt": 1792942647952
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/experiments": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 35
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/reports",
+        "elapsedSamples": [
+          421,
+          493,
+          432
+        ],
+        "medianElapsedMs": 432,
+        "budgetMs": 500,
+        "apiBudget": 2,
+        "apiSamples": [
+          {
+            "requests": [
+              {
+                "path": "/api/reports?limit=200",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 20,
+                "startedAt": 1792942648365
+              },
+              {
+                "path": "/api/reports/summary",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 21,
+                "startedAt": 1792942648366
+              }
+            ],
+            "totalCount": 2,
+            "slowCount": 0,
+            "byPath": {
+              "/api/reports": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 20
+              },
+              "/api/reports/summary": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 21
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/reports?limit=200",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 17,
+                "startedAt": 1792942648942
+              },
+              {
+                "path": "/api/reports/summary",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 16,
+                "startedAt": 1792942648943
+              }
+            ],
+            "totalCount": 2,
+            "slowCount": 0,
+            "byPath": {
+              "/api/reports": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 17
+              },
+              "/api/reports/summary": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 16
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/reports?limit=200",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 15,
+                "startedAt": 1792942649450
+              },
+              {
+                "path": "/api/reports/summary",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 15,
+                "startedAt": 1792942649451
+              }
+            ],
+            "totalCount": 2,
+            "slowCount": 0,
+            "byPath": {
+              "/api/reports": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 15
+              },
+              "/api/reports/summary": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/reports/7",
+        "elapsedSamples": [
+          487,
+          616,
+          398
+        ],
+        "medianElapsedMs": 487,
+        "budgetMs": 500,
+        "apiBudget": 2,
+        "apiSamples": [
+          {
+            "requests": [
+              {
+                "path": "/api/reports/7",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 19,
+                "startedAt": 1792942649976
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/reports/7": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 19
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/reports/7",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 7,
+                "startedAt": 1792942650821
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/reports/7": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 7
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/reports/7",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 6,
+                "startedAt": 1792942651365
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/reports/7": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/reports/batches/1",
+        "elapsedSamples": [
+          357,
+          366,
+          394
+        ],
+        "medianElapsedMs": 366,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "requests": [
+              {
+                "path": "/api/report-batches/1",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 20,
+                "startedAt": 1792942651887
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/report-batches/1": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 20
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/report-batches/1",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 8,
+                "startedAt": 1792942652360
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/report-batches/1": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 8
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/report-batches/1",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 17,
+                "startedAt": 1792942652780
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/report-batches/1": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 17
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/templates",
+        "elapsedSamples": [
+          327,
+          353,
+          349
+        ],
+        "medianElapsedMs": 349,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "requests": [
+              {
+                "path": "/api/templates",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 7,
+                "startedAt": 1792942653151
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/templates": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 7
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/templates",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 6,
+                "startedAt": 1792942653561
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/templates": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 6
+              }
+            }
+          },
+          {
+            "requests": [
+              {
+                "path": "/api/templates",
+                "method": "GET",
+                "status": 200,
+                "ok": true,
+                "durationMs": 6,
+                "startedAt": 1792942653997
+              }
+            ],
+            "totalCount": 1,
+            "slowCount": 0,
+            "byPath": {
+              "/api/templates": {
+                "count": 1,
+                "slowCount": 0,
+                "maxDurationMs": 6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/platform",
+        "elapsedSamples": [
+          164,
+          267,
+          190
+        ],
+        "medianElapsedMs": 190,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          }
+        ]
+      },
+      {
+        "path": "/market-data/kline",
+        "elapsedSamples": [
+          170,
+          166,
+          184
+        ],
+        "medianElapsedMs": 170,
+        "budgetMs": 500,
+        "apiBudget": 1,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          }
+        ]
+      },
+      {
+        "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+        "elapsedSamples": [
+          238,
+          140,
+          268
+        ],
+        "medianElapsedMs": 238,
+        "budgetMs": 500,
+        "apiBudget": 8,
+        "apiSamples": [
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          },
+          {
+            "totalCount": 0,
+            "slowCount": 0,
+            "byPath": {}
+          }
+        ]
+      }
+    ],
+    "route_count": 13,
+    "sample_count": 39,
+    "test_results": {
+      "passed": 1,
+      "failed": 1
+    },
+    "budget_failures": [
+      "/market-data",
+      "/backtests"
+    ],
+    "output_persisted_after_failure": true
+  },
+  "controlled_recording_matrix": {
+    "fixed": "同一生产构建、固定接口响应、相同1280x720视口、相同13条路由预热、每路由3次、串行独立进程；仅切换trace/video。各组按none→trace→video→both顺序执行，未随机化或多轮重复。",
+    "sample_count": 156,
+    "modes": {
+      "none": {
+        "trace": false,
+        "video": false,
+        "routes": [
+          {
+            "path": "/",
+            "elapsedSamples": [
+              84,
+              101,
+              85
+            ],
+            "medianElapsedMs": 85,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "elapsedSamples": [
+              421,
+              92,
+              67
+            ],
+            "medianElapsedMs": 92,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "elapsedSamples": [
+              458,
+              454,
+              126
+            ],
+            "medianElapsedMs": 454,
+            "budgetMs": 500,
+            "apiBudget": 3,
+            "api_counts": [
+              1,
+              1,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "elapsedSamples": [
+              183,
+              246,
+              221
+            ],
+            "medianElapsedMs": 221,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/backtests",
+            "elapsedSamples": [
+              381,
+              353,
+              327
+            ],
+            "medianElapsedMs": 353,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/experiments",
+            "elapsedSamples": [
+              84,
+              96,
+              412
+            ],
+            "medianElapsedMs": 96,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports",
+            "elapsedSamples": [
+              158,
+              255,
+              215
+            ],
+            "medianElapsedMs": 215,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "elapsedSamples": [
+              308,
+              241,
+              321
+            ],
+            "medianElapsedMs": 308,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "elapsedSamples": [
+              361,
+              209,
+              350
+            ],
+            "medianElapsedMs": 350,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/templates",
+            "elapsedSamples": [
+              252,
+              282,
+              299
+            ],
+            "medianElapsedMs": 282,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/platform",
+            "elapsedSamples": [
+              88,
+              80,
+              77
+            ],
+            "medianElapsedMs": 80,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "elapsedSamples": [
+              85,
+              109,
+              110
+            ],
+            "medianElapsedMs": 109,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "elapsedSamples": [
+              81,
+              87,
+              104
+            ],
+            "medianElapsedMs": 87,
+            "budgetMs": 500,
+            "apiBudget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "budget_failures": [],
+        "configuration_sha256": "4befe95a6d8140ef4282d803a3d162040b342aca5edd9128e673ebdaf9568131"
+      },
+      "trace": {
+        "trace": true,
+        "video": false,
+        "routes": [
+          {
+            "path": "/",
+            "elapsedSamples": [
+              158,
+              193,
+              151
+            ],
+            "medianElapsedMs": 158,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "elapsedSamples": [
+              195,
+              464,
+              109
+            ],
+            "medianElapsedMs": 195,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              1,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "elapsedSamples": [
+              474,
+              500,
+              206
+            ],
+            "medianElapsedMs": 474,
+            "budgetMs": 500,
+            "apiBudget": 3,
+            "api_counts": [
+              0,
+              2,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "elapsedSamples": [
+              621,
+              589,
+              634
+            ],
+            "medianElapsedMs": 621,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/backtests",
+            "elapsedSamples": [
+              814,
+              560,
+              506
+            ],
+            "medianElapsedMs": 560,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/experiments",
+            "elapsedSamples": [
+              133,
+              553,
+              152
+            ],
+            "medianElapsedMs": 152,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              1,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports",
+            "elapsedSamples": [
+              533,
+              459,
+              460
+            ],
+            "medianElapsedMs": 460,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "elapsedSamples": [
+              446,
+              423,
+              420
+            ],
+            "medianElapsedMs": 423,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "elapsedSamples": [
+              355,
+              375,
+              361
+            ],
+            "medianElapsedMs": 361,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/templates",
+            "elapsedSamples": [
+              344,
+              352,
+              347
+            ],
+            "medianElapsedMs": 347,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/platform",
+            "elapsedSamples": [
+              126,
+              221,
+              170
+            ],
+            "medianElapsedMs": 170,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "elapsedSamples": [
+              144,
+              148,
+              271
+            ],
+            "medianElapsedMs": 148,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "elapsedSamples": [
+              189,
+              162,
+              195
+            ],
+            "medianElapsedMs": 189,
+            "budgetMs": 500,
+            "apiBudget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "budget_failures": [
+          "/market-data",
+          "/backtests"
+        ],
+        "configuration_sha256": "3ae4e39293e9f405de8401436aed2219c70e8b304177a8fb73f32879bb384b34"
+      },
+      "video": {
+        "trace": false,
+        "video": true,
+        "routes": [
+          {
+            "path": "/",
+            "elapsedSamples": [
+              115,
+              86,
+              119
+            ],
+            "medianElapsedMs": 115,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "elapsedSamples": [
+              101,
+              513,
+              87
+            ],
+            "medianElapsedMs": 101,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              1,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "elapsedSamples": [
+              130,
+              90,
+              124
+            ],
+            "medianElapsedMs": 124,
+            "budgetMs": 500,
+            "apiBudget": 3,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "elapsedSamples": [
+              421,
+              182,
+              183
+            ],
+            "medianElapsedMs": 183,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/backtests",
+            "elapsedSamples": [
+              390,
+              391,
+              366
+            ],
+            "medianElapsedMs": 390,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/experiments",
+            "elapsedSamples": [
+              120,
+              104,
+              454
+            ],
+            "medianElapsedMs": 120,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports",
+            "elapsedSamples": [
+              195,
+              239,
+              415
+            ],
+            "medianElapsedMs": 239,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "elapsedSamples": [
+              369,
+              267,
+              355
+            ],
+            "medianElapsedMs": 355,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "elapsedSamples": [
+              327,
+              332,
+              345
+            ],
+            "medianElapsedMs": 332,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/templates",
+            "elapsedSamples": [
+              307,
+              383,
+              339
+            ],
+            "medianElapsedMs": 339,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/platform",
+            "elapsedSamples": [
+              105,
+              75,
+              110
+            ],
+            "medianElapsedMs": 105,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "elapsedSamples": [
+              121,
+              130,
+              112
+            ],
+            "medianElapsedMs": 121,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "elapsedSamples": [
+              94,
+              114,
+              121
+            ],
+            "medianElapsedMs": 114,
+            "budgetMs": 500,
+            "apiBudget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "budget_failures": [],
+        "configuration_sha256": "dd8e52752f128634765d5530172c2ed5b6a6da12e9fc3cf176d9c0a322eac224"
+      },
+      "both": {
+        "trace": true,
+        "video": true,
+        "routes": [
+          {
+            "path": "/",
+            "elapsedSamples": [
+              142,
+              187,
+              134
+            ],
+            "medianElapsedMs": 142,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/dashboard",
+            "elapsedSamples": [
+              224,
+              571,
+              144
+            ],
+            "medianElapsedMs": 224,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              1,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/signals",
+            "elapsedSamples": [
+              280,
+              165,
+              434
+            ],
+            "medianElapsedMs": 280,
+            "budgetMs": 500,
+            "apiBudget": 3,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data",
+            "elapsedSamples": [
+              577,
+              488,
+              323
+            ],
+            "medianElapsedMs": 488,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/backtests",
+            "elapsedSamples": [
+              651,
+              541,
+              546
+            ],
+            "medianElapsedMs": 546,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/experiments",
+            "elapsedSamples": [
+              540,
+              508,
+              420
+            ],
+            "medianElapsedMs": 508,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports",
+            "elapsedSamples": [
+              397,
+              326,
+              382
+            ],
+            "medianElapsedMs": 382,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              2,
+              2,
+              2
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/7",
+            "elapsedSamples": [
+              392,
+              413,
+              413
+            ],
+            "medianElapsedMs": 413,
+            "budgetMs": 500,
+            "apiBudget": 2,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/reports/batches/1",
+            "elapsedSamples": [
+              409,
+              389,
+              416
+            ],
+            "medianElapsedMs": 409,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/templates",
+            "elapsedSamples": [
+              388,
+              441,
+              348
+            ],
+            "medianElapsedMs": 388,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              1,
+              1,
+              1
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/platform",
+            "elapsedSamples": [
+              187,
+              247,
+              245
+            ],
+            "medianElapsedMs": 245,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline",
+            "elapsedSamples": [
+              273,
+              181,
+              219
+            ],
+            "medianElapsedMs": 219,
+            "budgetMs": 500,
+            "apiBudget": 1,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "path": "/market-data/kline?symbol=1810.HK&interval=1d",
+            "elapsedSamples": [
+              140,
+              255,
+              204
+            ],
+            "medianElapsedMs": 204,
+            "budgetMs": 500,
+            "apiBudget": 8,
+            "api_counts": [
+              0,
+              0,
+              0
+            ],
+            "slow_api_counts": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "budget_failures": [
+          "/backtests",
+          "/experiments"
+        ],
+        "configuration_sha256": "69cf72ece6080b7ddfaaad8221570b10acf820c9d38a40387fe02dd2c736cab5"
+      }
+    },
+    "interpretation": "开启trace的两组均有超时，观察到明显采集开销；小样本且非随机实验不能把全部波动或超时归因于trace。默认录制配置保持，失败未改判通过，不能宣称产品加速。"
+  },
+  "cpu_diagnostics": {
+    "sampling_interval_us": 1000,
+    "video": false,
+    "trace": false,
+    "post_visible_capture_ms": 600,
+    "samples": [
+      {
+        "route": "/signals",
+        "sample": 0,
+        "navigation_commit_ms": 20,
+        "assertion_ms": 120,
+        "profile": "cpu-signals-0.cpuprofile"
+      },
+      {
+        "route": "/signals",
+        "sample": 1,
+        "navigation_commit_ms": 17,
+        "assertion_ms": 70,
+        "profile": "cpu-signals-1.cpuprofile"
+      },
+      {
+        "route": "/signals",
+        "sample": 2,
+        "navigation_commit_ms": 18,
+        "assertion_ms": 78,
+        "profile": "cpu-signals-2.cpuprofile"
+      },
+      {
+        "route": "/market-data",
+        "sample": 0,
+        "navigation_commit_ms": 29,
+        "assertion_ms": 191,
+        "profile": "cpu-market-data-0.cpuprofile"
+      },
+      {
+        "route": "/market-data",
+        "sample": 1,
+        "navigation_commit_ms": 11,
+        "assertion_ms": 155,
+        "profile": "cpu-market-data-1.cpuprofile"
+      },
+      {
+        "route": "/market-data",
+        "sample": 2,
+        "navigation_commit_ms": 13,
+        "assertion_ms": 301,
+        "profile": "cpu-market-data-2.cpuprofile"
+      },
+      {
+        "route": "/backtests",
+        "sample": 0,
+        "navigation_commit_ms": 17,
+        "assertion_ms": 355,
+        "profile": "cpu-backtests-0.cpuprofile"
+      },
+      {
+        "route": "/backtests",
+        "sample": 1,
+        "navigation_commit_ms": 15,
+        "assertion_ms": 300,
+        "profile": "cpu-backtests-1.cpuprofile"
+      },
+      {
+        "route": "/backtests",
+        "sample": 2,
+        "navigation_commit_ms": 12,
+        "assertion_ms": 338,
+        "profile": "cpu-backtests-2.cpuprofile"
+      }
+    ],
+    "market_table_measurement_callback_sampled_self_ms": [
+      16.221,
+      18.586,
+      14.343
+    ],
+    "matched_library_source": "frontend/node_modules/@rc-component/table/es/Body/MeasureCell.js: useLayoutEffect reads offsetWidth",
+    "scope": "额外诊断窗口包含可见后600ms，不与原预算直接比较；Profiler启动开销及program/idle采样不作为产品CPU总耗时。采样仅定位热点，不证明主因或优化收益。"
+  },
+  "verification": {
+    "typecheck": "passed",
+    "targeted_eslint": "passed",
+    "product_source_changed": false,
+    "default_recording_changed": false,
+    "budget_ms": 500,
+    "visibility_target_changed": false,
+    "business_tests": "沿用76ec517d的130项全站业务回归及107项前端单测，本批不改产品"
+  },
+  "measurement_scope": "新文档导航到目标主区域可见；API计数是此时已完成的apiFetch，不是所有后台请求总量或完整图表可交互时间。原始JSON、trace、video、CPU profile与临时配置留在忽略目录。",
+  "raw_artifacts_directory": ".run/site-refactor/"
+}

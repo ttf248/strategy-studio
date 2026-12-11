@@ -1,0 +1,19 @@
+version: 1
+
+# 用途：将项目内的样例代码列表导入为可供行情、信号和回测任务使用的合约池。
+# 同 pool_key、同 version_date 重跑时会在一个数据库事务内整体覆盖该版本；不同日期会保留为历史版本。
+# CSV 文件名会自动记录为数据提供方，便于追溯导入来源。
+# 代码按项目 Yahoo 规范转换：.SH -> .SS、.US -> 无后缀、五位港股 -> 四位港股。
+# 显式指数行和无法映射到项目支持市场的代码会跳过，汇总中保留计数与样例。
+
+tasks:
+  - kind: symbol_pool_csv_import
+    name: 导入样例合约池
+    csv_path: ../samples/symbol-pool-quotes.csv
+    pool_key: yahoo_quote_sample
+    pool_name: Yahoo 行情导入样例池
+    description: 匹配中港美市场代码的演示合约池。
+    # 合约池成员快照的业务日期；省略时回退 source_date，再回退执行当天。
+    version_date: 2026-11-28
+    # false：跳过不支持代码并在结果中报告；true：发现任一不支持代码即终止且不写数据库。
+    strict: false

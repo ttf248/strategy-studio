@@ -1,0 +1,46 @@
+database:
+  # 仅列出明确用于联机回归的隔离库；默认所有 PostgreSQL 连接均被测试拦截。
+  allowed_names: []
+
+database_concurrency:
+  enabled: false
+  # 显式隔离 PostgreSQL 公共配置，路径相对于仓库；库名必须包含 test/refactor。
+  config: ""
+
+runtime_e2e:
+  enabled: false
+  config: ../config/strategy-studio.example.yaml
+  api_origin: http://127.0.0.1:8000
+  symbol: SPY
+  interval: 1d
+  strategy: dca
+  timeout_seconds: 900
+
+# 性能测试框架位于 ``tests/perf/``；包含 Signals 查询和全市场派生新鲜度规划用例。
+# 默认关闭；``python tools/run_unit_suite.py`` 不收集性能用例。
+# 真正要跑时复制本文件为 ``tests/test-runtime.local.yaml``，把 ``perf.enabled``
+# 改成 ``true``，再执行 ``python tools/run_perf.py --suite all``。
+perf:
+  enabled: false
+  baseline_dir: ../tests/perf/baselines
+  data_size:
+    symbol_pool: sse_50
+    days: 60
+    page_size: 10
+  # Signals search 默认覆盖 60 天、1 年、5 年、10 年的冷缓存精确查询。
+  signals_page_query_windows_days: [60, 365, 1825, 3650]
+  signals_page_iterations: 1
+  # 5,531 个新鲜序列的元数据/水位规划上限；该用例必须保持零 K 线读取。
+  market_signal_fresh_plan_max_seconds: 1.0
+  # 恒生科技 CLI 性能用例会写入此隔离数据库；相对路径基于仓库根目录。
+  # 留空时跳过实库用例。仅切换公共运行配置，任务仍使用唯一恒生科技模板。
+  market_signal_base_config: ""
+  market_signal_cli_max_seconds: 1800
+  # 与当前 14 万段本机样本相配套的冷缓存 P95 上限；数据量或机器变化时可在 local 覆盖。
+  signals_page_max_p95_seconds_by_days:
+    "60": 4
+    "365": 12
+    "1825": 30
+    "3650": 40
+  hosts:
+    default: i7-12代/32GB/NVMe

@@ -1,0 +1,244 @@
+{
+  "baseline": {
+    "commit": "baa892de",
+    "production_source_files": 176,
+    "note": "原共享样式，包含已单独验收的报告点击修复；前后使用同一固定接口响应。"
+  },
+  "after": {
+    "production_source_files": 176,
+    "all_source_bytes_match_workspace": true,
+    "source_sha256": {
+      "frontend/src/app/page.tsx": "48bddcc1ad5bb7eaaab40cf985e629296198802901b5cd2701b1c902df60092e",
+      "frontend/src/components/dashboard-view.tsx": "89c9bae4be534f285d328fdf5f4dad2861a7b62aa1b1fbd47710cc08097e1739",
+      "frontend/src/components/page-hero.tsx": "37d67c06acc357ef8d67490651ba990ab263fd81556ce4ec41316670807f09be",
+      "frontend/src/styles/hero.css": "71a092bc2b83717f544d6f9c58ea1d710f3bae2f597a6987666a232aa0f14a6b",
+      "frontend/src/styles/page-dashboard.css": "f46f02bf4249bbe055e13f88ed774791d27a86d9cbfde5c0edd5077407022427",
+      "frontend/src/styles/page-backtests.css": "a55e2158653ba61fe7ecb6cba2e80a57aa7b8daa115ed3b82eb619d8962310c8"
+    }
+  },
+  "source_css": {
+    "before": {
+      "files": {
+        "hero.css": {
+          "bytes": 7442,
+          "gzipBytes": 2333,
+          "rules": 40,
+          "sha256": "3a7abc59a5ef576fb5deb2e615cc834db1d758a0c8aa1bf9c53c1a4b2540bd09"
+        },
+        "page-dashboard.css": {
+          "bytes": 41767,
+          "gzipBytes": 7570,
+          "rules": 324,
+          "sha256": "ec2c8efaf462032de4ac4ba651ff954724b33a5c8dcbed4cbaf7843d7ce894b7"
+        },
+        "page-backtests.css": {
+          "bytes": 27307,
+          "gzipBytes": 6079,
+          "rules": 187,
+          "sha256": "5738c7544031a98e3202ba8a24cf578b021a475d077112c0a76413e4fe15953d"
+        }
+      },
+      "totalBytes": 76516,
+      "totalGzipBytes": 15982,
+      "totalRules": 551
+    },
+    "after": {
+      "files": {
+        "hero.css": {
+          "bytes": 7770,
+          "gzipBytes": 2467,
+          "rules": 42,
+          "sha256": "71a092bc2b83717f544d6f9c58ea1d710f3bae2f597a6987666a232aa0f14a6b"
+        },
+        "page-dashboard.css": {
+          "bytes": 39085,
+          "gzipBytes": 6921,
+          "rules": 309,
+          "sha256": "f46f02bf4249bbe055e13f88ed774791d27a86d9cbfde5c0edd5077407022427"
+        },
+        "page-backtests.css": {
+          "bytes": 27142,
+          "gzipBytes": 6054,
+          "rules": 185,
+          "sha256": "a55e2158653ba61fe7ecb6cba2e80a57aa7b8daa115ed3b82eb619d8962310c8"
+        }
+      },
+      "totalBytes": 73997,
+      "totalGzipBytes": 15442,
+      "totalRules": 536
+    }
+  },
+  "emitted_css": {
+    "before": {
+      "files": {
+        "115faa9a41a27df2.css": {
+          "bytes": 17985,
+          "gzipBytes": 3411,
+          "rules": 186
+        },
+        "2bcdf51af6e59659.css": {
+          "bytes": 22811,
+          "gzipBytes": 4029,
+          "rules": 253
+        },
+        "354250a308c736f2.css": {
+          "bytes": 30918,
+          "gzipBytes": 5227,
+          "rules": 318
+        },
+        "3c9e512d05a8ca03.css": {
+          "bytes": 1163,
+          "gzipBytes": 486,
+          "rules": 15
+        },
+        "47abf8b2cf5581f8.css": {
+          "bytes": 27327,
+          "gzipBytes": 6087,
+          "rules": 276
+        },
+        "4916049303d0e93f.css": {
+          "bytes": 28759,
+          "gzipBytes": 4917,
+          "rules": 268
+        },
+        "bd52d385c21d7c21.css": {
+          "bytes": 24459,
+          "gzipBytes": 4254,
+          "rules": 220
+        },
+        "e080b11e8be058c6.css": {
+          "bytes": 97106,
+          "gzipBytes": 15642,
+          "rules": 977
+        },
+        "e690b26974497fc1.css": {
+          "bytes": 57356,
+          "gzipBytes": 9350,
+          "rules": 564
+        },
+        "f4a41707751dd7da.css": {
+          "bytes": 17923,
+          "gzipBytes": 3489,
+          "rules": 172
+        }
+      },
+      "bytes": 325807,
+      "gzipBytes": 56892,
+      "rules": 3249
+    },
+    "after": {
+      "files": {
+        "2bcdf51af6e59659.css": {
+          "bytes": 22811,
+          "gzipBytes": 4029,
+          "rules": 253
+        },
+        "3c9e512d05a8ca03.css": {
+          "bytes": 1163,
+          "gzipBytes": 486,
+          "rules": 15
+        },
+        "47abf8b2cf5581f8.css": {
+          "bytes": 27327,
+          "gzipBytes": 6087,
+          "rules": 276
+        },
+        "4916049303d0e93f.css": {
+          "bytes": 28759,
+          "gzipBytes": 4917,
+          "rules": 268
+        },
+        "4ad63cae51c8ce30.css": {
+          "bytes": 57525,
+          "gzipBytes": 9376,
+          "rules": 566
+        },
+        "774f28c0fd29f624.css": {
+          "bytes": 17910,
+          "gzipBytes": 3385,
+          "rules": 185
+        },
+        "b2b22209f5532052.css": {
+          "bytes": 29462,
+          "gzipBytes": 5019,
+          "rules": 300
+        },
+        "bd52d385c21d7c21.css": {
+          "bytes": 24459,
+          "gzipBytes": 4254,
+          "rules": 220
+        },
+        "e080b11e8be058c6.css": {
+          "bytes": 97106,
+          "gzipBytes": 15642,
+          "rules": 977
+        },
+        "f4a41707751dd7da.css": {
+          "bytes": 17923,
+          "gzipBytes": 3489,
+          "rules": 172
+        }
+      },
+      "bytes": 324445,
+      "gzipBytes": 56684,
+      "rules": 3232
+    },
+    "bytes_saved": 1362,
+    "gzip_bytes_saved": 208,
+    "scope": "全部构建 CSS 文件求和；gzip 按文件独立压缩估算，不代表首屏下载量、缓存命中或CPU耗时。"
+  },
+  "layout": {
+    "widths_px": [
+      390,
+      1600
+    ],
+    "routes": [
+      "/",
+      "/templates",
+      "/backtests",
+      "/reports/7",
+      "/platform"
+    ],
+    "baseline_cross_navigation_tests": {
+      "passed": 2,
+      "failed": 8
+    },
+    "after_cross_navigation_tests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "direct_before_after_states_equal": 10,
+    "direct_before_after_images_equal": 10,
+    "maximum_pixel_channel_delta": 0,
+    "screenshots_masked": false,
+    "after_rendered_state_images_equal": 30,
+    "after_cross_navigation_images_equal": 20
+  },
+  "verification": {
+    "unit_tests_passed": 107,
+    "typecheck": "passed",
+    "typescript_eslint": "passed",
+    "production_webpack_build": "passed",
+    "full_site_functional": {
+      "passed": 119,
+      "failed": 0,
+      "production": true
+    },
+    "hot_start_budget_ms": 500,
+    "hot_start_note": "此前复核有超时，未降低门槛；本批不宣称页面加载加速。",
+    "hot_start": {
+      "passed": 1,
+      "failed": 1,
+      "failed_route": "/signals",
+      "samples_ms": [
+        677,
+        576,
+        604
+      ],
+      "median_ms": 604,
+      "budget_ms": 500,
+      "note": "保留失败，不将业务回归通过等同于全部性能验收完成；其他后续路由因本用例首个失败未测量。"
+    }
+  },
+  "raw_artifacts_directory": ".run/site-refactor/"
+}

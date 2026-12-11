@@ -1,0 +1,1312 @@
+/* =========================================================
+   page-templates.css · 策略模板库 + 模板工作台
+   ========================================================= */
+
+/* ===== from globals.css line 8057 - 8780 · Templates ===== */
+/* =========================================================
+   13. 页面专属：templates
+   ========================================================= */
+
+.tp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tp-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tp-section-title h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.tp-section-title p { margin: 0; color: var(--ink-3); font-size: 12.5px; }
+
+.tp-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.tp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.tp-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--line-strong);
+}
+
+.tp-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.tp-card-name { color: var(--ink-1); font-weight: 700; font-size: 15px; line-height: 22px; }
+.tp-card-meta { color: var(--ink-3); font-size: 12.5px; line-height: 18px; }
+
+.tp-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tp-card-stat {
+  padding: 6px 8px;
+  border-radius: var(--r-1);
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tp-card-stat span { color: var(--ink-3); font-size: 11.5px; }
+.tp-card-stat strong { color: var(--ink-1); font-size: 13.5px; font-weight: 700; }
+
+.tp-card-desc {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tp-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.tp-compare-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--r-2);
+  background: var(--brand-soft);
+  border: 1px solid rgba(var(--brand-rgb), 0.18);
+  margin-bottom: 12px;
+}
+
+.tp-compare-strip strong { color: var(--brand-ink); font-size: 13.5px; }
+.tp-compare-strip span { color: var(--ink-3); font-size: 12.5px; }
+
+.template-studio-page {
+  gap: 12px;
+}
+
+/* 模板页设计稿是"短 hero + 横向动作栏 + 详情工作台立即入场"，
+
+   这里避免纵向堆叠按钮把模板库整体压出首屏。
+   v3 设计语言：左侧模板库列从硬编码 520px → 自适应
+   minmax(360px, 420px)，< 1024px 自动塌成单列。 */
+.template-studio-board {
+  display: grid;
+  grid-template-columns: minmax(360px, 420px) minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+
+.ts-library-panel,
+.ts-detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.ts-panel-head h3,
+.ts-detail-title h3,
+.ts-detail-card h4,
+.ts-parameter-card h4,
+.ts-preview-card h4 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 760;
+}
+
+.ts-panel-head p,
+.ts-detail-meta span,
+.ts-detail-card p,
+.ts-detail-card li,
+.ts-preview-card p {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 19px;
+}
+
+.ts-library-filters,
+.ts-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ts-filter-chip,
+.ts-detail-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 650;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.ts-filter-chip.is-active,
+.ts-detail-tab.is-active {
+  border-color: rgba(var(--brand-rgb), 0.18);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.ts-filter-chip:hover:not(.is-active),
+.ts-detail-tab:hover:not(.is-active) {
+  border-color: var(--line);
+  color: var(--ink-1);
+}
+
+/* chips 上的数字徽标：与状态条 4 cell 对应，让用户既能从
+   顶部快捷筛选，也能在库面板下钻查看每个维度的样本数。
+   非激活态用浅灰底，激活态沿用品牌色，tabular-nums 防止数字跳动。 */
+.ts-filter-chip-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: rgba(var(--ink-3-rgb), 0.16);
+  color: var(--ink-3);
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-filter-chip.is-active .ts-filter-chip-count {
+  background: var(--brand-ink);
+  color: var(--ink-inverse);
+}
+
+/* "清空筛选"二级 chip：用虚线边提示它属于"次要操作"，
+   不与正式筛选维度并列，但与 chips 在同一行以保持视觉连续。 */
+.ts-filter-chip-clear {
+  border-style: dashed;
+  color: var(--ink-3);
+  margin-left: auto;
+}
+
+.ts-filter-chip-clear:hover {
+  border-style: solid;
+  color: var(--brand-ink);
+}
+
+.ts-library-search {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* v3 设计语言：模板库卡片从硬编码 2 列 → auto-fit 自适应，
+   让窄屏自动塌成 1 列，宽屏 360-420px 列宽下自动 2 列。 */
+.ts-library-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--s-3);
+}
+
+.ts-library-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  min-height: auto;
+}
+
+.ts-library-card.is-active {
+  border-color: rgba(var(--brand-rgb), 0.22);
+  background: rgba(var(--brand-rgb), 0.06);
+  box-shadow: inset 0 0 0 1px rgba(var(--brand-rgb), 0.08);
+}
+
+.ts-library-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 0;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--ink-3-rgb), 0.2);
+  background: var(--bg-sunken);
+}
+
+.ts-library-card-head,
+.ts-detail-header,
+.ts-card-head-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ts-library-card-head {
+  align-items: flex-start;
+}
+
+.ts-library-card-head strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 760;
+}
+
+.ts-library-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 18px;
+}
+
+.ts-library-card-actions,
+.ts-detail-actions,
+.ts-detail-meta,
+.ts-detail-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-library-card-actions {
+  margin-top: auto;
+}
+
+.ts-library-card-actions .ant-btn {
+  min-width: 0;
+  padding-inline: 10px;
+}
+
+.ts-detail-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ts-detail-meta {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ts-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+  gap: 10px;
+}
+
+.ts-detail-main,
+.ts-detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ts-detail-card,
+.ts-parameter-card,
+.ts-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+}
+
+/* 模板编辑舞台：替代原 Drawer，作为页面主体单屏表单。 */
+.ts-editor-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.ts-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ts-editor-head .bt-panel-title {
+  margin: 0;
+}
+
+.ts-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ts-editor-section-title {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 760;
+}
+
+.ts-editor-section-title:first-child {
+  margin-top: 0;
+}
+
+.ts-editor-hint {
+  margin: 0 0 10px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ts-parameter-edit-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ts-parameter-edit-head,
+.ts-parameter-edit-row {
+  display: grid;
+  grid-template-columns: 140px 72px minmax(180px, 1fr) minmax(200px, 1.5fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.ts-parameter-edit-head {
+  background: var(--bg-soft);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ts-parameter-edit-row {
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+}
+
+.ts-parameter-edit-row strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.ts-parameter-kind {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ts-parameter-desc {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ts-parameter-input-cell .ant-form-item {
+  margin-bottom: 0;
+}
+
+.ts-editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ts-bullet-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-report-table,
+.ts-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-report-row,
+.ts-risk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+}
+
+.ts-report-row > div,
+.ts-note-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ts-report-row strong,
+.ts-risk-row strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ts-report-row span,
+.ts-risk-row span,
+.ts-note-box span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ts-parameter-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* 参数表精简为 4 列：参数名称（含类型 chip）/ 默认值 / 搜索范围 / 说明。
+   原 5 列布局里"类型"独立成列造成列宽过窄、扫读路径长；现把类型
+   收敛到参数名旁的 chip，节省一列空间给"说明"更长文本。 */
+.ts-parameter-table-head,
+.ts-parameter-table-row {
+  display: grid;
+  grid-template-columns: minmax(132px, 1.4fr) minmax(72px, 0.5fr) minmax(140px, 1.2fr) minmax(160px, 1.6fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.ts-parameter-table-head {
+  padding: 6px 7px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ts-parameter-table-row {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+}
+
+.ts-parameter-table-row strong,
+.ts-parameter-table-row span {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ts-parameter-table-row strong {
+  color: var(--ink-1);
+  font-weight: 700;
+}
+
+.ts-parameter-table-row span {
+  color: var(--ink-3);
+}
+
+/* 参数名 + 类型 chip 二合一 cell：参数名加粗、类型用浅灰小胶囊紧贴右侧 */
+.ts-parameter-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ts-parameter-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-parameter-kind-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 16px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+
+.ts-parameter-desc {
+  line-height: 17px;
+  font-size: 11.5px;
+}
+
+/* 默认参数预览 banner：原独立卡片合并到参数表头部下方，
+   视觉上以加粗短语 + 灰底告诉用户"这是默认组合的一句话摘要"。 */
+.ts-parameter-preview-banner {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--line-soft);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* 详情侧列"查看全部"链接：次级文本色，hover 切到品牌色 */
+.ts-side-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.ts-side-link:hover {
+  color: var(--brand-ink);
+}
+
+/* 适用标的空态容器：放虚线占位 + 一键回测按钮 */
+.ts-symbol-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.ts-symbol-empty .ts-inline-empty {
+  margin: 0;
+}
+
+.ts-note-box {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+}
+
+@media (max-width: 1440px) {
+  .template-studio-board {
+    grid-template-columns: 470px minmax(0, 1fr);
+  }
+
+  .ts-parameter-table-head,
+  .ts-parameter-table-row {
+    grid-template-columns: minmax(116px, 1.3fr) minmax(64px, 0.45fr) minmax(124px, 1.1fr) minmax(140px, 1.5fr);
+  }
+}
+
+@media (max-width: 1180px) {
+  .template-studio-board,
+  .ts-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-library-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 840px) {
+  .ts-detail-header,
+  .ts-card-head-inline,
+  .ts-report-row,
+  .ts-risk-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ts-parameter-table-head,
+  .ts-parameter-table-row,
+  .ts-parameter-edit-head,
+  .ts-parameter-edit-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .ts-parameter-edit-head {
+    display: none;
+  }
+
+  .ts-parameter-edit-row {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .ts-filter-chip,
+  .ts-detail-tab {
+    width: 100%;
+  }
+
+  .ts-library-card-actions,
+  .ts-detail-actions {
+    width: 100%;
+  }
+
+  .ts-library-card-actions > *,
+  .ts-detail-actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+
+/* ===== from globals.css line 8781 - 9288 · Templates 补齐 ===== */
+/* =========================================================
+   13.x 模板工作台（template-studio）补齐样式
+   ------------------------------------------------------------
+   之前的实现只搭好了 .ts-library-panel / .ts-detail-panel /
+   .ts-detail-grid 这些外层骨架，库卡片里的状态色条、
+   状态条、详情面板的简介步骤、参数表头、备注网格、
+   版本历史时间线等子组件都没有样式，导致首屏看起来
+   "裸 HTML"，与设计系统其他页面观感割裂。
+
+   这里按现有设计 token (--line / --ink / --brand / --r-* 等)
+   把所有缺失的子组件样式补齐，全部放在已有 .ts-* 块
+   末尾、platform 块之前，避免影响 13 节后续内容。
+   ========================================================= */
+
+/* ---- 顶部状态条：4 个数字 cell + 1 个焦点摘要 ----
+   4 cell 改为按钮式可点击入口（.is-clickable），点击
+   同步切到对应 libraryFilter；.is-active 标记当前选中态。
+   当前焦点独立成下方"焦点摘要带"以避免字符串挤压数字 cell。 */
+.ts-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 4px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, var(--bg-surface), var(--bg-soft));
+  box-shadow: var(--shadow-1);
+}
+
+.ts-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-2);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.ts-stat-cell + .ts-stat-cell {
+  border-left: 1px solid var(--line-soft);
+}
+
+.ts-stat-cell.is-clickable {
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.ts-stat-cell.is-clickable:hover {
+  background: var(--bg-soft);
+}
+
+.ts-stat-cell.is-clickable:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: -2px;
+}
+
+.ts-stat-cell.is-active {
+  background: var(--brand-soft);
+}
+
+.ts-stat-cell.is-active .ts-stat-value {
+  color: var(--brand-ink);
+}
+
+.ts-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.ts-stat-value {
+  color: var(--ink-1);
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-stat-label .anticon {
+  font-size: 12px;
+}
+
+/* 当前焦点摘要带：与 4 个数字 cell 分行展示，
+   不再挤压数字 cell。视觉上沿用 .page-hero-pill 的胶囊语言。 */
+.ts-focus-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.ts-focus-band-label {
+  color: var(--ink-3);
+  font-weight: 650;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ts-focus-band-value {
+  color: var(--ink-1);
+  font-weight: 720;
+  font-size: 13px;
+}
+
+.ts-focus-band-empty {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* ---- 库卡片：左侧状态色条 ----
+   3px 宽绝对定位色条，tone-warning/success/muted 三态。
+   注意：原 .ts-library-card 需要相对定位才能承载此色条。 */
+.ts-library-card {
+  position: relative;
+}
+
+.ts-library-card-status {
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(var(--ink-3-rgb), 0.4);
+}
+
+.ts-library-card-status.tone-warning {
+  background: var(--warning);
+}
+
+.ts-library-card-status.tone-success {
+  background: var(--success);
+}
+
+.ts-library-card-status.tone-muted {
+  background: rgba(var(--ink-3-rgb), 0.4);
+}
+
+/* ---- 库卡片：mini pill（策略/周期/成交口径） ----
+   视觉上比 page-hero-pill 更紧凑，去掉左侧胶囊外框，
+   改用浅色填充 + 圆点，保持扫读速度。 */
+.ts-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ts-pill-mini .anticon {
+  font-size: 11px;
+}
+
+.ts-library-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* ---- 库卡片：template_key 等宽字体展示 ---- */
+.ts-library-card-key {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ---- 库卡片：操作浮层（编辑/复制/启动/删除） ----
+   注意区别于 .ts-library-card-actions（旧版遗留、未被使用）。
+   这里 hover 卡片时才显形，平时保持低透明度，避免 4 个图标
+   同时贴在 15 张卡片上让首屏信息密度过载。 */
+.ts-library-card-actions-overlay {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--line-soft);
+  opacity: 0.55;
+  transition: opacity 140ms ease;
+}
+
+.ts-library-card:hover .ts-library-card-actions-overlay,
+.ts-library-card:focus-within .ts-library-card-actions-overlay {
+  opacity: 1;
+}
+
+.ts-library-card-actions-overlay .ant-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+/* ---- 模板简介 + 核心逻辑 3 步 ---- */
+.ts-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ts-overview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ts-step-grid {
+  display: grid;
+  /* auto-fit + 200px 最小列宽：聚焦卡窄时（~280-600px）自动塌成 1 列，
+     中等宽度时 2 列，仅在足够宽的页面才铺满 3 列。
+     旧 repeat(3, minmax(0, 1fr)) 强制 3 列，
+     在 .ts-detail-main（0.7fr ≈ 280-600px）里把 3 个长描述挤成不可读的竖排。 */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.ts-step {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.ts-step-index {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 12px;
+  font-weight: 720;
+  flex: 0 0 auto;
+}
+
+.ts-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ts-step-body strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 720;
+  line-height: 18px;
+}
+
+.ts-step-body p {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 17px;
+  margin: 0;
+}
+
+/* ---- 参数表 header ---- */
+.ts-parameter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ts-parameter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 11px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 详情侧列通用头 / 计数 / 提示 ---- */
+.ts-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-side-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 11px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 中性色版本的 ts-side-count：用于"未启用 / 待补样本"等次要计数徽标，
+   不抢品牌色焦点。原 3 处 inline background/color 覆盖提到此处。 */
+.ts-side-count.is-neutral {
+  background: var(--neutral-soft);
+  color: var(--ink-3);
+}
+
+/* 模板副本行：模板库右侧栏"当前焦点 + 副本"展开的每一行。
+   原 inline style 提到此处。 */
+.ts-library-copy-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+}
+
+/* 模板库空态：列表筛选无结果 / 参数空间为空 / 详情空。 */
+.ts-list-empty { padding: 36px 8px; }
+.ts-param-empty { padding: 20px 0 8px; }
+.ts-detail-empty { padding: 72px 0; }
+
+.ts-library-copy-row .ts-library-copy-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.ts-library-copy-row .ts-library-copy-meta {
+  flex-shrink: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ts-library-copy-row .ts-library-copy-actions {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 模板副本行内 status tag-pill：与 .ts-library-copy-name (flex: 1) 共存时
+   防止被压缩到内容宽度以下，状态标签一直占完整标签宽度。 */
+.ts-library-copy-row .tag-pill {
+  flex-shrink: 0;
+}
+
+/* 模板库副本展开/收起按钮里的箭头图标：用 modifier 替代之前的 inline
+   transform + transition，旋转与否完全由 className 决定。 */
+.ts-copy-toggle-icon {
+  transition: transform 140ms ease;
+}
+.ts-copy-toggle-icon.is-open {
+  transform: rotate(180deg);
+}
+
+.ts-side-hint {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+/* ---- 备注 dl 网格 ---- */
+.ts-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.ts-meta-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ts-meta-grid dt {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ts-meta-grid dd {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-meta-grid dd.ts-meta-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  /* 模板标识（如 minute_rebound_fade_15m_realistic_default）在两列网格的
+     半宽里会撑出容器；允许在 _ / 数字边界换行而不强行截断。
+     配合上方 ts-meta-grid dd 的 white-space: nowrap 在普通字段保留单行展示。
+     选择器 + 元素双层（0,2,1）压过父级 .ts-meta-grid dd（0,1,1）。 */
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* ---- 空态 ---- */
+.ts-inline-empty {
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px dashed var(--line-soft);
+  border-radius: var(--r-2);
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  background: var(--bg-soft);
+}
+
+/* ---- 详情 header 三段布局 ---- */
+.ts-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ts-detail-switch {
+  display: inline-flex;
+  align-items: center;
+  transform: scale(0.88);
+  transform-origin: left center;
+}
+
+.ts-detail-meta-key {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+
+/* ---- 版本历史时间线 ----
+   Drawer 内 <ul.ts-revision-list>：左侧 1px 竖线 + 6px 色点。
+   每条记录三段：version + date / change_summary / created_by。 */
+.ts-revision-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.ts-revision-list::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line-soft);
+}
+
+.ts-revision-list > li {
+  position: relative;
+  padding: 4px 0 4px 22px;
+}
+
+.ts-revision-list > li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.ts-revision-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-revision-version {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 720;
+}
+
+.ts-revision-date {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-revision-summary {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.ts-revision-author {
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+/* ---- tone-muted 颜色映射 ----
+   tag-pill / 状态色条 / 状态标签都会引用 tone-muted；
+   之前只在模板组件里使用，全局缺少对应色板。 */
+.tag-pill.tone-muted {
+  background: rgba(var(--ink-3-rgb), 0.12);
+  color: var(--ink-3);
+}
+
+/* ---- 响应式：状态条窄屏退回 2 列 ---- */
+@media (max-width: 840px) {
+  .ts-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ts-stat-cell + .ts-stat-cell {
+    border-left: 0;
+  }
+
+  .ts-stat-cell:nth-child(odd) {
+    border-right: 1px solid var(--line-soft);
+  }
+  /* 旧 .ts-step-grid { grid-template-columns: 1fr } 已删除：
+     改成 auto-fit + 200px 最小列宽后，窄屏自动塌成 1 列无需显式媒体查询。 */
+}
+

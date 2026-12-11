@@ -1,0 +1,254 @@
+{
+  "date": "2026-10-25",
+  "backend_baseline_commit": "59ded405",
+  "frontend_layout_commit": "6504a692",
+  "scope": [
+    "/api/reports/{id}/summary",
+    "/api/reports/{id}"
+  ],
+  "fixture": {
+    "engine": "SQLite memory",
+    "runs": 240,
+    "linked_windows_per_experiment": 20
+  },
+  "samples_per_case": 5,
+  "source_sha256": {
+    "strategy_studio/domains/backtests/service.py": "ed5d22ba2b16f296b063d885908477e1fb6a2497fe6f2a2cbae40d1beddea959",
+    "strategy_studio/domains/reports/data_access.py": "0fbcd1c826362f06288ab488695a55c10deba9772264e8c1988bb59e2c0be371",
+    "tools/measure_report_queries.py": "e3cd9f692a14df16cada0f0921b446c67a114d8b63927cf5049845c07f8d60f7",
+    "frontend/scripts/check-report-layout.cjs": "c6fb69b4c9abfadb719fd3375cf202011a720e00a9fc4e9faeb5ad7119967edf"
+  },
+  "cases": {
+    "initial-multi": {
+      "before_ms": [
+        21.641,
+        9.371,
+        8.955,
+        8.43,
+        9.469
+      ],
+      "after_ms": [
+        16.339,
+        3.797,
+        3.499,
+        2.722,
+        2.534
+      ],
+      "before_median_ms": 9.371,
+      "after_median_ms": 3.499,
+      "before_sql_count": [
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "after_sql_count": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "exact_result_match": true
+    },
+    "full-multi": {
+      "before_ms": [
+        17.121,
+        11.823,
+        10.735,
+        10.369,
+        10.56
+      ],
+      "after_ms": [
+        11.204,
+        5.094,
+        5.571,
+        4.418,
+        4.125
+      ],
+      "before_median_ms": 10.735,
+      "after_median_ms": 5.094,
+      "before_sql_count": [
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "after_sql_count": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "exact_result_match": true
+    },
+    "initial-standalone": {
+      "before_ms": [
+        1.197,
+        1.298,
+        1.461,
+        1.249,
+        1.024
+      ],
+      "after_ms": [
+        1.074,
+        0.768,
+        0.708,
+        0.72,
+        0.705
+      ],
+      "before_median_ms": 1.249,
+      "after_median_ms": 0.72,
+      "before_sql_count": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "after_sql_count": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "exact_result_match": true
+    },
+    "full-standalone": {
+      "before_ms": [
+        2.606,
+        3.726,
+        3.006,
+        2.556,
+        2.518
+      ],
+      "after_ms": [
+        3.33,
+        2.855,
+        3.067,
+        2.42,
+        2.475
+      ],
+      "before_median_ms": 2.606,
+      "after_median_ms": 2.855,
+      "before_sql_count": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "after_sql_count": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "exact_result_match": true
+    },
+    "missing": {
+      "before_ms": [
+        0.463,
+        0.38,
+        0.369,
+        0.406,
+        0.379
+      ],
+      "after_ms": [
+        0.541,
+        0.455,
+        0.39,
+        0.358,
+        0.612
+      ],
+      "before_median_ms": 0.38,
+      "after_median_ms": 0.455,
+      "before_sql_count": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "after_sql_count": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_result_match": true
+    }
+  },
+  "real_database": {
+    "report_ids": [
+      751
+    ],
+    "exact_response_matches": 2
+  },
+  "tests": {
+    "new_query_tests": 10,
+    "backend_passed": 1426,
+    "backend_skipped": 6,
+    "backend_subtests": 66,
+    "frontend_unit_passed": 107,
+    "typecheck": true,
+    "browser_dev_passed": 6,
+    "browser_production_passed": 6,
+    "production_build": "Next.js 16.2.6 webpack",
+    "production_frontend_source_files_matched": 176
+  },
+  "browser_windows": {
+    "states_equal": true,
+    "viewport_widths": [
+      1600,
+      390
+    ],
+    "scenes": [
+      "overview",
+      "window selection"
+    ],
+    "screenshots": {
+      "0-1600-overview.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "0-1600-window.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 1600000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "0-390-overview.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 390000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      },
+      "0-390-window.png": {
+        "equal": true,
+        "changed_pixels": 0,
+        "total_pixels": 390000,
+        "channel_tolerance": 8,
+        "maximum_channel_delta": 0
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic ORM timings use SQLite, not PostgreSQL or HTTP P95.",
+    "One existing real report is standalone, so its exact comparison does not prove real multi-window timing.",
+    "Window layout comparison uses the same corrected frontend CSS for both backend responses; responsive correction is separately verified by failing/passing viewport tests.",
+    "Standalone full detail timing increased from 2.606ms to 2.855ms in this sample despite one fewer SQL; no speedup claimed for that scenario.",
+    "Running business backend was not restarted."
+  ]
+}

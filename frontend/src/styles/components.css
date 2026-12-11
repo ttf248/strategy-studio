@@ -1,0 +1,459 @@
+/* =========================================================
+   components.css · 可复用组件
+   MetricCard / WorkbenchSection / WorkbenchStat / MiniCell / Banner / etc.
+   ========================================================= */
+
+/* —— Metric Card · 指标卡（默认 116px 高 + 18px 内边距） ————— */
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 116px;
+  padding: 18px;
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card.is-featured::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--grad-meter-success);
+}
+
+.metric-card.is-compact {
+  min-width: 152px;
+  min-height: 70px;
+  padding: 10px 12px;
+  border-radius: var(--r-2);
+  gap: 6px;
+  box-shadow: none;
+}
+
+.metric-card.is-compact::before { height: 2px; }
+
+.metric-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.metric-label {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.metric-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  background: var(--neutral-soft);
+  color: var(--ink-3);
+}
+
+.metric-trend.tone-up { background: var(--up-soft); color: var(--up); }
+.metric-trend.tone-down { background: var(--down-soft); color: var(--down); }
+
+.metric-value {
+  color: var(--ink-1);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.metric-note {
+  color: var(--ink-3);
+  font-size: var(--text-body-sm);
+  line-height: 18px;
+}
+
+.metric-note strong { color: var(--ink-2); font-weight: 600; }
+
+.metric-card.is-compact .metric-label { font-size: 11px; line-height: 14px; }
+.metric-card.is-compact .metric-trend { padding: 0; border-radius: 0; background: transparent; font-size: 10.5px; color: var(--ink-4); }
+.metric-card.is-compact .metric-value { font-size: 18px; line-height: 20px; }
+.metric-card.is-compact .metric-note { display: none; }
+.metric-card.is-compact .summary-card-tags { gap: 4px; }
+.metric-card.is-compact .summary-card-tags .tag-pill:nth-child(n + 3) { display: none; }
+.metric-card.is-compact .tag-pill { height: 18px; padding: 0 6px; font-size: 10.5px; }
+
+.page-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.summary-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* —— Mini Cell · 紧凑指标单元（参数摘要 / 当前样本） ————— */
+
+.mini-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+}
+
+.mini-cell > span {
+  color: var(--ink-4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mini-cell > strong {
+  color: var(--ink-1);
+  font-size: var(--text-body-sm);
+  line-height: 19px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-cell > small {
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+  line-height: 17px;
+}
+
+.mini-cell.is-compact { padding: 7px 9px; gap: 2px; border-radius: 10px; }
+.mini-cell.is-compact > span { font-size: 10.5px; line-height: 14px; }
+.mini-cell.is-compact > strong { font-size: var(--text-body-sm); line-height: 17px; }
+
+/* —— Chart Frame · 图表容器 ————————————————————— */
+
+.chart-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+.chart-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chart-frame-title {
+  color: var(--ink-1);
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+/* —— Log Stream · 日志流 ————————————————————————— */
+
+.log-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 14px;
+  background: var(--log-bg);
+  color: var(--log-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  border-radius: var(--r-2);
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 1px 0;
+  word-break: break-word;
+}
+
+.log-line-time {
+  color: rgba(var(--log-text-rgb), 0.6);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.log-line-body { flex: 1 1 auto; }
+
+.log-line.tone-error { color: var(--log-error); }
+.log-line.tone-warning { color: var(--log-warning); }
+.log-line.tone-success { color: var(--log-success); }
+
+/* —— KPI Strip · 横向 KPI 窄条 ——————————————————— */
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+
+.kpi-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 12px;
+  border-right: 1px solid var(--line-soft);
+}
+
+.kpi-strip-item:last-child { border-right: none; }
+
+.kpi-strip-label {
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.kpi-strip-value {
+  color: var(--ink-1);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-strip-foot {
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* —— Detail Item · 详情行（label / value） ——————————— */
+
+.detail-item {
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-1);
+  background: var(--bg-soft);
+}
+
+.detail-label {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.detail-value {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-value.tone-up { color: var(--up); }
+.detail-value.tone-down { color: var(--down); }
+.detail-value.tone-success { color: var(--success); }
+.detail-value.tone-danger { color: var(--danger); }
+
+/* —— Signal metric calculation · 信号收益计算明细 ————————— */
+
+.signal-metric-trigger {
+  display: inline-grid;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  border-bottom: 1px dashed var(--line-strong);
+  color: inherit;
+  cursor: help;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-metric-trigger:hover,
+.signal-metric-trigger:focus-visible {
+  border-bottom-color: var(--brand);
+  outline: none;
+}
+
+.signal-metric-trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+.signal-metric-trigger small {
+  color: var(--ink-4);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.signal-metric-popover {
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  color: var(--ink-2);
+}
+
+.signal-metric-popover header {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.signal-metric-popover header strong {
+  color: var(--ink-1);
+  font-size: 13px;
+}
+
+.signal-metric-popover header span {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.signal-metric-popover dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+}
+
+.signal-metric-popover dl > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.signal-metric-popover dl > div.is-wide { grid-column: 1 / -1; }
+.signal-metric-popover dt { color: var(--ink-4); font-size: 11px; }
+.signal-metric-popover dd { margin: 0; color: var(--ink-1); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.signal-metric-formula {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-1);
+  background: var(--bg-soft);
+}
+
+.signal-metric-formula span { color: var(--ink-3); font-size: 11px; }
+.signal-metric-formula code {
+  overflow-wrap: anywhere;
+  color: var(--ink-1);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+
+/* ===== from globals.css line 6337 - 6406 · Charts / Log ===== */
+/* =========================================================
+   8. Charts & log
+   ========================================================= */
+
+.chart-frame {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--r-2);
+  background: var(--bg-surface);
+}
+
+/* 收益曲线专用 chart-frame：默认 .chart-frame 是 flex column 容器，
+   收益曲线额外要求 position: relative（让图例绝对定位叠加）和
+   ECharts 容器 100% 撑满。原 inline style.position/height/width 全部提到此处。 */
+.equity-chart-frame {
+  position: relative;
+}
+
+.equity-chart-frame > .equity-chart-echarts {
+  height: 100%;
+  width: 100%;
+}
+
+.equity-chart-legend-bar {
+  position: absolute;
+  top: 8px;
+  right: 52px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--ink-3);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.equity-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.equity-legend-sep {
+  color: var(--line);
+  margin: 0 2px;
+}
+
+.equity-legend-icon {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.equity-legend-icon.buy-icon {
+  background: var(--up);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.equity-legend-icon.sell-icon {
+  background: var(--down);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.equity-legend-icon.dd-zone-icon {
+  background: rgba(var(--down-rgb), 0.15);
+  border: 1px dashed rgba(var(--down-rgb), 0.4);
+}
+
+.log-viewer {
+  max-height: 280px;
+  overflow: auto;
+  padding: 10px 14px;
+  border-radius: var(--r-2);
+  background: var(--log-bg);
+  color: var(--log-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-wrap;
+}
+

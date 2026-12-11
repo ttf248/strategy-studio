@@ -1,0 +1,2022 @@
+/* =========================================================
+   page-platform.css · 运行维护
+   ========================================================= */
+
+/* ===== from globals.css line 9289 - 11453 · Platform 运维 ===== */
+/* =========================================================
+   14. 页面专属：platform
+   ========================================================= */
+
+/* 平台总览加载态：section-card 默认 padding: var(--s-4)（16px），
+   Skeleton 占位需要 20px 视觉呼吸空间。 */
+.pf-state-skeleton {
+  padding: 20px;
+}
+
+/* 运维页顶部一级模式 Tabs：概览 / 服务进程 / 运行日志 / 诊断工具。
+   与回测页、行情页同构，使用按钮组式卡片，激活态用品牌色填充。 */
+.pf-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-mode-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line);
+  background: var(--bg-sunken);
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.pf-mode-tab:hover {
+  background: var(--bg-surface);
+  border-color: var(--line-strong);
+}
+
+.pf-mode-tab.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--ink-inverse);
+  box-shadow: var(--shadow-1);
+}
+
+.pf-mode-tab strong {
+  font-size: 13.5px;
+  font-weight: 720;
+  line-height: 19px;
+}
+
+.pf-mode-tab span {
+  font-size: 11.5px;
+  line-height: 16px;
+  opacity: 0.86;
+}
+
+/* 诊断工具模式：把各运维操作与最近一次结果摘要以卡片网格直接展示，
+   替代原来纯 Modal 的入口，让用户一眼看到可执行动作与状态。 */
+.pf-diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pf-diagnostic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.pf-diagnostic-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pf-diagnostic-card-head .anticon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-soft);
+  color: var(--brand);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.pf-diagnostic-card-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pf-diagnostic-card-head strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 740;
+}
+
+.pf-diagnostic-card-head span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.pf-diagnostic-card-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pf-diagnostic-card-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.pf-diagnostic-card-summary span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.pf-diagnostic-card-summary strong {
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 760;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-diagnostic-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.pf-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--r-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+}
+
+.pf-guide-card span { color: var(--ink-3); font-size: 12px; }
+.pf-guide-card strong { color: var(--ink-1); font-size: 14px; font-weight: 600; }
+.pf-guide-card p { margin: 0; color: var(--ink-3); font-size: 12.5px; line-height: 18px; }
+
+.pf-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+.pf-section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pf-section-title .anticon { color: var(--brand); }
+.pf-section-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-schedule-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.pf-schedule-stat {
+  padding: 6px 8px;
+  border-radius: var(--r-1);
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.pf-schedule-stat span { color: var(--ink-3); font-size: 11.5px; }
+.pf-schedule-stat strong { color: var(--ink-1); font-size: 13px; font-weight: 700; }
+
+
+/* 调度 Tab 顶部单行 bar：标题 + 4 个紧凑 pills + 触发按钮，
+   替代原来的 section-head + scheduler-summary 双层结构，
+   减少一层嵌套 chrome。 */
+
+
+
+
+
+
+
+
+
+
+
+
+/* 调度被人工暂停时，弱化背景 + 加左侧警示条，提示该计划不会自动触发。 */
+
+
+
+
+/* 调度计划覆盖编辑表单：每行一个标签 + 控件，下方提示默认时间和生效延迟。 */
+
+
+
+
+
+
+
+
+
+
+/* v3 重构 · 提交 6：移除诡异居中 + devtools hack
+   原代码用 position: relative + left: 50% + transform: translateX(-50%)
+   实现居中，会破坏内部 sticky 元素、z-index 上下文、overflow 等行为。
+   改为标准块级布局 + 父容器 max-width 居中（与 .app-content-v2 一致）。 */
+
+.platform-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 12px 24px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+/* Platform 页 hero 紧凑化：用修饰类只影响本页，不波及首页 / 回测 / 行情等。
+   核心改动：
+   1. 容器 padding 16/28/26 → 12/24/18，整体瘦身；
+   2. hero-actions 不再被 margin-top: auto 推到 hero 底部，改为贴近 meta 文字下方；
+   3. 服务摘要卡去掉 min-height: 100%，让高度按内容自适应；
+   4. KPI 卡 min-height 从 116 → 100，每张更紧凑。 */
+/* v3 重构 · 提交 4：移除 platform-workbench 对 hero 系统的页级 override。
+   .wb-hero-statement 字号（30px）、.wb-kicker 显隐、.wb-hero-copy gap、
+   .wb-hero-copy p.wb-hero-subtitle/meta 字号 — 均已在 hero.css 统一，
+   不再在 platform 单页特殊处理。
+   v3 重构 · 提交 6：将进一步清理 .platform-workbench 容器自身的居中诡异。 */
+
+/* Platform 页服务摘要侧卡：高度按内容自适应，不再被强制与 hero 等高；
+   内部 padding/gap 同步收紧到 10/8，避免出现底部空白的"悬空"感。 */
+.platform-workbench .page-hero-side-card {
+  min-height: 0;
+  padding: 10px 12px;
+  gap: 8px;
+}
+.platform-workbench .page-hero-side-head strong {
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.platform-workbench .page-hero-side-copy strong {
+  font-size: 15px;
+  line-height: 21px;
+}
+.platform-workbench .page-hero-side-metrics {
+  gap: 6px;
+}
+.platform-workbench .page-hero-side-metrics div {
+  padding: 6px 8px;
+}
+.platform-workbench .page-hero-side-metrics strong {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Platform 页 KPI 概览卡：从 116px 降到 100px，让 4 张卡更紧凑；
+   metrics 行的左缩进从 46px 降到 40px 配合图标不缩小。 */
+.platform-workbench .pf-overview-card {
+  min-height: 100px;
+  padding: 8px 12px;
+  gap: 4px;
+}
+.platform-workbench .pf-overview-metrics {
+  padding-left: 40px;
+  gap: 6px;
+}
+.platform-workbench .pf-overview-footer {
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.pf-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 设计稿"新手引导"弹窗：左右留白充足，行间用 1.6 让长段落不拥挤；
+   列表用 1. 2. 3. 4. 自动编号，每条加左侧 4px 品牌色竖条强调顺序。 */
+.pf-quickstart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.pf-quickstart p {
+  margin: 0;
+}
+
+.pf-quickstart-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-quickstart-list li {
+  border-left: 3px solid rgba(var(--brand-rgb), 0.22);
+  padding: 4px 10px;
+  background: rgba(var(--brand-rgb), 0.04);
+  border-radius: 0 6px 6px 0;
+}
+
+.pf-quickstart-list li strong {
+  color: var(--ink-1);
+  font-weight: 720;
+  margin-right: 4px;
+}
+
+.pf-quickstart-tip {
+  padding: 10px 12px;
+  background: rgba(var(--brand-rgb), 0.06);
+  border: 1px dashed rgba(var(--brand-rgb), 0.3);
+  border-radius: 6px;
+  color: var(--brand-ink);
+  font-size: 13px;
+}
+
+.pf-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pf-overview-card,
+.pf-panel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px rgba(var(--shadow-color-rgb), 0.045);
+  min-width: 0;
+}
+
+.pf-overview-card {
+  min-height: 116px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.pf-overview-head,
+.pf-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pf-overview-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pf-overview-title-wrap > strong,
+.pf-panel-title {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 760;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-overview-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--success-rgb), 0.18);
+  /* 设计稿是均匀的雾绿圆底而非渐变；这里改成纯色 + 更浅的色调，
+     让小尺寸图标仍清晰可读。 */
+  background: rgba(var(--bg-soft-rgb), 0.45);
+  color: var(--brand);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.pf-overview-icon img,
+.pf-yahoo-mark img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* 仅在概览卡里把图标放到 22px，让线条粗细与设计稿堆叠数据库图一致。 */
+.pf-overview-icon > img {
+  width: 22px;
+  height: 22px;
+}
+
+.pf-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  /* 图标缩到 36px 后，metric 行的左缩进改为 46px。 */
+  padding-left: 46px;
+}
+
+/* 设计稿部分 KPI 卡片只展示 2 指标（缓存/通知/调度/Feature Flags），
+   网格用 2 列让两指标均匀分布；其它 3 指标卡片仍然走 repeat(3, ...) 默认。 */
+.pf-overview-metrics.is-two-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pf-panel-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pf-middle-grid .pf-panel-metrics {
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 2px;
+}
+
+.pf-middle-grid .pf-panel-metric {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  padding: 4px 0;
+}
+
+.pf-middle-grid .pf-panel-metric + .pf-panel-metric {
+  border-top: 1px solid var(--line-soft);
+}
+
+.pf-middle-grid .pf-panel-metric strong {
+  /* 设计稿中部 metric value 同行展示绝对时间戳 + 相对时间"（2 分钟前）"，
+     强类型 max-width 62% 在 Yahoo 面板长日期 + 长相对时间同时出现时
+     （如 "2026-6-14 22:53:38 （16 小时前）"）会撑出面板右边界并被 ellipsis
+     截成"16 小时…"。这里把 max-width 放宽到 78%，让强类型 + 内嵌 em
+     有足够水平空间完整渲染一行；数值单行省略仍由 text-overflow: ellipsis
+     在溢出 78% 边界时生效。 */
+  max-width: 78%;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: right;
+}
+
+/* 设计稿 Yahoo / 调度心跳 panel 的 metric 标签都是 6 个汉字以内宽度，
+   并保持纵向左对齐成一列。原 flex 用 space-between 让长短标签的右边
+   value 起点不齐。这里给 span 一个 flex-basis: 6em，让 4 行标签的右
+   起点保持一致，value 列从同一 x 开始右对齐展示。 */
+.pf-middle-grid .pf-panel-metric > span {
+  flex: 0 0 6em;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+/* 相对时间（"2 分钟前"）在 strong 内用 em 包裹；设计稿是 12px、淡灰色，
+   与时间戳同行展示，避免视觉过重。 */
+.pf-middle-grid .pf-panel-metric strong em {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pf-panel-metric strong em {
+  color: var(--brand);
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pf-panel-value-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin-left: 6px;
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+
+/* 设计稿 Yahoo / 调度心跳 panel 的 metric 值不带任何装饰小绿点，
+   原 JSX 在 Worker 数量 / 任务拉取成功率 末尾贴了一个 6px 圆点用于
+   "健康可控" 暗示，视觉上比设计稿杂。
+   在中部 panel 隐藏这些点，底部 panel（如果有用）保持不变。 */
+.pf-middle-grid .pf-panel-metric strong > .pf-panel-value-dot {
+  display: none;
+}
+
+.pf-overview-metric,
+.pf-panel-metric,
+.pf-queue-metric,
+.pf-process-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pf-overview-metric span,
+.pf-panel-metric span,
+.pf-queue-metric span,
+.pf-process-metric span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.pf-overview-metric strong,
+.pf-panel-metric strong,
+.pf-queue-metric strong,
+.pf-process-metric strong {
+  color: var(--ink-1);
+  font-size: 15.5px;
+  line-height: 20px;
+  font-weight: 760;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-overview-footer {
+  padding-top: 5px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+  min-width: 0;
+  word-break: break-word;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-overview-footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.pf-overview-sparkline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pf-overview-sparkline svg {
+  flex: 1 1 auto;
+  height: 28px;
+  min-width: 0;
+  overflow: visible;
+}
+
+.pf-overview-sparkline span {
+  flex: 0 0 auto;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.pf-middle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 0.78fr) minmax(0, 1.56fr);
+  gap: 10px;
+}
+
+.pf-middle-grid > .pf-panel-card {
+  height: 232px;
+  overflow: hidden;
+}
+
+.pf-middle-grid > .pf-runtime-card {
+  padding-bottom: 9px;
+}
+
+/* 设计稿所有 panel（中部 Yahoo/调度/进程，底部 队列/日志）的头部都只展示
+   "图标 + 标题"，没有 RUNTIME/SCHEDULER/PROCESSES/QUEUE/LOGS 这种全大写
+   kicker，也没有右上角的 "代理已就绪 / 健康 / 只读 / 容量 X" 状态徽章。
+   这里只做 CSS 隐藏，JSX 结构原样保留：状态语义仍可在 metric 行里读到
+   （成功率、心跳时间、可控/只读 等），同时便于响应式或后续设计调整时
+   通过修改这一段就能重新显示。 */
+.pf-middle-grid > .pf-panel-card .pf-panel-kicker,
+.pf-bottom-grid > .pf-panel-card .pf-panel-kicker,
+.pf-middle-grid > .pf-panel-card > .pf-panel-head > .pf-runtime-status,
+.pf-bottom-grid > .pf-panel-card > .pf-panel-head > .pf-runtime-status {
+  display: none;
+}
+
+/* 隐藏后头部就只剩 icon + 标题，让 title-with-icon 占满整行更贴近设计稿的留白节奏。 */
+.pf-middle-grid > .pf-panel-card > .pf-panel-head,
+.pf-bottom-grid > .pf-panel-card > .pf-panel-head {
+  align-items: center;
+}
+
+.pf-middle-grid > .pf-panel-card .pf-panel-title-with-icon,
+.pf-bottom-grid > .pf-panel-card .pf-panel-title-with-icon {
+  flex: 1 1 auto;
+}
+
+/* 设计稿日志面板头部只有"运行日志（最新 200 条）"这一行标题，没有
+   "1 个日志源 · 200 行"那条灰色副标题，这里一起隐藏；信息仍可通过
+   "展开"弹窗顶部的元数据看到。 */
+.pf-bottom-grid > .pf-panel-card .pf-log-source {
+  display: none;
+}
+
+.pf-panel-title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.pf-yahoo-mark {
+  /* 设计稿 Y! 图标实测 ~26px，原 30px 偏大；调到 26px 并按 4px 间距与标题对齐。 */
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--provider-yahoo) 0%, var(--provider-yahoo-dark) 100%);
+  color: var(--ink-inverse);
+}
+
+/* 设计稿中部 Scheduler / Processes / Queue / Logs 4 个 panel mark
+   圆底色统一为雾绿 rgba(var(--brand-rgb), 0.14) + 白底渐变，与 Yahoo 紫色区分；
+   图标 stroke 用品牌色 var(--brand) 让"健康"语义一致。 */
+
+
+.pf-process-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand-border);
+}
+
+.pf-process-mark img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  stroke: var(--brand);
+}
+
+/* 设计稿 Queue 面板 mark 与中部 Scheduler / Processes 同色，雾绿底。
+   Logs 面板 mark 用浅灰过渡，保留视觉层级。 */
+.pf-queue-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand-border);
+}
+
+.pf-queue-mark img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  stroke: var(--brand);
+}
+
+.pf-yahoo-mark img {
+  /* 设计稿 Yahoo Y! 字母图标实测 ~14px；container 26px 内剩 6px 给四周。 */
+  width: 14px;
+  height: 14px;
+  filter: invert(1);
+}
+
+.pf-runtime-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pf-runtime-status > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.pf-runtime-status.is-ok {
+  color: var(--brand);
+}
+
+.pf-runtime-status.is-ok > i {
+  background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.16);
+}
+
+.pf-runtime-status.is-warning {
+  color: var(--warning);
+}
+
+.pf-runtime-status.is-warning > i {
+  background: var(--warning);
+  box-shadow: 0 0 0 3px rgba(var(--warning-rgb), 0.18);
+}
+
+.pf-panel-kicker {
+  color: var(--ink-4);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.pf-panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.pf-panel-link {
+  color: var(--brand);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 650;
+  margin-inline: auto;
+  /* 设计稿要求 "查看XXX" 链接末尾跟一个右指 chevron。
+     用 inline-flex + ::after 加 SVG 形状的 ">"，不引入新依赖。 */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-panel-link::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  /* 等边三角形指右：用 conic / clip 太重，用一个旋转 45 度的 L 形 border 块。 */
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  border-top-right-radius: 1px;
+}
+
+.pf-panel-link:hover {
+  color: var(--brand-ink);
+}
+
+.pf-panel-link-button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pf-panel-link.is-muted {
+  color: var(--ink-3);
+}
+
+.pf-schedule-list,
+.pf-process-table {
+  display: flex;
+  flex-direction: column;
+  /* 表格中各行 border-bottom 已分隔，原 gap:0 即可；这里加 margin-top 让表头
+     与 panel-head 之间的留白与设计稿一致（4px）。 */
+  gap: 0;
+  margin-top: 4px;
+}
+
+/* 服务进程表与设计稿对比，最后一行（Database）不再需要底部分隔线，
+   避免在 panel 边框前出现两条非常贴近的线。 */
+.pf-process-table .pf-process-row:last-child {
+  border-bottom-color: transparent;
+}
+
+.pf-process-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pf-process-primary strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  line-height: 19px;
+  font-weight: 700;
+  /* 设计稿服务名最长 "Database (PostgreSQL)" 约 168px；面板列宽 96-110px，
+     配合 min-width: 0 + overflow ellipsis 截断成 "Database (P…" 仍可读，
+     避免 "heduler" 这种左侧被切到列外的视觉事故。 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.pf-process-primary span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-process-row {
+  /* 设计稿服务进程表 6 列总和 ~520px；中部 panel 卡约 480-520px 宽。
+     把列宽全部压成 auto 模式，让每列由内容驱动 + 给首两列加 max-width
+     截断，避免 "heduler" 这种被挤出面板边界的视觉事故。 */
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(56px, 0.55fr) minmax(64px, 0.6fr) minmax(80px, 0.7fr) minmax(64px, 0.5fr);
+  gap: 8px;
+  min-height: 26px;
+  padding: 0 6px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: transparent;
+}
+
+.pf-process-row-head {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 650;
+  /* 表头比 body 行更紧凑，与设计稿"服务名称 角色 CPU 内存 运行时长 状态" 行齐高。 */
+  min-height: 22px;
+  padding-top: 0;
+  padding-bottom: 3px;
+  border-bottom-color: var(--line-soft);
+}
+
+.pf-process-meter {
+  display: flex;
+  flex-direction: column;
+  /* 数值与 meter 条之间收紧到 1px，让行总高接近 26px。 */
+  gap: 1px;
+  min-width: 0;
+}
+
+.pf-process-meter strong {
+  color: var(--ink-1);
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 700;
+}
+
+.pf-process-table .pf-process-primary {
+  gap: 1px;
+}
+
+.pf-process-table .pf-process-primary strong,
+.pf-process-table .pf-process-metric strong {
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.pf-process-table .pf-process-primary span {
+  display: none;
+}
+
+.pf-process-meter span {
+  display: block;
+  height: 3px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+/* 没有 CPU/内存数据（如未提权读到 postgres CPU%）时不再保留 3px 空 meter 条，
+   避免那一行比其它行高 4px 让行高不齐。 */
+.pf-process-meter span[style*="width: 0%"] {
+  display: none;
+}
+
+/* 设计稿 meter 条比当前略细，给到 2.5px 让 row 整体高度更接近 28px；
+   同时把背景换成淡品牌色，与设计稿"绿色细条"视觉一致。 */
+.pf-process-table .pf-process-meter span {
+  height: 2.5px;
+  background: var(--grad-meter-success);
+}
+
+.pf-process-status {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.pf-process-dot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-3);
+  /* status 字号同步降到 11.5px / 16px，避免徽章比行高更突出。 */
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pf-process-dot-status i {
+  /* 状态圆点从 6px 收紧到 5px，与设计稿的 ●健康 标签视觉对应；
+     设计稿圆点为纯色实心点，去掉之前的 2.5px 浅灰 halo。 */
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.pf-process-dot-status.is-ok {
+  color: var(--brand);
+}
+
+.pf-process-dot-status.is-warning {
+  color: var(--warning);
+}
+
+.pf-process-dot-status.is-danger {
+  color: var(--warning);
+}
+
+.pf-process-dot-status.is-muted {
+  color: var(--ink-3);
+}
+
+.pf-process-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-process-table-full {
+  max-height: min(56vh, 560px);
+  overflow: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-surface);
+}
+
+/* 服务进程全宽表格列定义：6 列总和约 720px，
+   把列宽放宽（CPU/内存 80~96px，运行时 96px），避免出现截图里的
+   "168MB / 73% / 6.5MB" 几个值挤在同一格的塌陷事故。 */
+.pf-process-table-full .pf-process-row {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr) minmax(80px, 0.65fr) minmax(96px, 0.7fr) minmax(96px, 0.7fr) minmax(72px, 0.5fr);
+  min-height: 44px;
+  padding: 10px 14px;
+  gap: 10px;
+}
+
+/* 主行（聚合后的服务名 + 角色）隐藏第一格的命令行/PID 标签，避免挤列；
+   命令行与子进程实例折叠到二级行 / Popover 里展示。角色/PID 列仍保留 PID 文本；
+   实例徽章 pf-process-instance-badge 例外显示。 */
+.pf-process-table-full .pf-process-row.pf-process-row-main .pf-process-primary:first-child span:not(.pf-process-instance-badge) {
+  display: none;
+}
+
+/* 实例徽章：紧贴服务名，展示同服务的进程实例数；>1 时显示，悬停高亮。
+   显式重置 display/字体相关属性，避免被 .pf-process-primary span 的通用样式覆盖。 */
+.pf-process-instance-badge {
+  display: inline-flex !important;
+  align-items: center;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(var(--brand-rgb), 0.1);
+  color: var(--brand-ink);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 650;
+  cursor: default;
+  vertical-align: middle;
+}
+
+/* 二级子进程行：缩进 + 浅底，承载同服务的其它 PID 与命令行。 */
+.pf-process-table-full .pf-process-row.pf-process-row-sub {
+  background: rgba(var(--brand-rgb), 0.04);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  padding-top: 6px;
+  padding-bottom: 6px;
+  min-height: 32px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr) minmax(80px, 0.65fr) minmax(96px, 0.7fr) minmax(96px, 0.7fr) minmax(72px, 0.5fr);
+}
+.pf-process-table-full .pf-process-row.pf-process-row-sub .pf-process-primary strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.pf-process-table-full .pf-process-row.pf-process-row-sub .pf-process-meter strong,
+.pf-process-table-full .pf-process-row.pf-process-row-sub .pf-process-metric strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.pf-process-table-full .pf-process-row.pf-process-row-sub .pf-process-meter span {
+  display: none;
+}
+
+/* CPU/内存超阈值染色：>60% warning、>85% danger，仅作用于主行聚合值。 */
+.pf-process-table-full .pf-process-row.pf-process-row-main .pf-process-meter.is-warning strong {
+  color: var(--warning);
+}
+.pf-process-table-full .pf-process-row.pf-process-row-main .pf-process-meter.is-danger strong {
+  color: var(--warning);
+}
+.pf-process-table-full .pf-process-row.pf-process-row-main .pf-process-meter.is-warning span {
+  background: var(--grad-meter-warning);
+}
+.pf-process-table-full .pf-process-row.pf-process-row-main .pf-process-meter.is-danger span {
+  background: var(--grad-meter-danger);
+}
+
+.pf-process-table-full .pf-process-row-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 32px;
+  background: color-mix(in srgb, var(--bg-surface) 94%, var(--bg-soft));
+  backdrop-filter: blur(8px);
+}
+
+.pf-process-table-full .pf-process-primary {
+  gap: 3px;
+}
+
+.pf-process-table-full .pf-process-primary span,
+.pf-process-table-full .pf-process-metric span {
+  display: block;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-process-table-full .pf-process-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pf-yahoo-sync-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pf-yahoo-sync-summary,
+.pf-yahoo-sync-facts,
+.pf-yahoo-sync-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-yahoo-sync-summary > div,
+.pf-yahoo-sync-facts > div,
+.pf-yahoo-sync-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.pf-yahoo-sync-summary span,
+.pf-yahoo-sync-facts span,
+.pf-yahoo-sync-metrics span,
+.pf-yahoo-sync-row-head span,
+.pf-yahoo-sync-row-foot small {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.pf-yahoo-sync-summary strong,
+.pf-yahoo-sync-facts strong,
+.pf-yahoo-sync-metrics strong,
+.pf-yahoo-sync-row-head strong {
+  min-width: 0;
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-yahoo-sync-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf-yahoo-sync-section h4 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.pf-yahoo-sync-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf-yahoo-sync-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-surface);
+}
+
+.pf-yahoo-sync-row-head,
+.pf-yahoo-sync-row-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pf-yahoo-sync-row-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pf-queue-detail-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-queue-detail-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-queue-detail-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.pf-queue-detail-summary span,
+.pf-queue-detail-primary span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.pf-queue-detail-summary strong,
+.pf-queue-detail-primary strong,
+.pf-queue-detail-progress strong {
+  min-width: 0;
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-queue-detail-list {
+  display: flex;
+  flex-direction: column;
+  max-height: min(56vh, 560px);
+  overflow: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-surface);
+}
+
+.pf-queue-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.72fr) minmax(72px, 0.58fr) minmax(0, 1.05fr) minmax(0, 0.86fr) minmax(72px, 0.52fr);
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.pf-queue-detail-row:last-child {
+  border-bottom-color: transparent;
+}
+
+.pf-queue-detail-row-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 32px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--bg-surface) 94%, var(--bg-soft));
+  backdrop-filter: blur(8px);
+}
+
+.pf-queue-detail-primary,
+.pf-queue-detail-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pf-queue-detail-progress span {
+  display: block;
+  height: 4px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--grad-meter-success);
+}
+
+.pf-metadata-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pf-metadata-modal section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf-metadata-modal h4 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 760;
+}
+
+.pf-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-metadata-item,
+.pf-metadata-row {
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+}
+
+.pf-metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.pf-metadata-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pf-metadata-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.9fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.pf-metadata-row:last-child {
+  border-bottom: 0;
+}
+
+.pf-metadata-item strong,
+.pf-metadata-row strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 760;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-metadata-item span,
+.pf-metadata-row span,
+.pf-metadata-item small,
+.pf-metadata-row small {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-diagnostic-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-diagnostic-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-diagnostic-summary div,
+.pf-diagnostic-facts div,
+.pf-diagnostic-error {
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.pf-diagnostic-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.pf-diagnostic-summary span,
+.pf-diagnostic-facts span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.pf-diagnostic-summary strong,
+.pf-diagnostic-facts strong {
+  color: var(--ink-1);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 760;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-diagnostic-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pf-diagnostic-check {
+  display: grid;
+  grid-template-columns: 72px minmax(96px, 0.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--bg-sunken);
+}
+
+.pf-diagnostic-check:last-child {
+  border-bottom: 0;
+}
+
+.pf-diagnostic-check strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 760;
+}
+
+.pf-diagnostic-check small {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-diagnostic-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-diagnostic-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.pf-diagnostic-error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-color: rgba(var(--up-rgb), 0.24);
+  background: rgba(var(--bg-soft-rgb), 0.82);
+}
+
+.pf-diagnostic-error strong {
+  color: var(--warning);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.pf-diagnostic-error span {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.pf-cleanup-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-cleanup-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-cleanup-detail div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.pf-cleanup-detail span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.pf-cleanup-detail strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 740;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.78fr) minmax(0, 1.22fr);
+  gap: 10px;
+}
+
+.pf-queue-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 设计稿"队列概览"卡片把面板标题和 4 个 metric 拍在同一行（等待中 / 运行中 /
+   已完成（今日）/ 失败（今日）），chart 整宽放在下方。原实现 panel-card 是
+   flex column 让 head 和 grid 上下堆叠，看起来比设计稿松散一截。
+   这里用 CSS Grid 重排第 1 张底部卡：
+     行 1：head（占 auto 列） + queue-grid（占剩余空间）
+     行 2：chart 横向铺满
+     行 3：panel-links 横向铺满
+   不需要改 JSX，全 CSS 实现像素对齐。 */
+.pf-bottom-grid > .pf-panel-card:first-child {
+  display: grid;
+  grid-template-columns: minmax(160px, auto) minmax(0, 1fr);
+  grid-template-areas:
+    "head metrics"
+    "chart chart"
+    "links links";
+  column-gap: 18px;
+  row-gap: 10px;
+  align-items: center;
+}
+
+.pf-bottom-grid > .pf-panel-card:first-child > .pf-panel-head {
+  grid-area: head;
+  align-self: center;
+}
+
+.pf-bottom-grid > .pf-panel-card:first-child > .pf-queue-grid {
+  grid-area: metrics;
+  /* 标签字号收紧，整行高度才能贴齐 panel head 的 30px 图标。 */
+}
+
+.pf-bottom-grid > .pf-panel-card:first-child .pf-queue-metric span {
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.pf-bottom-grid > .pf-panel-card:first-child .pf-queue-metric strong {
+  font-size: 22px;
+  line-height: 26px;
+  margin-top: 2px;
+}
+
+.pf-bottom-grid > .pf-panel-card:first-child > .pf-queue-chart {
+  grid-area: chart;
+}
+
+.pf-bottom-grid > .pf-panel-card:first-child > .pf-panel-links {
+  grid-area: links;
+}
+
+.pf-queue-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 4px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--grad-card-success);
+}
+
+.pf-queue-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 650;
+}
+
+.pf-queue-chart svg {
+  width: 100%;
+  /* 设计稿 chart 内容高度 ~135px，原 118px 让趋势线过扁；同步抬高到 140px。 */
+  max-height: 140px;
+  height: auto;
+  display: block;
+}
+
+.pf-queue-axis,
+.pf-queue-gridline {
+  fill: none;
+  stroke-width: 1;
+}
+
+.pf-queue-axis {
+  stroke: rgba(var(--ink-4-rgb), 0.42);
+}
+
+.pf-queue-gridline {
+  stroke: rgba(var(--line-rgb), 0.86);
+  stroke-dasharray: 3 5;
+}
+
+.pf-queue-line {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 设计稿 chart 区在等待队列样本时仍保留轴 / 网格 / 占位横线视觉；
+   占位横线用更细的虚线灰绿色，与真实数据折线（粗实线品牌绿）区分。 */
+.pf-queue-line-placeholder {
+  stroke: rgba(var(--success-rgb), 0.32);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.pf-queue-axis-label,
+.pf-queue-time-label {
+  fill: var(--ink-3);
+  /* 字号 9px → 10px，对齐设计稿 X/Y 轴刻度可读性。 */
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.pf-queue-time-label {
+  /* 7 个均匀分布的时间标签从居中锚定改为中心对齐，避免边界标签被裁切。 */
+  text-anchor: middle;
+}
+
+/* 首末两个时间标签靠左 / 靠右锚定，避免溢出 chart 边界。 */
+.pf-queue-chart svg .pf-queue-time-label:first-of-type {
+  text-anchor: start;
+}
+
+.pf-queue-chart svg .pf-queue-time-label:last-of-type {
+  text-anchor: end;
+}
+
+/* 没有 queue 时序数据时 Empty 占位需要撑住与 SVG 同等高度，
+   避免 chart 高度突然塌成 60px 让整张 panel 在加载/无数据时跳动。 */
+.pf-queue-chart-empty {
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-queue-chart-empty .ant-empty-description {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* chart-head 文字 (吞吐量趋势 jobs/min) 字号收紧 12 → 11.5 px，
+   让选择器 + 标题在窄列宽下不挤出。 */
+.pf-queue-chart-head {
+  font-size: 11.5px;
+}
+
+.pf-log-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  /* 设计稿 toolbar 的 select/input/button 间距更紧凑，从 6px 收到 4px。 */
+  gap: 4px;
+  align-items: center;
+}
+
+/* pf-log-toolbar 内 4 列元素的具体尺寸：日志级别 Select 固定 132px，
+   关键字 Input 占 1fr，2 个 Button auto（icon size）。
+   原 inline style 提到此处。 */
+.pf-log-level-select { width: 132px; }
+
+/* 关键字 Input 的搜索 icon 与 platform-logs-empty 的提示文案
+   （"尝试切换服务..."）颜色 / 字号统一在 CSS。 */
+.pf-log-search-icon { color: var(--ink-4); }
+.pf-log-empty-hint  { color: var(--ink-3); font-size: 13px; }
+
+/* 全屏日志弹窗 top 偏移 + 空态 24px 内边距。原 inline style 提到此处。 */
+.pf-log-modal-top       { top: 24px; }
+.pf-logs-empty-padded   { padding: 24px; }
+
+/* 设计稿运行日志面板的 toolbar 控件比 antd 默认 size=middle 更小，
+   让 "全部级别 / 搜索框 / 自动滚动 / 展开" 4 个控件能塞在标题右侧不换行。 */
+.pf-log-head .ant-select,
+.pf-log-head .ant-input-affix-wrapper,
+.pf-log-head .ant-btn {
+  font-size: 12.5px;
+}
+
+.pf-log-head .ant-btn {
+  height: 30px;
+  padding-inline: 10px;
+}
+
+.pf-log-head .ant-select-selector,
+.pf-log-head .ant-input-affix-wrapper {
+  min-height: 30px;
+}
+
+.pf-log-head {
+  align-items: center;
+}
+
+.pf-log-head > div:first-child {
+  flex: 0 0 auto;
+}
+
+.pf-log-head .pf-log-toolbar {
+  flex: 1 1 auto;
+  max-width: 920px;
+  min-width: 0;
+}
+
+.pf-log-source {
+  max-width: 320px;
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-log-viewport {
+  min-height: 158px;
+  max-height: 178px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  /* 设计稿日志行间距很紧（~2-3px），原 7px 让 viewport 只能塞 6-7 行；
+     这里收到 2px，让 5 行设计稿等同高度能展示更多行。 */
+  gap: 2px;
+}
+
+.pf-log-line {
+  display: grid;
+  /* 设计稿时间列 ~170px、级别列 ~52px、组件列 ~96px，紧凑无内边距。 */
+  grid-template-columns: 168px 50px 100px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+
+.pf-log-line code {
+  color: var(--ink-2);
+  /* 字号从 12.5px / line-height 18px 收到 12px / 17px，单行高度 ~17px 接近设计稿。 */
+  font-size: 12px;
+  line-height: 17px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 全屏展开日志 Modal 主体：等宽字体 + 行号 + 自适应高度。
+   沿用 pf-log-level tone 体系，仅多出左侧 4 字符行号。 */
+.pf-log-modal-body {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 19px;
+  color: var(--ink-2);
+  background: var(--bg-surface);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pf-log-modal-line {
+  display: grid;
+  grid-template-columns: 44px 176px 64px 120px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  min-width: 0;
+  padding: 1px 0;
+}
+
+.pf-log-modal-lineno {
+  color: var(--ink-4);
+  font-size: 11.5px;
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-log-time,
+.pf-log-component {
+  color: var(--ink-3);
+  /* 时间与组件列字号收紧到 11.5px / 17px，与 .pf-log-line code 行高对齐。 */
+  font-size: 11.5px;
+  line-height: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-log-component {
+  color: var(--ink-2);
+  font-weight: 680;
+}
+
+.pf-log-line .pf-log-level {
+  /* 单行 viewport 内的级别徽章不需要高 22px，收到 17px 与文本行齐高。 */
+  min-height: 17px;
+  padding: 0 6px;
+}
+
+/* 设计稿运行日志面板的 viewport 不展示级别徽章 (INFO/WARN/ERROR 这种带背景的
+   药丸)，仅用 [组件名] 前缀+消息文本颜色做区分。这里在 viewport 模式下把徽章
+   退化成纯文字 + 颜色，移除背景与圆角；展开 modal 里仍保留药丸样式不变。 */
+.pf-log-line .pf-log-level.is-info,
+.pf-log-line .pf-log-level.is-warning,
+.pf-log-line .pf-log-level.is-error,
+.pf-log-line .pf-log-level.is-neutral {
+  background: transparent;
+  padding: 0;
+  font-weight: 700;
+}
+
+.pf-log-modal-line code {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 19px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pf-log-level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.pf-log-level.is-info {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.pf-log-level.is-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.pf-log-level.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pf-log-level.is-neutral {
+  background: var(--bg-soft);
+  color: var(--ink-3);
+}
+
+.platform-logs-empty {
+  min-height: 208px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+@media (max-width: 1279px) {
+  .pf-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-diagnostics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-mode-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pf-panel-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .platform-workbench {
+    width: calc(100vw - 32px);
+    margin-top: -20px;
+    padding: 18px;
+  }
+
+}
+
+@media (max-width: 720px) {
+  .platform-workbench {
+    width: calc(100vw - 24px);
+    margin-top: -12px;
+    padding: 14px;
+  }
+
+  .pf-overview-grid,
+  .pf-panel-metrics,
+  .pf-log-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-mode-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-diagnostics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-diagnostic-card-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-process-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+
+  .pf-log-head {
+    align-items: flex-start;
+  }
+
+  .pf-log-head .pf-log-toolbar {
+    width: 100%;
+    max-width: none;
+  }
+
+
+
+  .pf-log-line,
+  .pf-log-modal-line {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .pf-log-modal-lineno {
+    display: none;
+  }
+
+  .pf-overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

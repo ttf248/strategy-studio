@@ -1,0 +1,12 @@
+<!--
+  Lucide "cloud" + 自绘 "API" 文字 (MIT License) — 用于"API 服务" KPI 卡片头图标。
+  联网下载来源：https://github.com/lucide-icons/lucide/blob/main/icons/cloud.svg
+  设计稿 ui/运行维护.png 中"API 服务"图标是云内叠加 "API" 文字（Lucide cloud 形状 + 中部居中 API 字样），
+  原始 Lucide cloud 不带文字，这里在云内添加 text 节点 "API" 来对齐设计稿像素。
+  原始图标用 currentColor，作为 <img> 加载时不继承外层 CSS，
+  这里把 stroke 硬编码为品牌色 #2f6b57，与其他 KPI 卡 SVG 保持一致。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f6b57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+  <text x="12" y="17" font-size="5.2" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#2f6b57" stroke="none" letter-spacing="0.3">API</text>
+</svg>

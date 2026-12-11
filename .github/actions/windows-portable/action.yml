@@ -1,0 +1,38 @@
+name: Build Windows portable ZIP
+description: Build, verify and upload the Windows x64 distribution.
+inputs:
+  retention-days:
+    description: Days to retain the verified Actions artifact.
+    default: "14"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+        architecture: x64
+    - uses: actions/setup-node@v5
+      with:
+        node-version: "22.23.5"
+        cache: npm
+        cache-dependency-path: frontend/package-lock.json
+    - name: Build Windows standalone frontend
+      shell: pwsh
+      working-directory: frontend
+      run: |
+        npm ci
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        npm run build
+    - name: Bundle Windows runtimes and app
+      shell: pwsh
+      run: python tools/build_windows_portable.py
+    - name: Verify packaged CLI and web launchers
+      shell: pwsh
+      run: python tools/verify_windows_portable.py dist/strategy-studio-windows-x64.zip --unicode-path
+    - uses: actions/upload-artifact@v6
+      with:
+        name: strategy-studio-windows-x64
+        path: dist/strategy-studio-windows-x64.zip
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: ${{ inputs.retention-days }}

@@ -1,0 +1,300 @@
+{
+  "baseline_commit": "a99f1158",
+  "fixture": {
+    "engine": "SQLite memory",
+    "templates": 1000,
+    "active_templates": 800,
+    "json_bytes_per_template_approximately": 8192,
+    "other_snapshot_inputs": "fixed; no SQL"
+  },
+  "cases": {
+    "compact-1": {
+      "before": {
+        "ms": [
+          100.141,
+          93.835,
+          118.397,
+          97.516,
+          111.437
+        ],
+        "median_ms": 100.141,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          800,
+          800,
+          800,
+          800,
+          800
+        ]
+      },
+      "after": {
+        "ms": [
+          4.569,
+          1.376,
+          1.094,
+          1.145,
+          1.034
+        ],
+        "median_ms": 1.145,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "complete_response_equal": true
+    },
+    "full-1": {
+      "before": {
+        "ms": [
+          83.366,
+          87.724,
+          85.673,
+          77.168,
+          228.281
+        ],
+        "median_ms": 85.673,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          800,
+          800,
+          800,
+          800,
+          800
+        ]
+      },
+      "after": {
+        "ms": [
+          0.963,
+          0.983,
+          1.135,
+          1.025,
+          1.038
+        ],
+        "median_ms": 1.025,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "complete_response_equal": true
+    },
+    "full-80": {
+      "before": {
+        "ms": [
+          74.012,
+          92.322,
+          95.342,
+          82.767,
+          79.135
+        ],
+        "median_ms": 82.767,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          800,
+          800,
+          800,
+          800,
+          800
+        ]
+      },
+      "after": {
+        "ms": [
+          6.733,
+          5.95,
+          6.958,
+          5.641,
+          5.246
+        ],
+        "median_ms": 5.95,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          80,
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "complete_response_equal": true
+    },
+    "full-200": {
+      "before": {
+        "ms": [
+          84.683,
+          96.194,
+          84.78,
+          73.158,
+          71.3
+        ],
+        "median_ms": 84.683,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          800,
+          800,
+          800,
+          800,
+          800
+        ]
+      },
+      "after": {
+        "ms": [
+          17.734,
+          19.087,
+          22.532,
+          19.234,
+          13.267
+        ],
+        "median_ms": 19.087,
+        "sql_count": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "templates_materialized": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "complete_response_equal": true
+    }
+  },
+  "source_sha256": {
+    "strategy_studio/domains/workbench/__init__.py": "ce4eb49df623e96d09c1999506c564de6043eb2f7853f01d1acbd9995842bdea",
+    "strategy_studio/persistence/repositories/templates.py": "53c15fb109d1b1ea13d32cfc0defad5a60b714bd88a9386a6e69f3039693dd93"
+  },
+  "real_database": {
+    "compact_home_snapshot_before_after_equal": true,
+    "summary_clock": "fixed 2026-01-01; all fields retained",
+    "jobs": 1,
+    "reports": 1,
+    "visible_templates": 1
+  },
+  "tests": {
+    "new_tests_before": {
+      "passed": 2,
+      "failed": 15
+    },
+    "new_tests_after_passed": 17,
+    "related_tests_passed": 34,
+    "domain_application_api_tests": {
+      "passed": 1288,
+      "skipped": 6,
+      "subtests_passed": 23
+    },
+    "repository_tests": {
+      "passed": 102,
+      "subtests_passed": 43
+    },
+    "production_browser_tests": {
+      "passed": 9,
+      "failed": 0,
+      "current_source_api_port": 8002
+    },
+    "layout": {
+      "routes": [
+        "/",
+        "/dashboard"
+      ],
+      "widths_px": [
+        390,
+        1600
+      ],
+      "complete_states_equal": true,
+      "screenshots": {
+        "0-1600-dashboard.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1756800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-1600-home.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 1756800,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-dashboard.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 711750,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        },
+        "0-390-home.png": {
+          "equal": true,
+          "changed_pixels": 0,
+          "total_pixels": 711750,
+          "channel_tolerance": 8,
+          "maximum_channel_delta": 0
+        }
+      },
+      "masked": false
+    }
+  },
+  "limits": {
+    "minimum": 1,
+    "maximum": 200,
+    "default": 80,
+    "template_catalog": "unlimited unless caller explicitly requests a limit",
+    "compact_cache_ttl_seconds": 10
+  },
+  "scope": "仅量测工作台模板读取：SQLite 内存样本，其他快照输入固定且没有SQL，每组5次冷缓存采样。不是完整真实接口耗时或PostgreSQL基准；SQL次数均为1，减少的是读取/解析/序列化数量。没有把此次后端优化归因于此前浏览器500ms预算失败。",
+  "raw_artifacts_directory": ".run/site-refactor/"
+}

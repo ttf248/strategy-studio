@@ -1,0 +1,2732 @@
+/* =========================================================
+   layouts.css · 通用布局系统
+   page-stack / page-section / section-card / 三栏 / 表单网格 / 表格
+   ========================================================= */
+
+/* —— 页面级垂直堆栈（v3 统一布局系统，12px 节奏） ———————————— */
+.page-stack { display: flex; flex-direction: column; gap: var(--s-3); }
+
+/* —— 页面分区 ————————————————————————————————— */
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.page-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 28px;
+}
+
+.page-section-title {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-h3);
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.page-section-meta {
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+  line-height: 18px;
+}
+
+/* —— 主内容 + 边栏（报告详情、配置页） ————————— */
+.layout-main-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+
+/* —— 三栏工作台（行情、回测等） ——————————————— */
+.layout-three-col {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1fr) minmax(300px, 0.85fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+
+/* —— 通用卡片容器 ————————————————————————————— */
+.section-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-3);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+/* —— 指标网格 ————————————————————————————————— */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-3);
+}
+
+.metric-grid.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metric-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.metric-grid.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* —— 通用数据表格 ————————————————————————————— */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-sm);
+  line-height: 20px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.data-table th {
+  color: var(--ink-2);
+  font-weight: 650;
+  background: var(--bg-soft);
+}
+
+.data-table td { color: var(--ink-1); }
+
+.data-table tbody tr:hover { background: var(--bg-soft); }
+
+/* —— 表单网格 ————————————————————————————————— */
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.form-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+
+/* —— Range Slider · 数值范围 ——————————————————— */
+.range-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-slider .ant-slider { flex: 1 1 auto; }
+
+.range-slider-value {
+  min-width: 84px;
+  padding: 4px 10px;
+  border-radius: var(--r-1);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-1);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* —— Input Affix · 带前缀的输入 ————————————————— */
+.input-affix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-affix-prefix {
+  color: var(--ink-4);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== from globals.css line 2673 - 5699 · 通用页面骨架 (v3) ===== */
+/* =========================================================
+   2. 通用页面骨架（v3 统一布局系统）
+   ========================================================= */
+
+/* 页面分区：带标题的独立内容块 */
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.page-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 28px;
+}
+
+.page-section-title {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 760;
+}
+
+.page-section-meta {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* 主内容 + 边栏（报告详情、配置页等） */
+.layout-main-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+
+/* 三栏工作台（行情、回测等） */
+.layout-three-col {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1fr) minmax(300px, 0.85fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+
+/* 通用卡片容器 */
+.section-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-4);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+/* 指标网格：2/3/4 列自适应 */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-3);
+}
+
+.metric-grid.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metric-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.metric-grid.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* 数据表格：统一紧凑扫读 */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.data-table th {
+  color: var(--ink-2);
+  font-weight: 650;
+  background: var(--bg-soft);
+}
+
+.data-table td {
+  color: var(--ink-1);
+}
+
+.data-table tbody tr:hover { background: var(--bg-soft); }
+
+/* 表单网格 */
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.form-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+
+/* —— 已删除（v3 重构 · 提交 2）：cockpit-* / dashboard-side-card /
+   dashboard-job-focus / dashboard-report-focus / dashboard-report-metrics /
+   dashboard-mini-report-list / dashboard-focus-metrics / dash-greeting /
+   dash-focus* / dash-empty / dash-side* 均为 dashboard v1 旧骨架，无引用。 —— */
+
+/* action-button-reset：reports-view / sync-recent-jobs / market-ticker-board
+   在按钮行内重置浏览器 button 默认样式，仍有引用，保留。 */
+.action-button-reset {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 顶部 Hero 内的分市场水平条，5 列横向排列；
+   替代旧的 mr-market-grid 多卡片网格。 */
+.mr-market-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mr-market-strip-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--r-2);
+  border: 1px solid rgba(var(--brand-rgb), 0.1);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.mr-market-strip-cell header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mr-market-strip-cell header strong {
+  color: var(--ink-1);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 720;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mr-market-strip-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mr-market-strip-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mr-market-strip-metrics span {
+  color: var(--ink-3);
+  font-size: 10.5px;
+  line-height: 14px;
+}
+
+.mr-market-strip-metrics strong {
+  color: var(--ink-1);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mr-market-strip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.mr-market-strip-pills .tag-pill {
+  height: 18px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+
+/* 顶部 Hero 侧栏的链接样式，与 page-hero-side-actions 风格统一 */
+.page-hero-side-link {
+  color: var(--brand-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  transition: background 140ms ease;
+}
+
+.page-hero-side-link:hover {
+  background: rgba(var(--brand-rgb), 0.18);
+}
+
+/* 行情研究页 v4 双段式指挥台：
+   - .mr-command：包住整个研究指挥台，含模式 Tabs + 同步操作段 + 数据浏览段。
+   - .mr-action-row：同步操作段三栏（同步配置 / 当前样本 / 焦点任务），40%/30%/30%。
+   - .mr-browse-row：数据浏览段双栏（Ticker 榜 / 同步历史），70%/30%。
+   - .mr-sample-card：当前样本卡，承接 .mr-right-card 的 card 视觉。
+   - .mr-action-stage：同步配置 stage，弱化 v3 阶段的"同步配置"标题。
+   v3 阶段的 .mr-stage-grid / .mr-primary-grid / .mr-research-grid 等
+   已被本套布局替代。 */
+
+/* 通用右侧卡 / 当前样本卡：与 .mr-focus-card / .mr-sidebar-jobs 视觉骨架一致。 */
+.mr-right-card,
+.mr-sample-card,
+.mr-ticker-board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+/* 行情数据页模式切换行：包住 antd Segmented，控制在单行等宽分段。 */
+.md-segmented-row {
+  display: flex;
+  width: 100%;
+}
+
+.md-segmented-row .ant-segmented {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  padding: 3px;
+}
+
+.md-segmented-row .ant-segmented-item {
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.md-segmented-row .ant-segmented-item-label {
+  padding: 6px 14px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-config-stage .bt-panel-body {
+  gap: 12px;
+  padding: 12px 14px 14px;
+}
+
+.md-single-form,
+.md-batch-form,
+.md-macro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.md-freshness-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.md-form-hint {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.md-recent-jobs .bt-panel-body {
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+
+.md-job-progress-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.mr-side-card-head h3,
+.mr-right-card h3 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 760;
+}
+
+.mr-side-card-head span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mr-sample-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mr-sample-tab,
+.mr-interval-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.mr-sample-tab.is-active,
+.mr-interval-chip.is-active {
+  border-color: rgba(var(--brand-rgb), 0.18);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+.mr-sample-tab:hover:not(.is-active),
+.mr-interval-chip:hover:not(.is-active) {
+  border-color: var(--line);
+  color: var(--ink-1);
+}
+
+.mr-search-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.mr-sync-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mr-primary-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mr-primary-meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+}
+
+.mr-primary-meta-cell span {
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.mr-primary-meta-cell strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 720;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mr-inline-note {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+  flex: 1 1 260px;
+}
+
+.mr-mini-row-main span,
+.mr-mini-row-meta small,
+.mr-progress-head span,
+.mr-metric-list span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.mr-mini-row-main strong,
+.mr-progress-head strong,
+.mr-metric-list strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mr-interval-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mr-interval-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mr-sample-list-head,
+.mr-side-card-head,
+.mr-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mr-sample-list-head {
+  align-items: baseline;
+}
+
+.mr-sample-list-head strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mr-sample-list-head span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.mr-sample-list,
+.mr-mini-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 已入库样本列表在标的多时限制高度，避免撑长左栏卡片导致页面过长。 */
+.mr-sample-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mr-sample-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.mr-sample-row.is-active {
+  border-color: var(--brand-border-soft);
+  background: var(--brand-tint-2);
+}
+
+.mr-sample-row-main,
+.mr-mini-row-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.mr-sample-row-main.action-button-reset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.mr-sample-row-main.action-button-reset:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 3px;
+  border-radius: var(--r-1);
+}
+
+.mr-sample-row-main strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 760;
+}
+
+.mr-sample-row-main span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mr-sample-row-side {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.mr-sample-row-side .ant-btn-text,
+.mr-mini-row-side .ant-btn-text {
+  color: var(--ink-3);
+  border-radius: 999px;
+}
+
+.mr-sample-row-side .ant-btn-text:not(.ant-btn-dangerous):hover,
+.mr-mini-row-side .ant-btn-text:not(.ant-btn-dangerous):hover {
+  color: var(--brand-ink) !important;
+  background: var(--brand-soft) !important;
+}
+
+.mr-primary-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.85fr);
+  gap: 8px;
+}
+
+.mr-dual-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mr-impact-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 9px 10px;
+  border-radius: var(--r-2);
+  border: 1px dashed var(--line);
+  background: var(--bg-soft);
+}
+
+.mr-impact-note strong {
+  color: var(--brand-ink);
+  font-size: 11.5px;
+  line-height: 18px;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+.mr-impact-note span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 18px;
+}
+
+.mr-impact-note.is-quality {
+  margin-top: 0;
+}
+
+.mr-mini-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.mr-mini-row-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mr-mini-row-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mr-inline-link {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mr-inline-link {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.mr-right-card {
+  gap: 14px;
+}
+
+/* 当前样本卡压缩：相比 mr-right-card 的 14px gap 收得更紧，
+   让"标题头 + 4 列指标 + 3 列按钮"的高度贴近数据准备工作台卡。 */
+.mr-sample-card {
+  gap: 10px;
+}
+
+.mr-ticker-board-head .ant-btn {
+  flex-shrink: 0;
+}
+
+.mr-ticker-board {
+  min-height: 320px;
+  padding: 12px;
+  gap: 10px;
+  border-radius: 14px;
+}
+
+.mr-market-switch {
+  display: none;
+}
+
+.mr-market-switch-tab {
+  display: none;
+}
+
+.mr-board-warning {
+  padding: 8px 10px;
+  border-radius: var(--r-2);
+  border: 1px solid rgba(var(--warning-rgb), 0.22);
+  background: rgba(var(--warning-soft-rgb), 0.9);
+  color: var(--accent-ink);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mr-ticker-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 180px;
+}
+
+.mr-history-row {
+  align-items: start;
+}
+
+.mr-history-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.mr-history-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px 10px;
+  width: 100%;
+}
+
+.mr-history-detail-grid small {
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 同步历史 — 运行中任务的进度条布局 */
+.mr-history-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.mr-history-progress .ant-progress {
+  margin: 0;
+}
+
+.mr-history-progress-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.mr-history-progress-detail small {
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mr-ticker-row {
+  display: grid;
+  grid-template-columns: 36px minmax(90px, 1.2fr) minmax(60px, 0.7fr) minmax(62px, 0.7fr) minmax(76px, 0.8fr) minmax(108px, 1fr) 52px;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 列头与数据行：用负 margin 把 grid 横向延展到 card 内容边缘，
+   让"#1"等 cell 与上方标题"市场合约行情"左对齐，
+   右侧操作列与"刷新"按钮右对齐；保留 10px 视觉内边距给按钮呼吸空间。 */
+.mr-ticker-row-head,
+.mr-ticker-row-button {
+  margin-left: -10px;
+  margin-right: -10px;
+  width: calc(100% + 20px);
+}
+
+.mr-ticker-row-head {
+  padding: 0 10px 4px;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 650;
+}
+
+.mr-ticker-row-button {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.mr-ticker-row-button:hover,
+.mr-ticker-row-button.is-active {
+  border-color: var(--brand-border-soft);
+  background: var(--brand-tint-2);
+}
+
+.mr-ticker-row-button:hover {
+  transform: translateY(-1px);
+}
+
+.mr-ticker-row-main {
+  display: contents;
+}
+
+.mr-ticker-row-main:focus-visible .mr-ticker-symbol-cell strong {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 3px;
+  border-radius: var(--r-1);
+}
+
+.mr-ticker-rank {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mr-ticker-symbol-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mr-ticker-symbol-cell strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 780;
+}
+
+.mr-ticker-symbol-cell small,
+.mr-ticker-sample small,
+.mr-ticker-board-foot {
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.mr-ticker-symbol-cell small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mr-ticker-number,
+.mr-ticker-sample {
+  color: var(--ink-1);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.mr-ticker-number.is-up {
+  color: var(--up);
+}
+
+.mr-ticker-number.is-down {
+  color: var(--down);
+}
+
+.mr-ticker-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+/* 周期覆盖列：把 ticker.intervals 数组（如 ["1d","15m","1m"]）渲染成 pill 行，
+   一眼看出该合约的数据完整度，决定能否跑对应周期的回测。
+   - 与 mr-ticker-number / mr-ticker-sample 同样右对齐，避免数字列混乱；
+   - flex-wrap 防止在窄卡宽下溢出。 */
+.mr-ticker-intervals {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mr-ticker-interval-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mr-ticker-intervals .warning-value {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.mr-ticker-actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.mr-ticker-actions .ant-btn-text {
+  border-radius: 999px;
+}
+
+.mr-ticker-board-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mr-ticker-board-summary {
+  min-width: 220px;
+}
+
+.mr-ticker-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.mr-ticker-pager-status {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* label / value 两列对齐：label 列宽自适应内容，value 列占据剩余空间并右对齐。
+   由于当前 JSX 中 label 与 value 仍包裹在 div 内，对 div 使用 display: contents
+   使其子元素直接成为 grid item，从而最小化 JSX 改动。 */
+.mr-metric-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+}
+
+.mr-metric-list > div {
+  display: contents;
+}
+
+.mr-metric-list span {
+  text-align: left;
+}
+
+.mr-metric-list strong {
+  text-align: right;
+}
+
+/* 兼容旧紧凑样式：现在统一由 grid gap 控制，不再依赖 padding-bottom。 */
+.mr-metric-list-compact {
+  gap: 8px 10px;
+}
+
+.mr-metric-list-compact > div {
+  padding-bottom: 0;
+}
+
+/* "按市场同步"tab 选择市场 + 立即刷新按钮同行。 */
+.mr-batch-market-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mr-batch-market-row > .ant-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* freshness 提示：标签 + 文本，挂在市场下拉下方。 */
+.mr-batch-freshness {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 17px;
+  background: rgba(var(--bg-soft-rgb), 0.6);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-2);
+}
+
+.mr-batch-freshness.tone-success {
+  background: rgba(var(--success-rgb), 0.08);
+  border-color: rgba(var(--success-rgb), 0.18);
+  color: var(--success);
+}
+
+.mr-batch-freshness.tone-warning {
+  background: rgba(var(--warning-rgb), 0.1);
+  border-color: rgba(var(--warning-rgb), 0.22);
+  color: var(--accent-ink);
+}
+
+.mr-batch-freshness.tone-info {
+  background: rgba(var(--brand-rgb), 0.06);
+  border-color: rgba(var(--brand-rgb), 0.18);
+  color: var(--brand-ink);
+}
+
+.mr-progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mr-progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--bg-soft-rgb), 0.9);
+  overflow: hidden;
+}
+
+.mr-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-meter-success);
+}
+
+.mr-quality-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mr-quality-actions > a {
+  display: block;
+}
+
+.mr-quality-actions > a .ant-btn,
+.mr-quality-actions > .ant-btn {
+  width: 100%;
+}
+
+/* 质量明细卡片网格：6 张等宽指标卡按 2 列 × 3 行排版。
+   long 值（如覆盖区间）允许 overflow-wrap，避免窄列下溢出。 */
+.mr-history-list {
+  gap: 10px;
+}
+
+/* 行情研究页顶部汇总卡（替代原 PageHero 块）：
+   复用 section-card 的视觉骨架——圆角 18px、浅边、软阴影、半透明白底——
+   把价格核心指标 / 分市场 / 宏观 / 操作压在单卡内，读路径变成纵向一遍扫完。 */
+.mr-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 14px;
+  border-radius: var(--r-4);
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+/* 5 列 × 2 行 紧凑指标网格：复用 mr-metric-list 的标签 / 数字字号与对齐规则，
+   让"硬指标"与"时间锚点"两行共占一条横向阅读路径。 */
+.mr-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.mr-summary-grid > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  min-width: 0;
+}
+
+.mr-summary-grid > div:nth-last-child(-n + 5) {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.mr-summary-grid > div:nth-child(-n + 5) {
+  padding-top: 0;
+}
+
+/* 单行变体（4 列 × 1 行 / 5 列 × 1 行等）：所有 cell 都保留底边，与下方分隔。 */
+.mr-summary-grid.is-single-row > div {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.mr-summary-grid.is-single-row > div:last-child {
+  padding-bottom: 10px;
+}
+
+.mr-summary-grid span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.mr-summary-grid strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 底部操作条：进度条（占满）+ 同步设置按钮右贴，贴近健康度信息源。 */
+.mr-summary-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mr-summary-foot .mr-progress-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.mr-summary-foot .mr-progress-head {
+  margin-bottom: 6px;
+}
+
+.mr-summary-foot .ant-btn {
+  flex-shrink: 0;
+}
+
+.mr-summary-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 工作台汇总卡：复用 mr-summary-card 的视觉骨架（圆角 20 / 浅边 / 软阴影），
+   把"标题 + 元信息 + 操作 + 4 单元指标 + 焦点任务 + 最新结果"压成一张卡。
+   见 frontend/src/components/workbench-summary-card.tsx */
+.wb-summary-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.wb-summary-head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wb-summary-head h3 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 740;
+}
+
+/* 只锁标题区第一个子块的 meta 文案 span，不向下扩散到按钮内部的 <span> / .anticon，
+   否则 ant-btn-primary 的白字会被改成 --ink-3 灰、深绿底 + 灰字完全看不清。 */
+.wb-summary-head > div:first-child > span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wb-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* 焦点任务行内块：标题 + 进度条 + 操作按钮三段布局。
+   视觉上是一行，从标题里直接读出"是哪个任务、进度多少"，再按需操作。 */
+.wb-focus-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.wb-focus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wb-focus-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wb-focus-title strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 740;
+}
+
+.wb-focus-title span {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.wb-focus-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.wb-focus-body .mr-progress-block {
+  min-width: 0;
+}
+
+.wb-focus-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wb-focus-stage span:first-child {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.wb-focus-stage strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 焦点任务"空闲"占位 */
+.wb-focus-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 2px;
+}
+
+.wb-focus-empty > .anticon {
+  color: var(--success);
+  font-size: 18px;
+}
+
+.wb-focus-empty div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wb-focus-empty strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 720;
+}
+
+.wb-focus-empty span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* 驾驶舱 summary 卡变体：3 KPI + 横向焦点任务条，节奏与"行情管理"汇总卡一致。 */
+.is-dashboard-summary {
+  padding: 13px 16px;
+  gap: 10px;
+}
+
+.is-dashboard-summary .wb-summary-head h3 {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.is-dashboard-summary .wb-summary-head > div:first-child > span {
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.mr-summary-grid.is-dashboard-summary {
+  /* 3 KPI 横向均分，占满 summary 卡宽度 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mr-summary-grid.is-dashboard-summary > div {
+  padding: 8px 0;
+}
+
+.mr-summary-grid.is-dashboard-summary > div:nth-child(-n + 3) {
+  padding-top: 0;
+}
+
+.mr-summary-grid.is-dashboard-summary > div:nth-last-child(-n + 3) {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.mr-summary-grid.is-dashboard-summary strong {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.wb-summary-strong-sub {
+  color: var(--ink-3);
+  font-style: normal;
+  font-weight: 550;
+  font-size: 12.5px;
+  margin-left: 2px;
+}
+
+/* 焦点任务横向条（驾驶舱 summary 卡底部）：标题+进度+操作按钮三段单行。 */
+.wb-focus-strip {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) minmax(0, 2fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+}
+
+.wb-focus-strip.is-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.wb-focus-strip.is-empty .anticon {
+  color: var(--success);
+  font-size: 16px;
+}
+
+.wb-focus-strip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wb-focus-strip-copy strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.wb-focus-strip-copy span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.wb-focus-strip-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wb-focus-strip-meta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.wb-focus-strip-meta .ant-tag {
+  margin: 0;
+  font-size: 10.5px;
+  padding: 0 6px;
+  line-height: 17px;
+  border-radius: 6px;
+}
+
+.wb-focus-strip-meta span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-focus-strip-progress .mr-progress-block {
+  min-width: 0;
+}
+
+.wb-focus-strip-progress .mr-progress-head {
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.wb-focus-strip-progress .mr-progress-head strong {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-focus-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.wb-focus-strip-actions .ant-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .wb-focus-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .wb-focus-strip-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* 工作台"最新结果"卡：与 mr-summary-card 同源（圆角 20 / 浅边 / 软阴影），
+   让首页所有卡片视觉一致。驾驶舱场景下 padding 从 16/18 收紧到 13/15，
+   与 summary 卡节奏对齐，三列对齐后整体高度更紧凑。 */
+.wb-results-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.wb-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wb-results-head strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 720;
+}
+
+.wb-results-head a {
+  color: var(--brand-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wb-report-focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.wb-report-focus:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-surface);
+}
+
+.wb-report-focus > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wb-report-focus strong {
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 740;
+}
+
+.wb-report-focus span {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.wb-report-metrics {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.wb-report-metrics span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.wb-report-metrics strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-mini-report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-mini-report-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--line-soft);
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.wb-mini-report-list a:hover {
+  border-color: var(--line-strong);
+}
+
+.wb-mini-report-list span {
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.wb-mini-report-list small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* ─── 首页三列网格布局 ──────────────────────────────────────── */
+
+.dashboard-results-grid {
+  display: grid;
+  /* v3 设计语言：中列略宽但不再 1.6fr（避免左/右过窄装不下 sparkline 行）；
+     比例改为 1fr / 1.3fr / 1fr，三列高度由 stretch 自动对齐中列。 */
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: var(--s-3);
+  align-items: stretch;
+}
+
+.dashboard-results-grid > * {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wb-jobs-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 780px) {
+  .dashboard-results-grid {
+    grid-template-columns: 1fr;
+  }
+  .wb-jobs-card {
+    grid-column: auto;
+  }
+}
+
+/* ─── 报告库概览卡 ──────────────────────────────────────────── */
+
+.wb-lib-card {
+  min-height: 0;
+}
+
+.wb-lib-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.wb-lib-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.wb-lib-metric-label {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* 报告库三个核心数字：放大到 20px，让左列在窄列里也能承担足够视觉重量 */
+.wb-lib-metric-value {
+  color: var(--ink-1);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 740;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Verdict 分布条：标题行 + 总计 + 数字色块 + 图例四段，色块里直接显示数量避免来回扫视 */
+.wb-lib-verdict-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-lib-verdict-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-lib-verdict-label {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.wb-lib-verdict-total {
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-lib-verdict-bar {
+  display: flex;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  gap: 2px;
+}
+
+.wb-lib-verdict-segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4px;
+  border-radius: 4px;
+  transition: width 200ms ease;
+  color: var(--ink-inverse);
+  font-size: 11.5px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* 数字在窄桶（< 14%）下隐藏，避免溢出；依然通过 title / aria-label 提供完整数据。 */
+.wb-lib-verdict-num {
+  display: inline-block;
+}
+
+.wb-lib-verdict-segment:not([style*="width: 0"]):not([style*="width:0"]) {
+  /* 占位提示：避免空选择器触发 lint */
+}
+
+.wb-lib-verdict-balanced {
+  background: var(--success);
+}
+
+.wb-lib-verdict-volatile {
+  background: var(--warning);
+}
+
+.wb-lib-verdict-weak {
+  background: var(--danger);
+}
+
+.wb-lib-verdict-notrade {
+  background: var(--ink-4);
+}
+
+/* 当分布条过窄（<14%）时隐藏数字，只在宽桶里显示数字，避免溢出 */
+@media (max-width: 1500px) {
+  .dashboard-results-grid .wb-lib-verdict-num {
+    /* 在中等屏幕以下全部隐藏数字，色块依然保留视觉权重 */
+    display: none;
+  }
+}
+
+.wb-lib-verdict-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.wb-lib-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.wb-lib-legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ─── 增强版报告列表（含 Sparkline + KPI + Verdict） ──────────── */
+
+.wb-report-enhanced-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wb-report-enhanced-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.wb-report-enhanced-row:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-soft);
+}
+
+.wb-report-sparkline-cell {
+  width: 60px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.wb-report-sparkline {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wb-sparkline-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wb-sparkline-line.is-positive {
+  stroke: var(--up);
+}
+
+.wb-sparkline-line.is-negative {
+  stroke: var(--down);
+}
+
+.wb-report-info-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wb-report-info-cell strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 680;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-report-info-cell span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-report-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wb-report-kpi-sub {
+  color: var(--ink-4);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.wb-report-verdict-tag {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .wb-report-enhanced-row {
+    grid-template-columns: 50px 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .wb-report-kpi-cell:last-of-type {
+    display: none;
+  }
+  .wb-report-verdict-tag {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+/* ─── 近期任务卡 ─────────────────────────────────────────────── */
+
+.wb-jobs-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* ─── PageHero 侧卡内焦点任务行内块 ─────────────────────────────── */
+
+.wb-focus-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+}
+
+.wb-focus-inline.is-empty {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.wb-focus-inline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-focus-inline-head strong {
+  font-size: 13px;
+  font-weight: 720;
+  color: var(--ink-1);
+}
+
+.wb-focus-inline-meta {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.wb-focus-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ─── 首页快速开始面板 ─────────────────────────────────────────── */
+
+.quick-start-panel {
+  padding: 14px;
+}
+
+.quick-start-panel .bt-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-start-hint {
+  margin: 8px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 19px;
+}
+
+.quick-start-hint strong {
+  color: var(--ink-1);
+  font-weight: 720;
+}
+
+.wb-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-job-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.wb-job-row:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-soft);
+}
+
+.wb-job-status-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-job-icon-success { color: var(--success); }
+.wb-job-icon-error { color: var(--danger); }
+.wb-job-icon-running { color: var(--brand); }
+.wb-job-icon-queued { color: var(--warning); }
+.wb-job-icon-cancel { color: var(--ink-4); }
+
+.wb-job-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wb-job-info strong {
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 680;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-job-info span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 任务时间相对展示：默认显示"X 分钟前"，hover 时显示完整绝对时间。 */
+.wb-job-info time {
+  color: var(--ink-2);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 140ms ease;
+}
+
+.wb-job-info time:hover {
+  border-bottom-color: var(--ink-4);
+}
+
+.wb-job-status-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .wb-summary-head {
+    grid-template-columns: 1fr;
+  }
+  .wb-summary-actions {
+    justify-content: flex-start;
+  }
+  .wb-focus-body {
+    grid-template-columns: 1fr;
+  }
+  .wb-report-focus {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 窄屏：指标网格退化为 2 列；底部操作条垂直堆叠。 */
+@media (max-width: 1280px) {
+  .mr-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mr-summary-grid > div:nth-last-child(-n + 5) {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .mr-summary-grid > div:nth-last-child(-n + 3) {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  /* 驾驶舱 3 KPI 在中等宽度下保持 3 列，进一步变窄才退化到 1 列 */
+  .mr-summary-grid.is-dashboard-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .mr-summary-grid.is-dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+  .mr-summary-grid.is-dashboard-summary > div {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .mr-summary-grid.is-dashboard-summary > div:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 1360px) {
+  .mr-readiness-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .mr-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mr-summary-grid > div:nth-last-child(-n + 3) {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .mr-summary-grid > div:nth-last-child(-n + 2) {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .mr-summary-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 三栏控制台在窄屏下退化为单列垂直堆叠，保证小屏可读性。 */
+@media (max-width: 1180px) {
+  .mr-action-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-browse-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 840px) {
+  .mr-market-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mr-readiness-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-primary-meta-grid,
+  .mr-primary-actions,
+  .mr-detail-grid,
+  .mr-quality-highlight,
+  .mr-quality-actions,
+  .mr-dual-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-sample-row,
+  .mr-mini-row,
+  .mr-ticker-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-history-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mr-ticker-row-head {
+    display: none;
+  }
+
+  .mr-ticker-number,
+  .mr-ticker-sample {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .mr-ticker-pager {
+    margin-left: 0;
+  }
+
+  .mr-ticker-actions {
+    justify-content: flex-start;
+  }
+
+  .mr-sample-row-side,
+  .mr-mini-row-side,
+  .mr-mini-row-meta {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  /* .mr-metric-list 已改为 grid，窄屏下保持两列但允许 value 换行。 */
+  .mr-metric-list {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .mr-metric-list strong {
+    text-align: left;
+  }
+
+  .mr-quality-score {
+    min-width: 0;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--brand-border-soft);
+    padding-top: 10px;
+  }
+
+  .mr-progress-head {
+    align-items: flex-start;
+  }
+
+  .mr-impact-note {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .mr-sample-tabs,
+  .mr-search-box {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-primary-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-market-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.report-detail-status-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.report-detail-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--ink-4);
+  font-size: 12px;
+}
+
+.report-detail-breadcrumbs a {
+  color: var(--ink-3);
+}
+
+.report-detail-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.report-detail-subtitle {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 19px;
+  font-weight: 650;
+}
+
+.page-hero--report-detail .page-hero-side-card.report-detail-side-card {
+  border-color: var(--brand-border-soft);
+  background:
+    linear-gradient(180deg, var(--brand-tint-2), var(--bg-surface) 120px),
+    var(--bg-surface);
+}
+
+.report-detail-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.report-detail-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 98px;
+  padding: 12px 11px;
+  border-radius: var(--r-2);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-surface);
+}
+
+.report-detail-overview-card span {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.report-detail-overview-card strong {
+  color: var(--ink-1);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 760;
+}
+
+.report-detail-overview-card small {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 0 4px;
+}
+
+.page-heading-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.page-description {
+  margin: 0;
+  max-width: 720px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 22px;
+}
+
+.page-heading.is-compact {
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 2px;
+}
+
+.page-heading.is-compact .page-heading-main {
+  gap: 2px;
+}
+
+.page-heading.is-compact .page-title {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.page-heading.is-compact .page-description {
+  max-width: none;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.page-heading.is-split {
+  align-items: flex-start;
+}
+
+.page-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.section-card {
+  border-radius: var(--r-3);
+  border: 1px solid var(--line) !important;
+  background: var(--bg-surface) !important;
+  box-shadow: var(--shadow-1);
+}
+
+.section-card .ant-card-head {
+  min-height: 52px !important;
+  padding: 0 20px !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+
+.section-card .ant-card-head-title {
+  font-weight: 650;
+  color: var(--ink-1);
+  font-size: 15px;
+}
+
+.section-card .ant-card-extra { color: var(--ink-3); font-size: 13px; }
+.section-card .ant-card-body { padding: 20px !important; }
+
+
+/* ===== from globals.css line 6159 - 6236 · 数据表格 ===== */
+/* =========================================================
+   5. 通用数据表格风格
+   ========================================================= */
+
+.table-clean {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  color: var(--ink-1);
+}
+
+.table-clean thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line-soft);
+  position: sticky;
+  top: 0;
+}
+
+.table-clean tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+
+.table-clean tbody tr:hover td { background: var(--bg-soft); }
+.table-clean tbody tr:last-child td { border-bottom: none; }
+
+.table-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.table-cell-stack strong {
+  color: var(--ink-1);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.table-cell-stack span {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.table-cell-stack small {
+  color: var(--ink-4);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.table-cell-numeric {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.table-cell-note {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 16px;
+  margin-top: 1px;
+}
+
+.value-positive { color: var(--up); font-weight: 600; }
+.value-negative { color: var(--down); font-weight: 600; }
+.value-neutral { color: var(--ink-3); }
+.value-up { color: var(--up); font-weight: 600; }
+.value-down { color: var(--down); font-weight: 600; }
+
+
+/* ===== from globals.css line 6237 - 6286 · 表单 ===== */
+/* =========================================================
+   6. 表单 / 输入
+   ========================================================= */
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.form-field-hint {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  font-weight: 400;
+}
+
+.form-field-error {
+  font-size: 12px;
+  color: var(--danger);
+  line-height: 18px;
+}
+
+
+/* ===== from globals.css line 11468-11557 · 响应式（基础栅格 + 通用页面） ===== */
+/* =========================================================
+   16. 响应式
+   ========================================================= */
+
+/* v3 统一布局系统响应式：优先保障 >=1440 三栏，1280 收窄，1024 以下逐级降级 */
+@media (max-width: 1280px) {
+  .layout-three-col {
+    grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1fr);
+  }
+  .layout-three-col > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .page-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layout-three-col { grid-template-columns: 1fr; }
+  .layout-three-col > :nth-child(3) { grid-column: auto; }
+  .layout-main-sidebar { grid-template-columns: 1fr; }
+  .metric-grid.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid-3,
+  .form-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kline-hero-layout { grid-template-columns: 1fr; }
+  .kline-mode-grid { grid-template-columns: 1fr; }
+  .kline-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kline-toolbar-search-wide { grid-column: span 2; }
+  .kline-preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kline-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kline-overview-stamp { white-space: normal; }
+  .md-sync-panel { grid-template-columns: 1fr; }
+  .form-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .page-summary-grid,
+  .dash-summary,
+  .kline-summary-strip,
+  .kline-toolbar,
+  .kline-mode-grid,
+  .kline-preset-grid { grid-template-columns: 1fr; }
+  .kline-toolbar-card { padding: 12px; }
+  .kline-hero-copy { flex-direction: column; }
+  .kline-hero-copy h2 { font-size: 21px; line-height: 28px; }
+  .kline-hero-stamp-group { justify-content: flex-start; }
+  .kline-toolbar-search-wide { grid-column: auto; }
+  .kline-toolbar-search,
+  .kline-toolbar-segment { padding: 9px; }
+  .form-grid-2,
+  .form-grid-3,
+  .form-grid-4 { grid-template-columns: 1fr; }
+  .page-heading { flex-direction: column; align-items: flex-start; }
+  .page-title { font-size: 20px; }
+  .section-card { padding: 14px; border-radius: var(--r-3); }
+  .metric-grid,
+  .metric-grid.is-2,
+  .metric-grid.is-3,
+  .metric-grid.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .data-table th,
+  .data-table td { padding: 8px 10px; }
+}

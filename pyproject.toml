@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strategy-studio"
+version = "0.5.1"
+description = "中文优先的 ETF 与股票策略研究平台"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Strategy Studio Maintainers" }]
+keywords = ["strategy", "backtesting", "etf", "stocks", "fastapi", "nextjs"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["strategy_studio*"]

@@ -1,0 +1,79 @@
+# Strategy Studio 数据库初始化最小运行配置模板。
+# 用法：
+#   1. 复制为 config/strategy-studio-init-db.local.yaml
+#   2. 填写 database.url 中的账号、密码、主机和库名
+#   3. 执行：
+#      python strategy_studio_cli.py --base-config config/strategy-studio-init-db.local.yaml --action init-db
+#      或：python strategy_studio_cli.py --action init-db --config config/strategy-studio-init-db.local.yaml
+#
+# 说明：
+# - init-db 是 CLI action，不是 tasks 任务；默认 run / validate / dry-run 下不要把本文件作为 --config 传入。
+# - init-db 会确保目标数据库存在、执行 Alembic 迁移，并写入仓库内置合约池快照。
+# - 本模板只保留初始化数据库所需字段；完整运行配置见 config/strategy-studio.example.yaml。
+
+database:
+  url: postgresql+psycopg://postgres:change-me@localhost:5432/strategy_studio
+  admin_database: postgres
+  pool_size: 5
+  max_overflow: 5
+  pool_timeout: 30
+  pool_recycle: 1800
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  cors_allowed_origins: []
+
+frontend:
+  host: 127.0.0.1
+  port: 3000
+  api_origin: http://127.0.0.1:8000
+  dev_origins: []
+
+worker:
+  max_processes: 1
+  poll_interval_seconds: 10
+  replace_existing: true
+  max_market_data_jobs: 1
+  max_backtest_jobs: 1
+
+cli:
+  max_processes: 1
+  poll_interval_seconds: 1
+
+scheduler:
+  config: ../deploy/config/schedules.example.yaml
+  poll_seconds: 30
+  max_processes: 1
+  once: false
+
+market_data_runtime:
+  download_intervals:
+    - 1d
+  period_by_interval:
+    1d: ""
+    15m: 60d
+    1m: 7d
+  derivative:
+    indicator_keys: null
+    signal_keys: null
+    include_short_segments: false
+
+proxy: ""
+fmp_api_key: ""
+principal_key: local
+
+feishu:
+  enabled: false
+  app_id: ""
+  app_secret: ""
+  chat_id: ""
+  message_style: text
+  timeout_seconds: 10
+
+features:
+  process_control: false
+  process_details: false
+  process_scan: false
+  email_alerts: false
+  experimental_backtest: false

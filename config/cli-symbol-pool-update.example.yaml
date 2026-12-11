@@ -1,0 +1,10 @@
+version: 1
+
+# 用途：在线刷新指数合约池成分。每次刷新按来源返回的业务日期保存快照；
+# 相同 pool 和日期表示来源数据修订，会覆盖该版本，不同日期会保留历史成员。
+
+tasks:
+  - kind: symbol_pool_update
+    name: 刷新全部可在线更新的指数合约池
+    # 可选：csi_300、sse_50、star_50、csi_a500、chi_next_50、hstech 或 all。
+    pool: all

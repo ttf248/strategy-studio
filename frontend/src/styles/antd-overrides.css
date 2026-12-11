@@ -1,0 +1,117 @@
+/* =========================================================
+   antd-overrides.css · Ant Design 组件视觉统一
+   仅做视觉收敛：圆角、字号、间距与 token 对齐。
+   ========================================================= */
+
+/* Card：圆角 16px + 浅阴影 */
+.ant-card { border-radius: var(--r-3) !important; }
+.ant-card-body { padding: 20px; }
+
+/* Tag：胶囊感 */
+.ant-tag {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 1px 8px;
+}
+
+/* Table：表头浅底、行高适中 */
+.ant-table-thead > tr > th {
+  background: var(--bg-soft) !important;
+  color: var(--ink-3) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+.ant-table-tbody > tr > td {
+  font-size: var(--text-body-sm);
+  color: var(--ink-1);
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+.ant-table-tbody > tr:hover > td { background: var(--bg-soft) !important; }
+.ant-table-tbody > tr:last-child > td { border-bottom: none !important; }
+
+/* Button：圆角 8px；lg 高度 40px */
+.ant-btn { border-radius: var(--r-1) !important; }
+.ant-btn-lg { height: 40px !important; border-radius: var(--r-2) !important; }
+
+/* Form 输入控件 */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker { border-radius: var(--r-1) !important; }
+
+/* Progress */
+.ant-progress { margin-bottom: 0 !important; }
+.ant-progress-bg { height: 6px !important; }
+
+/* Form item */
+.ant-form-item { margin-bottom: 14px; }
+.ant-form-item-label > label { font-weight: 600; color: var(--ink-2); font-size: var(--text-body-sm); }
+
+/* Modal / Drawer */
+.ant-modal-content,
+.ant-drawer-content { border-radius: var(--r-3) !important; }
+.ant-modal-header { border-bottom: 1px solid var(--line-soft); border-radius: var(--r-3) var(--r-3) 0 0; }
+
+/* Tooltip */
+.ant-tooltip-inner { border-radius: var(--r-1); font-size: 12px; }
+
+/* Empty */
+.ant-empty-description { color: var(--ink-3); }
+
+/* ===== from globals.css line 6407 - 6460 · Antd 覆盖 ===== */
+/* =========================================================
+   9. 状态 / Tag 类 (antd 覆盖)
+   ========================================================= */
+
+.ant-card { border-radius: var(--r-3) !important; }
+.ant-card-body { padding: 20px; }
+
+.ant-tag {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 1px 8px;
+}
+
+.ant-table-thead > tr > th {
+  background: var(--bg-soft) !important;
+  color: var(--ink-3) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+
+.ant-table-tbody > tr > td {
+  font-size: 13.5px;
+  color: var(--ink-1);
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+
+.ant-table-tbody > tr:hover > td { background: var(--bg-soft) !important; }
+.ant-table-tbody > tr:last-child > td { border-bottom: none !important; }
+
+.ant-btn { border-radius: var(--r-1); }
+.ant-btn-lg { height: 40px; border-radius: var(--r-2); }
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+  border-radius: var(--r-1) !important;
+}
+
+.ant-progress { margin-bottom: 0 !important; }
+.ant-progress-bg { height: 6px !important; }
+
+.ant-form-item { margin-bottom: 14px; }
+.ant-form-item-label > label { font-weight: 600; color: var(--ink-2); font-size: 13px; }
+
+.ant-modal-content,
+.ant-drawer-content { border-radius: var(--r-3) !important; }
+.ant-modal-header { border-bottom: 1px solid var(--line-soft); border-radius: var(--r-3) var(--r-3) 0 0; }
+
+.ant-tooltip-inner { border-radius: var(--r-1); font-size: 12px; }
+
+.ant-empty-description { color: var(--ink-3); }
+

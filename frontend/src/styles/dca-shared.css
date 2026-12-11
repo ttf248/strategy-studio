@@ -1,0 +1,102 @@
+.dca-schedule-box { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--bg-soft); }
+.dca-schedule-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.dca-weekday-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.dca-opening-toggle { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--ink-2); }
+.dca-opening-toggle > label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.dca-risk-section, .dca-recovery-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft); }
+.dca-recovery-card { border-left: 3px solid var(--brand); }
+.dca-risk-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.dca-risk-section-head h4 { margin: 0; font-size: 13px; color: var(--ink-1); }
+.dca-risk-section-head span { font-size: 11px; color: var(--ink-3); }
+.dca-risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr)); gap: 6px 8px; margin: 0; }
+.dca-risk-grid.is-compact { grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); }
+.dca-risk-grid > div { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--bg-surface); min-width: 0; }
+.dca-risk-grid dt { font-size: 11px; color: var(--ink-3); line-height: 1.4; }
+.dca-risk-grid dd { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-1); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dca-portfolio-workspace { display: flex; flex-direction: column; gap: 14px; }
+.dca-portfolio-config { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-surface); }
+.dca-portfolio-presets { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.dca-portfolio-assets-editor { display: flex; flex-direction: column; gap: 6px; }
+.dca-portfolio-asset-row { display: grid; grid-template-columns: minmax(140px, 1fr) 128px 54px auto; align-items: center; gap: 8px; }
+.dca-portfolio-weight-pct { font-size: 12px; font-weight: 600; text-align: right; color: var(--brand-ink); font-variant-numeric: tabular-nums; }
+.dca-portfolio-params-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px 12px; align-items: end; }
+.dca-portfolio-params-grid > label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+.dca-portfolio-params-grid input[type="date"] { height: 28px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-surface); color: var(--ink-1); font: inherit; }
+.dca-portfolio-pair-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.dca-portfolio-results { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-surface); }
+.dca-rolling-section h3 { margin: 0 0 6px; font-size: 13px; }
+.dca-rolling-table-scroll { overflow-x: auto; }
+.dca-rolling-table-scroll table { min-width: 860px; }
+.kline-dca-primary-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.kline-dca-primary-metrics > div { min-width: 0; padding: 9px 12px; background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: 6px; }
+.kline-dca-primary-metrics dt { font-size: 11px; color: var(--ink-3); }
+.kline-dca-primary-metrics dd { margin: 4px 0 0; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kline-dca-primary-metrics dd { line-height: 1.25; }
+.kline-dca-primary-metrics small { font-size: 10px; color: var(--ink-3); }
+.kline-dca-primary-metrics dd small { white-space: nowrap; font-weight: 400; }
+
+.dca-config-composer { display: flex; flex-direction: column; gap: var(--s-3, 12px); container: dca-config / inline-size; color: var(--ink-1); }
+.dca-config-section, .dca-preset-ribbon { display: grid; min-width: 0; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-surface); }
+.dca-preset-ribbon { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-color: var(--line-soft); background: var(--bg-soft); }
+.dca-preset-pill { height: 26px; border-radius: var(--radius-pill, 999px); font-size: 12px; }
+.dca-preset-pill.is-active { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-ink); font-weight: 600; }
+.dca-config-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.dca-config-grid > label, .dca-portfolio-config label:has(input[type="date"]) { display: flex; min-width: 0; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
+.dca-config-grid .ant-input-number, .dca-config-grid .ant-select { width: 100%; font-variant-numeric: tabular-nums; }
+.dca-config-grid input[type="date"] { min-width: 0; height: 32px; padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--bg-surface); color: var(--ink-1); font: inherit; }
+.dca-config-grid [aria-invalid="true"] { border-color: var(--danger); }
+[data-dca-field="dates"] > .dca-weekday-pills { margin-bottom: 6px; }
+.dca-config-composer > small, .dca-config-section > small, .dca-feature-fields > small { color: var(--ink-3); }
+.dca-feature-cards-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.dca-feature-card { padding: 8px 12px; border-radius: var(--r-2, 8px); border: 1px solid var(--line-soft); background: var(--bg-soft); min-height: 38px; }
+.dca-feature-card.is-enabled { grid-column: 1 / -1; border-color: var(--brand-border); background: var(--bg-surface); }
+.dca-feature-head { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 6px; min-height: 24px; }
+.dca-feature-head label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+.dca-feature-head span { font-size: 12px; color: var(--ink-3); }
+.dca-feature-head .dca-feature-badge { padding: 2px 8px; border-radius: var(--radius-pill, 999px); background: var(--brand-soft); color: var(--brand-ink); }
+.dca-feature-fields { display: grid; gap: 8px; min-width: 0; }
+.dca-feature-fields.dca-config-grid { gap: 10px 12px; }
+.dca-feature-card > .dca-feature-fields { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.dca-advanced-collapse { border: 1px solid var(--line-soft); background: var(--bg-soft); }
+.dca-advanced-collapse .ant-tag { margin-inline-end: 0; }
+.dca-config-footer { display: grid; gap: 8px; position: sticky; bottom: 0; padding: 8px 0 2px; background: var(--bg-surface); z-index: 2; }
+.dca-config-summary-bar { padding: 8px 12px; border-radius: var(--r-2, 8px); background: var(--brand-tint); border: 1px solid var(--brand-border-soft); font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.dca-config-composer .kline-dca-settings-actions, .dca-portfolio-workspace .dca-rolling-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.dca-metric-hint { cursor: help; text-decoration: underline dotted var(--line); text-underline-offset: 3px; }
+.dca-cell-bar { display: block; height: 3px; min-width: 0; border-radius: 3px; opacity: .6; margin-left: auto; }
+.dca-portfolio-workspace { min-width: 0; }
+.dca-portfolio-config, .dca-portfolio-results { min-width: 0; }
+.dca-portfolio-config:has(+ .dca-portfolio-results) { align-self: start; }
+.dca-portfolio-asset-row { grid-template-columns: minmax(0, 1fr) minmax(58px, 84px) 42px auto; }
+.dca-portfolio-asset-row .ant-input-number { width: 100%; }
+.dca-portfolio-symbol-label { display: block; margin-bottom: 4px; color: var(--ink-3); font-size: 11px; }
+.dca-portfolio-weight-bar { display: flex; height: 11px; border-radius: var(--radius-pill, 999px); overflow: hidden; background: var(--bg-sunken); }
+.dca-portfolio-weight-bar > span { min-width: 0; height: 100%; }
+.dca-portfolio-import { width: min(350px, 75vw); display: grid; gap: 8px; }
+.dca-portfolio-import-members { display: grid; gap: 4px; max-height: 240px; overflow-y: auto; }
+.dca-portfolio-weight-comparison { display: grid; gap: 4px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dca-portfolio-weight-comparison i { display: block; height: 4px; border-radius: 4px; }
+.dca-corr-matrix { font-variant-numeric: tabular-nums; text-align: center; }
+.dca-corr-matrix td[data-correlation="diagonal"] { background: var(--bg-soft); }
+.dca-corr-matrix td[data-correlation="high"] { background: color-mix(in srgb, var(--up) 24%, var(--bg-surface)); }
+.dca-corr-matrix td[data-correlation="medium"] { background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface)); }
+.dca-corr-matrix td[data-correlation="low"] { background: color-mix(in srgb, var(--down) 16%, var(--bg-surface)); }
+@media (min-width: 1280px) {
+  .dca-portfolio-workspace { display: grid; grid-template-columns: 440px minmax(0, 1fr); align-items: start; }
+  .dca-portfolio-config { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+}
+@media (max-width: 680px) { .dca-portfolio-results .kline-dca-primary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container dca-config (max-width: 400px) { .dca-config-grid { grid-template-columns: minmax(0, 1fr); } }
+@container dca-config (min-width: 720px) {
+  .dca-feature-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dca-config-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+  .dca-config-footer > .dca-config-summary-bar { flex: 1 1 320px; }
+  .dca-config-footer > .kline-dca-settings-actions { flex: none; margin-top: 0; position: static; padding: 0; background: transparent; }
+}
+@container dca-config (min-width: 820px) { .dca-config-section > .dca-config-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.dca-risk-group + .dca-risk-group { margin-top: 8px; }
+.dca-risk-group h5 { margin: 0 0 4px; font-size: 12px; color: var(--ink-2); }
+.dca-advanced-collapse .ant-tag.is-customized { background: var(--brand-soft); color: var(--brand-ink); border-color: var(--brand-border-soft); }
+.dca-pools-settings-drawer .ant-drawer-content-wrapper, .dca-pools-detail-drawer .ant-drawer-content-wrapper { max-width: 100vw; }
+

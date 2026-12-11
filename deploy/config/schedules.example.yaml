@@ -1,0 +1,26 @@
+version: 1
+timezone: Asia/Shanghai
+defaults:
+  max_processes: 4
+  poll_interval: 1.0
+  notify_feishu: true
+
+schedules:
+  - name: 刷新 A 股 + 港股全市场码表
+    enabled: true
+    config: ../../config/cli-market-universe-refresh.example.yaml
+    weekdays: [mon, tue, wed, thu, fri]
+    times: ["15:35"]
+
+  - name: 每日行情信号
+    enabled: true
+    config: ../../config/cli-market-signal-pipeline.example.yaml
+    weekdays: [mon, tue, wed, thu, fri]
+    times: ["15:45"]
+
+  - name: 每周合约池滚动回测
+    enabled: true
+    config: ../../config/cli-symbol-pool-rolling-signal-backtest.example.yaml
+    weekdays: [sat]
+    times: ["08:30"]
+    max_processes: 6

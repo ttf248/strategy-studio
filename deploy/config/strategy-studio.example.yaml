@@ -1,0 +1,80 @@
+# 手工部署运行配置示例。
+# 使用前复制为 deploy/config/strategy-studio.yaml，并填写 PostgreSQL 密码和密钥。
+
+database:
+  url: postgresql+psycopg://strategy_studio:change-me@postgres.example.com:5432/strategy_studio
+  admin_database: postgres
+  pool_size: 10
+  max_overflow: 15
+  pool_timeout: 30
+  pool_recycle: 1800
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_allowed_origins:
+    - http://127.0.0.1:3000
+    - http://localhost:3000
+
+frontend:
+  # 生产启动器从同一份 YAML 读取监听地址，并生成前端运行配置。
+  host: 127.0.0.1
+  port: 3000
+  # 修改 api.port 时同步修改此处；使用前端服务器能够访问的后端地址。
+  api_origin: http://127.0.0.1:8000
+
+worker:
+  max_processes: 8
+  poll_interval_seconds: 5
+  replace_existing: false
+  max_market_data_jobs: 2
+  max_backtest_jobs: 8
+
+cli:
+  max_processes: 1
+  poll_interval_seconds: 1
+
+scheduler:
+  config: deploy/config/schedules.yaml
+  poll_seconds: 30
+  max_processes: 4
+  once: false
+
+market_data_runtime:
+  download_intervals:
+    - 1d
+  period_by_interval:
+    1d: ""
+    15m: 60d
+    1m: 7d
+  derivative:
+    indicator_keys: null
+    signal_keys: null
+    include_short_segments: false
+
+proxy: ""
+fmp_api_key: ""
+principal_key: manual
+
+feishu:
+  enabled: false
+  app_id: cli_xxx
+  app_secret: change-me
+  chat_id: oc_xxx
+  message_style: text
+  timeout_seconds: 10
+
+features:
+  process_control: false
+  process_details: false
+  process_scan: false
+  email_alerts: false
+  experimental_backtest: false
+
+# 按需加载。启动器命令行和脚本环境变量可以临时覆盖。
+modules:
+  # full | dca-only | signal-research | market-only | backtest-lab | report-viewer | ops-only
+  profile: full
+  enabled: []  # 非空时覆盖预设，例如 [dca, platform_ops]
+  nav_show_dependencies: false  # 在顶栏显示自动补齐的基础依赖
+  start_dependency_workers: null  # null 使用预设默认值，true 启动依赖模块的同步队列

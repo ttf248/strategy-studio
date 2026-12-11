@@ -1,0 +1,87 @@
+# Strategy Studio 统一运行配置模板。
+# 本地使用时复制为 config/strategy-studio.local.yaml，并按需填写密码和密钥。
+
+database:
+  url: postgresql+psycopg://postgres@localhost:5432/strategy_studio
+  admin_database: postgres
+  pool_size: 5
+  max_overflow: 5
+  pool_timeout: 30
+  pool_recycle: 1800
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  cors_allowed_origins:
+    - http://127.0.0.1:3000
+    - http://localhost:3000
+
+frontend:
+  # start-prod.bat 在启动时读取这些配置；修改后重启即可，无需重新构建前端。
+  host: 127.0.0.1
+  port: 3000
+  # 前端服务器访问后端的地址；修改 api.port 时须同步修改此处。
+  api_origin: http://127.0.0.1:8000
+  dev_origins: []
+
+worker:
+  max_processes: 2
+  poll_interval_seconds: 10
+  replace_existing: true
+  max_market_data_jobs: 2
+  max_backtest_jobs: 8
+
+cli:
+  max_processes: 1
+  poll_interval_seconds: 1
+
+scheduler:
+  config: ../deploy/config/schedules.example.yaml
+  poll_seconds: 30
+  max_processes: 4
+  once: false
+
+market_data_runtime:
+  download_intervals:
+    - 1d
+  period_by_interval:
+    1d: ""
+    15m: 60d
+    1m: 7d
+  daily_sync:
+    overlap_calendar_days: 5
+    action_lookback_days: 45
+    full_audit_interval_days: 31
+  derivative:
+    indicator_keys: null
+    signal_keys: null
+    include_short_segments: false
+
+proxy: http://127.0.0.1:7897
+fmp_api_key: ""
+principal_key: local
+# 可选。仅本机访问时读取指定目录内的持仓和交易 CSV，例如 ../local-ledger/数据台账。
+dca_ledger_dir: ""
+
+feishu:
+  enabled: false
+  app_id: cli_xxx
+  app_secret: change-me
+  chat_id: oc_xxx
+  message_style: text
+  timeout_seconds: 10
+
+features:
+  process_control: false
+  process_details: false
+  process_scan: false
+  email_alerts: false
+  experimental_backtest: false
+
+# 按需加载。启动器命令行和脚本环境变量可以临时覆盖。
+modules:
+  # full | dca-only | signal-research | market-only | backtest-lab | report-viewer | ops-only
+  profile: full
+  enabled: []  # 非空时覆盖预设，例如 [dca, platform_ops]
+  nav_show_dependencies: false  # 在顶栏显示自动补齐的基础依赖
+  start_dependency_workers: null  # null 使用预设默认值，true 启动依赖模块的同步队列
